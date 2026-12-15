@@ -40,22 +40,78 @@ cv.width = W * DPR; cv.height = H * DPR;
 /* ---------------- input ---------------- */
 const keys = { left: false, right: false, jump: false, run: false };
 let jumpPressed = false, firePressed = false, startPressed = false;
+let navX = 0, navY = 0, backPressed = false, titleSel = 0, selectSel = 0;
 const KEYMAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'jump', KeyW: 'jump', Space: 'jump', KeyZ: 'jump', ShiftLeft: 'run', ShiftRight: 'run', KeyX: 'run' };
 function press(k) {
   if (!keys[k]) { if (k === 'jump') jumpPressed = true; if (k === 'run') firePressed = true; }
   keys[k] = true;
 }
+function evCode(e) {
+  if (e.code) return e.code;
+  const k = e.key;
+  if (k === ' ' || k === 'Spacebar') return 'Space';
+  if (k === 'Esc') return 'Escape';
+  if (k === 'Left' || k === 'Right' || k === 'Up' || k === 'Down') return 'Arrow' + k;
+  if (k === 'Enter' || k === 'Tab' || k === 'Backspace') return k;
+  if (/^[a-zA-Z]$/.test(k)) return 'Key' + k.toUpperCase();
+  return k;
+}
 window.addEventListener('keydown', e => {
   initAudio();
-  const k = KEYMAP[e.code];
+  const code = evCode(e);
+  const k = KEYMAP[code];
   if (k) { press(k); e.preventDefault(); }
-  if (e.code === 'Enter' || e.code === 'Space') startPressed = true;
-  if (e.code === 'KeyP' && !e.repeat) togglePause();
-  if (e.code === 'KeyM' && !e.repeat) muted = !muted;
+  if ((code === 'Enter' || code === 'Space') && !e.repeat) startPressed = true;
+  if (!e.repeat) {
+    if (code === 'ArrowLeft' || code === 'KeyA') navX -= 1;
+    if (code === 'ArrowRight' || code === 'KeyD') navX += 1;
+    if (code === 'ArrowUp' || code === 'KeyW') navY -= 1;
+    if (code === 'ArrowDown' || code === 'KeyS') navY += 1;
+    if (code === 'Escape' || code === 'Backspace') {
+      e.preventDefault();
+      if (paused) { paused = false; quitToMenu(); } else backPressed = true;
+    }
+  }
+  if (code === 'KeyP' && !e.repeat) togglePause();
+  if (code === 'KeyM' && !e.repeat) muted = !muted;
 });
-window.addEventListener('keyup', e => { const k = KEYMAP[e.code]; if (k) keys[k] = false; });
+window.addEventListener('keyup', e => { const k = KEYMAP[evCode(e)]; if (k) keys[k] = false; });
 window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
-cv.addEventListener('pointerdown', () => { initAudio(); startPressed = true; });
+function pointerPos(e) {
+  const r = cv.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+}
+function inBox(p, b) { return p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h; }
+const TITLE_BTNS = [
+  { x: W / 2 - 210, y: 292, w: 420, h: 60 },
+  { x: W / 2 - 210, y: 364, w: 420, h: 60 }
+];
+const SELECT_BACK = { x: W / 2 - 100, y: 418, w: 200, h: 40 };
+function cardRect(i) {
+  const n = LEVELS.length, gap = 16, cw = Math.min(190, (W - 96 - (n - 1) * gap) / n), ch = 210;
+  const x0 = (W - (n * cw + (n - 1) * gap)) / 2;
+  return { x: x0 + i * (cw + gap), y: 156, w: cw, h: ch };
+}
+cv.addEventListener('pointerdown', e => {
+  initAudio();
+  if (state === 'title') {
+    const p = pointerPos(e);
+    for (let i = 0; i < TITLE_BTNS.length; i++) if (inBox(p, TITLE_BTNS[i])) {
+      titleSel = i; sfx.tick();
+      if (i === 0) startStory(); else toSelect();
+      return;
+    }
+  } else if (state === 'select') {
+    const p = pointerPos(e);
+    for (let i = 0; i < LEVELS.length; i++) {
+      const r = cardRect(i);
+      if (p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y - 12 && p.y <= r.y + r.h + 10) { startWorld(i); return; }
+    }
+    if (inBox(p, SELECT_BACK)) toTitle();
+  } else {
+    startPressed = true;
+  }
+});
 document.querySelectorAll('#touch button').forEach(b => {
   const k = b.dataset.k;
   const down = e => { e.preventDefault(); initAudio(); press(k); if (k === 'jump') startPressed = true; b.classList.add('on'); };
@@ -361,10 +417,21 @@ function startGame() {
   score = 0; coinCount = 0; lives = 3; levelIdx = 0; cpReached = false; carryPower = 0;
   loadLevel(0, false);
 }
+function startStory() { startGame(); }
+function startWorld(idx) {
+  score = 0; coinCount = 0; lives = 3; levelIdx = idx; cpReached = false; carryPower = 0;
+  loadLevel(idx, false);
+}
+function toSelect() {
+  L = buildLevel(0); player = newPlayer(3 * T, 0); camX = 0; fx = []; popups = [];
+  selectSel = Math.max(0, Math.min(LEVELS.length - 1, selectSel));
+  state = 'select'; stateT = 0; paused = false;
+}
+function quitToMenu() { paused = false; toTitle(); }
 function toTitle() {
   if (score > hiScore) { hiScore = score; try { localStorage.setItem('superNashmiHi', String(hiScore)); } catch (err) {} }
   L = buildLevel(0); player = newPlayer(3 * T, 0); camX = 0; fx = []; popups = [];
-  state = 'title'; stateT = 0;
+  state = 'title'; stateT = 0; paused = false; titleSel = 0;
 }
 function togglePause() { if (state === 'play') paused = !paused; }
 
@@ -602,10 +669,30 @@ function updatePlay() {
 
 function update() {
   frame++;
-  if (paused) { jumpPressed = firePressed = startPressed = false; return; }
+  if (paused) { jumpPressed = firePressed = startPressed = false; navX = navY = 0; backPressed = false; return; }
   const p = player;
+  if (backPressed) {
+    backPressed = false;
+    if (state === 'select') toTitle();
+    else if (state === 'play') paused = true;
+    else if (state === 'clear' || state === 'win') toTitle();
+    else if (state === 'gameover') toTitle();
+  }
   switch (state) {
-    case 'title': stateT++; if (startPressed && stateT > 15) startGame(); break;
+    case 'title': {
+      stateT++;
+      const d = navX + navY;
+      if (d % 2) { titleSel = 1 - titleSel; sfx.tick(); }
+      if (startPressed) { if (titleSel === 0) startStory(); else toSelect(); }
+      break;
+    }
+    case 'select': {
+      stateT++;
+      const d = navX + navY;
+      if (d) { selectSel = ((selectSel + d) % LEVELS.length + LEVELS.length) % LEVELS.length; sfx.tick(); }
+      if (startPressed) startWorld(selectSel);
+      break;
+    }
     case 'intro': stateT++; if (stateT > 150 || (startPressed && stateT > 25)) { state = 'play'; stateT = 0; } break;
     case 'play': updatePlay(); break;
     case 'flag':
@@ -641,6 +728,7 @@ function update() {
   }
   for (let i = popups.length - 1; i >= 0; i--) { const q = popups[i]; q.y -= 0.8; if (--q.life <= 0) popups.splice(i, 1); }
   jumpPressed = firePressed = startPressed = false;
+  navX = navY = 0; backPressed = false;
 }
 
 /* ---------------- backgrounds ---------------- */
@@ -1774,6 +1862,125 @@ function renderHUD() {
   if (muted) txt('MUTED', W - 14, 60, 12, '#fff', 'right', '#000');
 }
 
+function drawMenuButton(b, sel, title, ar, sub) {
+  const pulse = sel ? 0.5 + 0.5 * Math.sin(frame * 0.12) : 0;
+  ctx.fillStyle = sel ? 'rgba(206,17,38,.88)' : 'rgba(12,7,5,.8)';
+  R(b.x, b.y, b.w, b.h);
+  if (sel) { ctx.globalAlpha = 0.14 + pulse * 0.14; ctx.fillStyle = '#ffd34d'; R(b.x + 6, b.y + 6, b.w - 12, b.h - 12); ctx.globalAlpha = 1; }
+  ctx.fillStyle = sel ? '#ffd34d' : 'rgba(255,255,255,.32)';
+  R(b.x, b.y, b.w, 3); R(b.x, b.y + b.h - 3, b.w, 3); R(b.x, b.y, 3, b.h); R(b.x + b.w - 3, b.y, 3, b.h);
+  ctx.fillStyle = '#ce1126'; R(b.x + 16, b.y + 15, 5, 30);
+  ctx.fillStyle = '#007a3d'; R(b.x + 16, b.y + 37, 5, 8);
+  txt(title, b.x + 34, b.y + 22, 23, '#fff', 'left', '#000');
+  txt(ar, b.x + b.w - 18, b.y + 22, 21, '#ffe9b0', 'right', '#000');
+  txt(sub, b.x + 34, b.y + 44, 12, sel ? '#ffe9b0' : '#d3c3aa', 'left');
+  if (sel && (frame >> 4) % 2) txt('▶', b.x - 20, b.y + b.h / 2, 20, '#ffd34d', 'center', '#000');
+}
+
+function cardArt(def, px, py, pw, ph) {
+  const gy = py + ph;
+  if (def.theme === 'amman') {
+    ctx.fillStyle = '#b9a375';
+    ctx.beginPath(); ctx.moveTo(px - 6, gy + 2); ctx.quadraticCurveTo(px + pw * 0.52, gy - 52, px + pw + 6, gy + 2); ctx.lineTo(px + pw + 6, gy + 4); ctx.lineTo(px - 6, gy + 4); ctx.closePath(); ctx.fill();
+    const bx = px + pw * 0.5 - 24, by = gy - 40;
+    ctx.fillStyle = '#efe3c6';
+    for (let k = 0; k < 3; k++) R(bx + k * 18, by, 7, 22);
+    R(bx - 4, by - 6, 48, 7);
+    ctx.fillStyle = '#d9cba6'; R(bx - 10, by + 22, 60, 4);
+    ctx.fillStyle = '#8d6a3f'; R(bx + 52, by - 34, 3, 62);
+    ctx.fillStyle = '#ce1126'; R(bx + 55, by - 34, 18, 10);
+    ctx.fillStyle = '#fff'; R(bx + 55, by - 30, 18, 3);
+    for (let k = 0; k < 6; k++) {
+      const hh = 9 + ((k * 7) % 15), hx = px + 3 + k * 32;
+      ctx.fillStyle = k % 2 ? '#eadfc6' : '#d3c19c'; R(hx, gy - hh, 26, hh);
+      ctx.fillStyle = '#7d6842'; R(hx, gy - hh, 26, 2);
+      ctx.fillStyle = 'rgba(80,70,50,.5)'; R(hx + 4, gy - hh + 5, 4, 4); R(hx + 15, gy - hh + 5, 4, 4);
+    }
+  } else if (def.theme === 'petra') {
+    ctx.fillStyle = '#a95e47'; R(px, py, 24, ph); R(px + pw - 26, py, 26, ph);
+    ctx.fillStyle = '#c27d62'; R(px + 6, py, 10, ph); R(px + pw - 18, py, 8, ph);
+    const cx = px + pw / 2, bw = 66;
+    ctx.fillStyle = '#e6ab86'; tri(ctx, cx - bw / 2 - 8, gy - 48, cx, gy - 74, cx + bw / 2 + 8, gy - 48);
+    ctx.fillStyle = '#d99a76'; R(cx - bw / 2, gy - 48, bw, 48);
+    ctx.fillStyle = '#c7835f'; for (let k = 0; k < 5; k++) R(cx - bw / 2 + 7 + k * 12, gy - 41, 5, 41);
+    ctx.fillStyle = '#f0bd98'; R(cx - bw / 2 - 2, gy - 50, bw + 4, 4);
+    ctx.fillStyle = '#5e2f24'; R(cx - 8, gy - 26, 16, 26);
+    ctx.fillStyle = '#e0a37e'; R(cx - 10, gy - 3, 20, 3);
+    ctx.fillStyle = '#8f4a36'; tri(ctx, cx - 12, gy - 74, cx, gy - 84, cx + 12, gy - 74);
+  } else if (def.theme === 'rum') {
+    for (let k = 0; k < 16; k++) { ctx.fillStyle = k % 3 ? 'rgba(255,240,200,.7)' : 'rgba(255,210,140,.8)'; R(px + ((k * 53) % pw), py + ((k * 29) % 52), 1.6, 1.6); }
+    ctx.fillStyle = '#a34a2c';
+    ctx.beginPath(); ctx.moveTo(px - 4, gy); ctx.lineTo(px + 14, py + 56); ctx.lineTo(px + 44, py + 52); ctx.lineTo(px + 62, gy); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(px + pw - 52, gy); ctx.lineTo(px + pw - 38, py + 62); ctx.lineTo(px + pw - 6, py + 58); ctx.lineTo(px + pw + 6, gy); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#7c3620'; R(px + 16, py + 56, 28, 4); R(px + pw - 38, py + 62, 32, 4);
+    ctx.fillStyle = '#5b2414'; camelShape(ctx, px + pw / 2 + 8, gy - 5, 1.15);
+    ctx.fillStyle = '#ffd27a'; ell(ctx, px + pw - 26, py + 18, 9, 9);
+    ctx.fillStyle = '#1d1440'; ell(ctx, px + pw - 22, py + 16, 8, 8);
+  } else {
+    ctx.fillStyle = '#a9c3c4';
+    ctx.beginPath(); ctx.moveTo(px - 4, gy + 2); ctx.quadraticCurveTo(px + pw * 0.5, gy - 50, px + pw + 4, gy + 2); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#c8b98d';
+    ctx.beginPath(); ctx.moveTo(px - 4, gy + 2); ctx.quadraticCurveTo(px + pw * 0.3, gy - 30, px + pw + 4, gy + 2); ctx.closePath(); ctx.fill();
+    // mosque dome and minaret on the tell
+    const tx = px + 116;
+    ctx.fillStyle = '#efe9db'; R(tx, gy - 54, 5, 38);
+    ctx.fillStyle = '#d8cfbd'; R(tx - 4, gy - 40, 13, 3);
+    ctx.fillStyle = '#e8e0d0'; tri(ctx, tx - 4, gy - 54, tx + 2.5, gy - 66, tx + 9, gy - 54);
+    ctx.fillStyle = '#f1ecdf'; ell(ctx, px + 138, gy - 26, 10, 8); R(px + 128, gy - 26, 20, 12);
+    ctx.fillStyle = '#d9cdb2'; R(px + 128, gy - 16, 20, 2);
+    // Hesbeh market hall with steel truss
+    const mx = px + 10, mw = 70, mt = gy - 24;
+    ctx.fillStyle = '#e7d9ba'; R(mx, mt, mw, 22);
+    ctx.fillStyle = '#56514b'; R(mx, gy - 4, mw, 4);
+    ctx.fillStyle = '#2a1d12'; R(mx + 26, mt + 6, 18, 16);
+    ctx.strokeStyle = '#5e7a71'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(mx - 3, mt); ctx.quadraticCurveTo(mx + mw / 2, mt - 26, mx + mw + 3, mt); ctx.stroke();
+    ctx.lineWidth = 1.2;
+    for (let k = 1; k < 5; k++) { const xx = mx + k * mw / 5; ctx.beginPath(); ctx.moveTo(xx, mt); ctx.lineTo(xx, mt - Math.sin(k / 5 * Math.PI) * 20); ctx.stroke(); }
+    ctx.fillStyle = '#d4352a'; ell(ctx, mx + 8, gy - 8, 3, 3);
+    ctx.fillStyle = '#ef8f22'; ell(ctx, mx + 16, gy - 7, 3, 3);
+    ctx.fillStyle = '#5fa046'; ell(ctx, mx + 24, gy - 8, 3, 3);
+    // white limestone houses stepping across the hill
+    const hs = [[px + 84, gy - 22, 22, 18], [px + 104, gy - 30, 20, 26], [px + 126, gy - 24, 22, 20], [px + 148, gy - 18, 26, 14], [px + 170, gy - 26, 16, 22]];
+    for (let k = 0; k < hs.length; k++) {
+      const s = hs[k];
+      ctx.fillStyle = k % 2 ? '#f4efe2' : '#e7ddc6'; R(s[0], s[1], s[2], s[3]);
+      ctx.fillStyle = '#57524c'; R(s[0], s[1], s[2], 2.5);
+      ctx.fillStyle = 'rgba(70,60,45,.55)'; R(s[0] + 4, s[1] + 6, 4, 4); R(s[0] + s[2] - 9, s[1] + 6, 4, 4);
+    }
+    // olive trees
+    for (let k = 0; k < 4; k++) {
+      const ox = px + 14 + k * 22;
+      ctx.fillStyle = '#5f7d4f'; ctx.beginPath(); ctx.arc(ox, gy - 12, 4, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#7b8f5c'; R(ox - 1, gy - 10, 2, 4);
+    }
+  }
+}
+
+function drawWorldCard(i, sel) {
+  const def = LEVELS[i], r = cardRect(i);
+  const px = r.x + 4, py = r.y + 4, pw = r.w - 8, ph = 112;
+  ctx.fillStyle = sel ? '#3a2417' : '#241811'; R(r.x, r.y, r.w, r.h);
+  const th = THEMES[def.theme];
+  for (let k = 0; k < th.sky.length; k++) {
+    ctx.fillStyle = th.sky[k];
+    R(px, py + k * ph / th.sky.length, pw, ph / th.sky.length + 1);
+  }
+  ctx.save();
+  ctx.beginPath(); ctx.rect(px, py, pw, ph); ctx.clip();
+  cardArt(def, px, py, pw, ph);
+  ctx.restore();
+  ctx.fillStyle = sel ? 'rgba(206,17,38,.94)' : 'rgba(10,6,4,.72)';
+  R(r.x + 4, py + ph, r.w - 8, r.h - ph - 4);
+  txt('WORLD ' + (i + 1), r.x + 12, py + ph + 16, 10, '#ffd34d', 'left');
+  txt(def.name, r.x + r.w / 2, py + ph + 40, 20, '#fff', 'center', '#000');
+  txt(def.ar, r.x + r.w / 2, py + ph + 62, 16, '#ffe9b0', 'center');
+  if (sel) { const oy = Math.sin(frame * 0.15) * 3; ctx.fillStyle = '#ffd34d'; tri(ctx, r.x + r.w / 2 - 9, r.y - 16 + oy, r.x + r.w / 2 + 9, r.y - 16 + oy, r.x + r.w / 2, r.y - 5 + oy); }
+  ctx.strokeStyle = sel ? '#ffd34d' : 'rgba(255,255,255,.25)';
+  ctx.lineWidth = sel ? 3 : 1.5;
+  ctx.strokeRect(r.x + 1, r.y + 1, r.w - 2, r.h - 2);
+}
+
 function panel(y, h) {
   ctx.fillStyle = 'rgba(15,8,6,.72)'; R(0, y, W, h);
   ctx.fillStyle = '#000'; R(0, y, W, 4); ctx.fillStyle = '#fff'; R(0, y + 4, W, 4); ctx.fillStyle = '#007a3d'; R(0, y + 8, W, 4);
@@ -1785,23 +1992,41 @@ function render() {
   if (state === 'title') {
     camX = (frame * 0.6) % (L.w * T - W);
     renderWorld();
-    ctx.fillStyle = 'rgba(20,10,5,.35)'; R(0, 0, W, H);
-    wavingFlag(W / 2 - 66, 44, 132, 66);
-    txt('SUPER NASHMI', W / 2, 176, 84, '#000', 'center', '#000');
-    txt('SUPER NASHMI', W / 2, 170, 84, '#ce1126', 'center', '#fff');
-    txt('سوبر نشمي', W / 2, 246, 46, '#fff', 'center', '#000');
-    txt('A Jordanian adventure: Amman → Petra → Wadi Rum → Irbid', W / 2, 296, 19, '#ffe9b0', 'center', '#000');
-    ctx.save(); ctx.translate(W / 2 - 370, 244); ctx.scale(2.4, 2.4); drawHero(0, 0, BIG_H, 1, 0, false, 1 + (Math.floor(frame / 14) % 2)); ctx.restore();
-    drawMansaf(W / 2 + 320, 320, 2.6);
-    if ((frame >> 5) % 2) txt('PRESS ENTER OR TAP TO START  —  !يلا', W / 2, 356, 24, '#fff', 'center', '#000');
-    ctx.fillStyle = 'rgba(0,0,0,.55)'; R(W / 2 - 310, 396, 620, 96);
-    txt('MOVE  ← →  or  A D', W / 2 - 290, 418, 16, '#fff', 'left');
-    txt('JUMP  SPACE / ↑ / W', W / 2 - 290, 444, 16, '#fff', 'left');
-    txt('RUN + THROW FALAFEL  SHIFT / X', W / 2 - 290, 470, 16, '#fff', 'left');
-    txt('MANSAF  makes you big', W / 2 + 60, 418, 16, '#ffe9b0', 'left');
-    txt('DALLAH  gives falafel power', W / 2 + 60, 444, 16, '#ffe9b0', 'left');
-    txt('P pause   M mute', W / 2 + 60, 470, 16, '#fff', 'left');
-    if (hiScore) txt('HI-SCORE  ' + String(hiScore).padStart(6, '0'), W / 2, 516, 17, '#ffd34d', 'center', '#000');
+    ctx.fillStyle = 'rgba(20,10,5,.38)'; R(0, 0, W, H);
+    wavingFlag(W / 2 - 66, 22, 132, 66);
+    ctx.save(); ctx.translate(W / 2 - 392, 148); ctx.scale(1.5, 1.5); drawHero(0, 0, BIG_H, 1, 0, false, 1 + (Math.floor(frame / 14) % 2)); ctx.restore();
+    drawMansaf(W / 2 + 316, 212, 1.7);
+    txt('SUPER NASHMI', W / 2, 140, 76, '#000', 'center', '#000');
+    txt('SUPER NASHMI', W / 2, 134, 76, '#ce1126', 'center', '#fff');
+    txt('سوبر نشمي', W / 2, 196, 40, '#fff', 'center', '#000');
+    txt('A Jordanian adventure: Amman → Petra → Wadi Rum → Irbid', W / 2, 234, 17, '#ffe9b0', 'center', '#000');
+    drawMenuButton(TITLE_BTNS[0], titleSel === 0, 'STORY MODE', 'القصة', 'Play all four worlds in order — Amman → Petra → Wadi Rum → Irbid');
+    drawMenuButton(TITLE_BTNS[1], titleSel === 1, 'SELECT WORLD', 'اختر عالم', 'Jump straight into any world you like');
+    if ((frame >> 5) % 2) txt('↑ ↓  choose      ENTER  play      or tap a button', W / 2, 444, 14, '#fff', 'center', '#000');
+    ctx.fillStyle = 'rgba(0,0,0,.5)'; R(0, 460, W, 80);
+    txt('MOVE  ← → / A D      JUMP  SPACE / ↑ / W      RUN + FALAFEL  SHIFT / X      PAUSE  P      MUTE  M', W / 2, 478, 13, '#fff', 'center', '#000');
+    txt('MANSAF makes you big   •   DALLAH gives falafel power   •   ENTER skips world intros', W / 2, 502, 13, '#ffe9b0', 'center');
+    if (hiScore) txt('HI-SCORE  ' + String(hiScore).padStart(6, '0'), W / 2, 524, 15, '#ffd34d', 'center', '#000');
+    return;
+  }
+  if (state === 'select') {
+    const selDef = LEVELS[selectSel];
+    ctx.fillStyle = '#120a07'; R(0, 0, W, H);
+    ctx.globalAlpha = 0.16; ctx.fillStyle = THEMES[selDef.theme].sky[0]; R(0, 0, W, H); ctx.globalAlpha = 1;
+    ctx.fillStyle = '#000'; R(0, 0, W, 10);
+    ctx.fillStyle = '#fff'; R(0, 10, W, 6);
+    ctx.fillStyle = '#007a3d'; R(0, 16, W, 6);
+    ctx.fillStyle = '#ce1126'; tri(ctx, 0, 0, 28, 11, 0, 22);
+    txt('SELECT WORLD', W / 2, 58, 38, '#ffd34d', 'center', '#000');
+    txt('اختر عالمك', W / 2, 94, 23, '#fff', 'center', '#000');
+    for (let i = 0; i < LEVELS.length; i++) drawWorldCard(i, i === selectSel);
+    txt('← →  choose      ENTER  play      ESC  back', W / 2, 394, 15, '#ffe9b0', 'center', '#000');
+    const bb = SELECT_BACK;
+    ctx.fillStyle = '#241811'; R(bb.x, bb.y, bb.w, bb.h);
+    ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 2; ctx.strokeRect(bb.x + 1, bb.y + 1, bb.w - 2, bb.h - 2);
+    txt('← BACK TO MENU', bb.x + bb.w / 2, bb.y + bb.h / 2, 15, '#fff', 'center');
+    if (hiScore) txt('HI-SCORE  ' + String(hiScore).padStart(6, '0'), W / 2, 490, 15, '#ffd34d', 'center', '#000');
+    txt('tap a card to play', W / 2, 514, 12, 'rgba(255,255,255,.55)', 'center');
     return;
   }
   if (state === 'intro') {
@@ -1843,6 +2068,7 @@ function render() {
     ctx.fillStyle = 'rgba(0,0,0,.55)'; R(0, 0, W, H);
     txt('PAUSED', W / 2, H / 2 - 16, 54, '#fff', 'center', '#000');
     txt('استراحة شاي  —  tea break. Press P to continue', W / 2, H / 2 + 34, 20, '#ffe9b0', 'center');
+    txt('ESC  quit to menu', W / 2, H / 2 + 66, 15, 'rgba(255,255,255,.75)', 'center');
   }
 }
 
@@ -1861,6 +2087,7 @@ toTitle();
 window.__nashmi = {
   update, render, keys, press, startGame,
   get s() { return { state, x: player.x, y: player.y, dead: player.dead, lives, levelIdx, score, onGround: player.onGround, vx: player.vx, vy: player.vy, power: player.power }; },
+  get menu() { return { state, titleSel, selectSel, stateT, frame }; },
   get L() { return L; }, get p() { return player; }, solidAt,
   skipIntro() { if (state === 'intro') { state = 'play'; stateT = 0; } },
   warp(level, tile, power) {

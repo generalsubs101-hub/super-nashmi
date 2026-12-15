@@ -6,6 +6,11 @@ The Irbid world features مقهى الكمال, بيت عرار, بيت النا
 
 **Play it:** https://generalsubs101-hub.github.io/super-nashmi/
 
+## Modes
+
+- **Story Mode** — play all four worlds in order: Amman → Petra → Wadi Rum → Irbid.
+- **Select World** — pick any world and jump straight into it.
+
 ## Controls
 
 | Action | Keys |
@@ -14,6 +19,7 @@ The Irbid world features مقهى الكمال, بيت عرار, بيت النا
 | Jump | Space, ↑ or W |
 | Run / throw falafel | Shift or X |
 | Pause / mute | P / M |
+| Menus | ← → ↑ ↓ and Enter, Esc to go back |
 
 On phones and tablets, on-screen buttons appear automatically.
 
