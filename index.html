@@ -86,11 +86,14 @@ const TITLE_BTNS = [
   { x: W / 2 - 210, y: 292, w: 420, h: 60 },
   { x: W / 2 - 210, y: 364, w: 420, h: 60 }
 ];
-const SELECT_BACK = { x: W / 2 - 100, y: 418, w: 200, h: 40 };
+const SELECT_BACK = { x: W / 2 - 100, y: 470, w: 200, h: 30 };
 function cardRect(i) {
-  const n = LEVELS.length, gap = 16, cw = Math.min(190, (W - 96 - (n - 1) * gap) / n), ch = 210;
-  const x0 = (W - (n * cw + (n - 1) * gap)) / 2;
-  return { x: x0 + i * (cw + gap), y: 156, w: cw, h: ch };
+  const cols = Math.min(5, LEVELS.length), rows = Math.ceil(LEVELS.length / cols);
+  const gapX = 12, gapY = 8, cw = Math.floor((W - 64 - (cols - 1) * gapX) / cols), ch = 118;
+  const x0 = (W - (cols * cw + (cols - 1) * gapX)) / 2;
+  const y0 = 96 + Math.max(0, (3 - rows) * 62);
+  const col = i % cols, row = (i / cols) | 0;
+  return { x: x0 + col * (cw + gapX), y: y0 + row * (ch + gapY), w: cw, h: ch };
 }
 cv.addEventListener('pointerdown', e => {
   initAudio();
@@ -245,7 +248,17 @@ const THEMES = {
   amman: { sky: ['#62b8ee', '#cfeafb', '#f2f6ea'], ground: '#d8c49a', groundDark: '#bfa878', groundTop: '#f4ead0', brick: '#dba866', mortar: '#8f6332', stone: '#c9b086', stoneDark: '#7d6842', stoneLight: '#fbf5e4' },
   petra: { sky: ['#f0a96c', '#f9d3a0', '#fdeccf'], ground: '#c8775b', groundDark: '#a95e47', groundTop: '#eaae8c', brick: '#de9575', mortar: '#9f5943', stone: '#c27d62', stoneDark: '#93513d', stoneLight: '#e6aa8c' },
   rum: { sky: ['#1d1440', '#5a2a66', '#c04d5e', '#f59a4a', '#ffd27a'], ground: '#c2512c', groundDark: '#9d3e20', groundTop: '#ee8d47', brick: '#b96a43', mortar: '#743821', stone: '#9f5536', stoneDark: '#6e331e', stoneLight: '#cf8057' },
-  irbid: { sky: ['#3f8fd8', '#8ec8f0', '#d9eef8', '#f8f1df'], ground: '#d9c69c', groundDark: '#bba77c', groundTop: '#f3e8cc', brick: '#e3c48a', mortar: '#8a6a3c', stone: '#b3a68a', stoneDark: '#59555a', stoneLight: '#f4eddb' }
+  irbid: { sky: ['#3f8fd8', '#8ec8f0', '#d9eef8', '#f8f1df'], ground: '#d9c69c', groundDark: '#bba77c', groundTop: '#f3e8cc', brick: '#e3c48a', mortar: '#8a6a3c', stone: '#b3a68a', stoneDark: '#59555a', stoneLight: '#f4eddb' },
+  jerash: { sky: ['#4f9fe0', '#9fd0f2', '#f3efe0'], ground: '#d9c9a4', groundDark: '#bda87c', groundTop: '#f5edd6', brick: '#dcc79a', mortar: '#8d7448', stone: '#c8b592', stoneDark: '#7d6a48', stoneLight: '#fbf5e6' },
+  ajloun: { sky: ['#3f86cf', '#8fc6e8', '#e2f1e6'], ground: '#b9ac86', groundDark: '#9c8f6c', groundTop: '#e8e0c2', brick: '#cdbb8f', mortar: '#7b6b47', stone: '#a99b7c', stoneDark: '#5d5545', stoneLight: '#efe8d2' },
+  salt: { sky: ['#57a0dd', '#a8d3f0', '#f7ecd2'], ground: '#cda972', groundDark: '#b08f5c', groundTop: '#f0dcb0', brick: '#d9b273', mortar: '#8a6432', stone: '#c09a63', stoneDark: '#7a5c33', stoneLight: '#f7e6c0' },
+  madaba: { sky: ['#6db3e8', '#b7dcf5', '#f6efdb'], ground: '#d3c4a4', groundDark: '#b6a684', groundTop: '#f2e9d4', brick: '#dfcdaa', mortar: '#8f7a52', stone: '#c4b393', stoneDark: '#7c6c4c', stoneLight: '#fbf6e8' },
+  karak: { sky: ['#5f9ed6', '#a7cbe8', '#e8e2cc'], ground: '#b89a6e', groundDark: '#9a7d52', groundTop: '#dbc59a', brick: '#c7a878', mortar: '#7d6038', stone: '#b09268', stoneDark: '#6b5334', stoneLight: '#e6d6b4' },
+  tafilah: { sky: ['#5aa6e0', '#a8d6f0', '#f0e6cf'], ground: '#c08a66', groundDark: '#a06f4e', groundTop: '#dfb18c', brick: '#c99070', mortar: '#8a5c40', stone: '#bd8a68', stoneDark: '#7d563a', stoneLight: '#eec5a4' },
+  maan: { sky: ['#62a9df', '#b4d8ef', '#f4ecd8'], ground: '#c7ac80', groundDark: '#a98f64', groundTop: '#e6d3ac', brick: '#d3b98c', mortar: '#8a7048', stone: '#bfa47a', stoneDark: '#6f5a3a', stoneLight: '#efe2c4' },
+  aqaba: { sky: ['#3f9fdc', '#8fd1ef', '#e6f6f2'], ground: '#d9c39a', groundDark: '#bca67e', groundTop: '#f2e5c4', brick: '#e0c79c', mortar: '#8f7a52', stone: '#c3a97f', stoneDark: '#6f5c3c', stoneLight: '#fbf3de' },
+  mafraq: { sky: ['#5aa0d6', '#a9cde8', '#e9e4d6'], ground: '#8e8578', groundDark: '#6f675c', groundTop: '#b9b0a0', brick: '#7d7468', mortar: '#4e463c', stone: '#8a8175', stoneDark: '#3f3a32', stoneLight: '#cfc7b8' },
+  zarqa: { sky: ['#63a9dd', '#b3d6ee', '#f5edd6'], ground: '#c2ab84', groundDark: '#a58e68', groundTop: '#dfcba6', brick: '#c9b08a', mortar: '#826a46', stone: '#b59d76', stoneDark: '#66543a', stoneLight: '#eadfc0' }
 };
 const FOE = { scorpion: { w: 30, h: 20, speed: 1.0 }, goat: { w: 34, h: 28, speed: 1.6 }, bird: { w: 30, h: 20, speed: 1.7 } };
 
@@ -273,6 +286,7 @@ const LEVELS = [
       b.decor('olive', 5, 12, 33, 52, 87, 113, 127, 150, 178);
       b.decor('palm', 9, 59, 103, 164, 186, 196);
       b.decor('saber', 26, 72, 133);
+      b.item('mansaf', 52); b.item('dallah', 112); b.decor('stall', 6);
     } },
   { name: 'PETRA', ar: 'البترا', theme: 'petra', width: 212, flag: 192, goal: 198, checkpoint: 111,
     build(b) {
@@ -294,6 +308,7 @@ const LEVELS = [
       b.decor('rock', 8, 31, 59, 97, 122, 148, 174, 188);
       b.decor('shrub', 5, 18, 39, 70, 90, 113, 138, 163, 195, 206);
       b.decor('olive', 53, 144);
+      b.item('mansaf', 30); b.item('dallah', 120); b.decor('stall', 6);
     } },
   { name: 'WADI RUM', ar: 'وادي رم', theme: 'rum', width: 222, flag: 203, goal: 209, checkpoint: 103,
     build(b) {
@@ -317,6 +332,7 @@ const LEVELS = [
       b.decor('shrub', 4, 9, 28, 45, 64, 88, 105, 117, 135, 150, 160, 179, 199, 215);
       b.decor('rock', 16, 58, 93, 130, 170, 206);
       b.decor('palm', 2, 219);
+      b.item('mansaf', 40); b.item('dallah', 105); b.decor('stall', 6);
     } },
   { name: 'IRBID', ar: 'إربد', theme: 'irbid', width: 232, flag: 212, goal: 219, checkpoint: 148,
     build(b) {
@@ -365,6 +381,320 @@ const LEVELS = [
       b.decor('palm', 15, 52, 122, 158, 228);
       b.decor('shrub', 2, 24, 45, 66, 89, 128, 163, 178, 204);
       b.decor('saber', 20, 61, 72, 125, 171, 211);
+      b.item('mansaf', 33); b.item('dallah', 110); b.decor('stall', 6);
+    } },
+  { name: 'JERASH', ar: 'جرش', theme: 'jerash', width: 240, flag: 221, goal: 228, checkpoint: 120,
+    build(b) {
+      b.row(14, 9, '?B?'); b.foe('scorpion', 17);
+      b.gap(21, 3); b.coins(21, 10, 3);
+      b.row(27, 9, 'B?B?B'); b.foe('goat', 30);
+      b.col(35, 3); b.foe('scorpion', 38); b.col(41, 2);
+      b.gap(45, 2); b.coins(45, 10, 2); b.foe('scorpion', 49);
+      b.stairs(53, 4, 1); b.gap(57, 3); b.coins(57, 6, 3); b.stairs(60, 4, -1);
+      b.row(66, 9, 'B?BB'); b.foe('bird', 69, 6);
+      b.gap(73, 2); b.gap(77, 2); b.coins(73, 10, 2); b.coins(77, 10, 2);
+      b.row(84, 9, 'BMB'); b.item('mansaf', 85); b.item('dallah', 90);
+      b.foe('goat', 81); b.foe('scorpion', 88); b.foe('scorpion', 92);
+      b.col(99, 4); b.gap(103, 3); b.coins(103, 7, 3); b.col(107, 2);
+      b.row(111, 9, '?B?B?'); b.foe('bird', 114, 5);
+      b.stairs(121, 5, 1); b.gap(126, 3); b.coins(126, 6, 3); b.stairs(129, 5, -1);
+      b.foe('goat', 135); b.foe('scorpion', 138);
+      b.row(142, 9, 'BB?BB'); b.row(147, 6, 'BBB'); b.coins(147, 5, 3); b.foe('bird', 144, 7);
+      b.gap(152, 2); b.gap(156, 2); b.coins(152, 10, 2); b.coins(156, 10, 2);
+      b.row(161, 9, 'B?B'); b.foe('goat', 164); b.foe('scorpion', 168);
+      b.col(173, 3); b.col(177, 4); b.foe('bird', 180, 6);
+      b.row(185, 9, '?B?'); b.gap(190, 3); b.coins(190, 8, 3);
+      b.foe('scorpion', 196); b.row(198, 9, 'BB'); b.foe('goat', 202);
+      b.stairs(206, 7, 1); b.pillar(213, 7);
+      b.decor('stall', 6);
+      b.decor('hadrian', 15);
+      b.decor('ovalplaza', 33);
+      b.decor('artemis', 66);
+      b.decor('hippodrome', 98);
+      b.decor('olive', 9, 30, 51, 68, 86, 112, 132, 165, 180, 205, 232);
+      b.decor('palm', 44, 108, 150, 210);
+      b.decor('shrub', 2, 26, 48, 80, 100, 140, 175, 200, 235);
+    } },
+  { name: 'AJLOUN', ar: 'عجلون', theme: 'ajloun', width: 234, flag: 215, goal: 222, checkpoint: 116,
+    build(b) {
+      b.row(13, 9, '?B?'); b.foe('scorpion', 16);
+      b.col(19, 3); b.gap(23, 3); b.coins(23, 10, 3); b.col(27, 2); b.foe('bird', 30, 6);
+      b.row(33, 9, 'B?B'); b.foe('goat', 36);
+      b.gap(40, 2); b.coins(40, 10, 2); b.stairs(44, 4, 1); b.gap(48, 3); b.coins(48, 6, 3); b.stairs(51, 4, -1);
+      b.row(57, 9, 'BB?BB'); b.foe('scorpion', 60); b.foe('scorpion', 63);
+      b.row(67, 9, 'BMB'); b.item('mansaf', 71); b.item('dallah', 75); b.foe('goat', 69);
+      b.gap(79, 3); b.coins(79, 7, 3); b.foe('bird', 84, 7);
+      b.col(88, 4); b.gap(92, 3); b.coins(92, 7, 3); b.col(96, 3);
+      b.row(100, 9, '?B?B?'); b.foe('goat', 103);
+      b.gap(109, 2); b.gap(113, 2); b.coins(109, 10, 2); b.coins(113, 10, 2);
+      b.stairs(119, 5, 1); b.gap(124, 3); b.coins(124, 6, 3); b.stairs(127, 5, -1);
+      b.foe('scorpion', 133); b.foe('goat', 136);
+      b.row(140, 9, 'BB?BB'); b.row(145, 6, 'BBB'); b.coins(145, 5, 3); b.foe('bird', 142, 7);
+      b.gap(150, 2); b.gap(154, 2); b.coins(150, 10, 2); b.coins(154, 10, 2);
+      b.foe('goat', 159); b.row(162, 9, 'B?B'); b.foe('scorpion', 166);
+      b.col(170, 3); b.col(174, 4); b.foe('bird', 178, 6);
+      b.row(182, 9, '?B?'); b.gap(187, 3); b.coins(187, 8, 3);
+      b.foe('scorpion', 193); b.row(196, 9, 'BB'); b.foe('goat', 200);
+      b.stairs(204, 6, 1); b.pillar(211, 6);
+      b.decor('stall', 6);
+      b.decor('ajlouncast', 16);
+      b.decor('marelias', 58);
+      b.decor('telfric', 87);
+      b.decor('forest', 104, 118, 138);
+      b.decor('pine', 30, 45, 70, 95, 130, 150, 165, 190, 210, 228);
+      b.decor('olive', 9, 36, 66, 100, 145, 175, 200, 230);
+      b.decor('shrub', 2, 25, 49, 80, 110, 125, 155, 182, 218);
+    } },
+  { name: 'SALT', ar: 'السلط', theme: 'salt', width: 236, flag: 217, goal: 224, checkpoint: 114,
+    build(b) {
+      b.row(15, 9, '?B?'); b.foe('scorpion', 18);
+      b.col(22, 3); b.gap(26, 2); b.coins(26, 10, 2); b.col(30, 2);
+      b.row(34, 9, 'B?B?B'); b.foe('goat', 37);
+      b.gap(42, 3); b.coins(42, 10, 3); b.stairs(46, 4, 1); b.gap(50, 3); b.coins(50, 6, 3); b.stairs(53, 4, -1);
+      b.row(59, 9, 'BB?BB'); b.foe('scorpion', 62); b.foe('scorpion', 65);
+      b.row(72, 9, 'BMB'); b.item('mansaf', 77); b.item('dallah', 81); b.foe('goat', 69);
+      b.gap(85, 3); b.coins(85, 7, 3); b.foe('bird', 89, 6);
+      b.col(93, 4); b.gap(97, 2); b.coins(97, 10, 2); b.col(101, 2);
+      b.row(105, 9, '?B?'); b.foe('scorpion', 108);
+      b.stairs(117, 5, 1); b.gap(122, 3); b.coins(122, 6, 3); b.stairs(125, 5, -1);
+      b.foe('goat', 131); b.foe('bird', 134, 7);
+      b.row(138, 9, 'BB?BB'); b.row(143, 6, 'BBB'); b.coins(143, 5, 3);
+      b.gap(148, 2); b.gap(152, 2); b.coins(148, 10, 2); b.coins(152, 10, 2);
+      b.row(157, 9, 'B?B'); b.foe('scorpion', 160); b.foe('goat', 164);
+      b.col(168, 3); b.col(172, 4); b.foe('bird', 176, 6);
+      b.row(180, 9, '?B?'); b.gap(185, 3); b.coins(185, 8, 3);
+      b.foe('scorpion', 191); b.row(194, 9, 'BB'); b.foe('goat', 198);
+      b.stairs(203, 6, 1); b.pillar(210, 6);
+      b.decor('stall', 6);
+      b.decor('saltold', 18);
+      b.decor('joshua', 58);
+      b.decor('oldmarket', 133);
+      b.decor('saltmosque', 163);
+      b.decor('saltold', 197);
+      b.decor('olive', 10, 33, 70, 105, 145, 175, 205, 230);
+      b.decor('palm', 45, 100, 140, 225);
+      b.decor('shrub', 2, 28, 47, 68, 95, 120, 155, 182, 218);
+    } },
+  { name: 'MADABA', ar: 'مادبا', theme: 'madaba', width: 234, flag: 215, goal: 222, checkpoint: 112,
+    build(b) {
+      b.row(15, 9, '?B?'); b.foe('scorpion', 18);
+      b.gap(21, 2); b.coins(21, 10, 2);
+      b.row(26, 9, 'B?B?B'); b.foe('goat', 29); b.col(33, 3); b.foe('scorpion', 36);
+      b.gap(39, 2); b.coins(39, 10, 2);
+      b.stairs(43, 4, 1); b.gap(47, 3); b.coins(47, 6, 3); b.stairs(50, 4, -1);
+      b.row(55, 9, 'BMB'); b.item('mansaf', 60); b.item('dallah', 65); b.foe('goat', 58);
+      b.foe('bird', 63, 6); b.gap(69, 3); b.coins(69, 7, 3);
+      b.col(74, 3); b.col(78, 4); b.foe('scorpion', 82); b.foe('scorpion', 85);
+      b.row(89, 9, '?B?B?'); b.foe('bird', 92, 5);
+      b.gap(96, 2); b.coins(96, 10, 2); b.gap(100, 2); b.coins(100, 10, 2);
+      b.row(104, 9, 'BB?BB'); b.foe('goat', 107);
+      b.stairs(116, 5, 1); b.gap(121, 3); b.coins(121, 6, 3); b.stairs(124, 5, -1);
+      b.foe('scorpion', 130); b.row(133, 9, 'B?B'); b.foe('goat', 136);
+      b.row(140, 9, 'BBBB'); b.row(145, 6, 'BBB'); b.coins(145, 5, 3); b.foe('bird', 142, 7);
+      b.gap(150, 2); b.gap(154, 2); b.coins(150, 10, 2); b.coins(154, 10, 2);
+      b.foe('goat', 160); b.foe('scorpion', 163);
+      b.col(167, 3); b.col(171, 4); b.foe('bird', 175, 6);
+      b.row(179, 9, '?B?'); b.gap(184, 3); b.coins(184, 8, 3);
+      b.foe('scorpion', 190); b.row(193, 9, 'BB'); b.foe('goat', 197);
+      b.stairs(202, 6, 1); b.pillar(209, 6);
+      b.decor('stall', 6);
+      b.decor('nebo', 16);
+      b.decor('apostles', 56);
+      b.decor('mosaicSchool', 78);
+      b.decor('madabahouse', 135);
+      b.decor('madabahouse', 190);
+      b.decor('olive', 9, 40, 52, 90, 110, 145, 170, 205, 228);
+      b.decor('palm', 24, 72, 128, 182);
+      b.decor('shrub', 2, 30, 68, 100, 138, 158, 200, 230);
+    } },
+  { name: 'KARAK', ar: 'الكرك', theme: 'karak', width: 242, flag: 223, goal: 230, checkpoint: 122,
+    build(b) {
+      b.row(14, 9, '?B?'); b.foe('scorpion', 17); b.foe('scorpion', 20);
+      b.gap(23, 2); b.coins(23, 10, 2);
+      b.row(28, 9, 'B?B?B'); b.foe('goat', 31);
+      b.col(35, 3); b.foe('bird', 38, 6); b.col(41, 3);
+      b.gap(45, 3); b.coins(45, 10, 3);
+      b.stairs(49, 4, 1); b.gap(53, 3); b.coins(53, 6, 3); b.stairs(56, 4, -1);
+      b.row(62, 9, 'BMB'); b.item('mansaf', 66); b.item('dallah', 70); b.foe('goat', 64);
+      b.gap(74, 3); b.coins(74, 7, 3); b.foe('bird', 78, 7);
+      b.col(82, 4); b.col(86, 2); b.foe('scorpion', 90); b.foe('scorpion', 93);
+      b.row(96, 9, '?B?B?'); b.foe('goat', 99);
+      b.gap(103, 2); b.coins(103, 10, 2); b.gap(107, 2); b.coins(107, 10, 2);
+      b.row(111, 9, 'BB?BB'); b.foe('bird', 114, 5); b.foe('scorpion', 117);
+      b.stairs(126, 5, 1); b.gap(131, 3); b.coins(131, 6, 3); b.stairs(134, 5, -1);
+      b.foe('goat', 140); b.foe('scorpion', 143);
+      b.row(147, 9, 'B?B'); b.row(151, 6, 'BBB'); b.coins(151, 5, 3); b.foe('bird', 149, 7);
+      b.gap(155, 2); b.gap(159, 2); b.coins(155, 10, 2); b.coins(159, 10, 2);
+      b.foe('goat', 165); b.foe('scorpion', 168);
+      b.col(172, 3); b.col(176, 4); b.foe('bird', 180, 6);
+      b.row(184, 9, '?B?'); b.gap(189, 3); b.coins(189, 8, 3);
+      b.foe('scorpion', 195); b.row(198, 9, 'BB'); b.foe('goat', 202);
+      b.stairs(207, 7, 1); b.pillar(214, 7);
+      b.decor('stall', 6);
+      b.decor('karakold', 16);
+      b.decor('mazar', 63);
+      b.decor('karakview', 92);
+      b.decor('karakold', 142);
+      b.decor('olive', 10, 33, 50, 68, 100, 120, 150, 178, 208, 235);
+      b.decor('shrub', 2, 26, 48, 80, 105, 130, 160, 190, 220);
+      b.decor('rock', 44, 88, 196);
+    } },
+  { name: 'TAFILAH', ar: 'الطفيلة', theme: 'tafilah', width: 236, flag: 217, goal: 224, checkpoint: 114,
+    build(b) {
+      b.row(15, 9, '?B?'); b.foe('scorpion', 18);
+      b.col(22, 3); b.gap(25, 2); b.coins(25, 10, 2); b.col(29, 2);
+      b.row(33, 9, 'B?B?B'); b.foe('goat', 36);
+      b.gap(41, 2); b.coins(41, 10, 2); b.stairs(45, 4, 1); b.gap(49, 3); b.coins(49, 6, 3); b.stairs(52, 4, -1);
+      b.row(58, 9, 'BB?BB'); b.foe('scorpion', 61); b.foe('bird', 64, 6);
+      b.row(67, 9, 'BMB'); b.item('mansaf', 71); b.item('dallah', 75); b.foe('goat', 69);
+      b.gap(79, 2); b.coins(79, 10, 2); b.gap(83, 2); b.coins(83, 10, 2);
+      b.col(88, 4); b.foe('scorpion', 92); b.col(95, 3);
+      b.row(99, 9, '?B?B?'); b.foe('bird', 102, 5);
+      b.gap(107, 2); b.gap(111, 2); b.coins(107, 10, 2); b.coins(111, 10, 2);
+      b.stairs(117, 5, 1); b.gap(122, 3); b.coins(122, 6, 3); b.stairs(125, 5, -1);
+      b.foe('goat', 131); b.foe('scorpion', 134);
+      b.row(138, 9, 'BB?BB'); b.row(143, 6, 'BBB'); b.coins(143, 5, 3); b.foe('bird', 140, 7);
+      b.gap(148, 2); b.gap(152, 2); b.coins(148, 10, 2); b.coins(152, 10, 2);
+      b.foe('goat', 158); b.row(161, 9, 'B?B'); b.foe('scorpion', 164);
+      b.col(168, 3); b.col(172, 4); b.foe('bird', 176, 6);
+      b.row(180, 9, '?B?'); b.gap(185, 3); b.coins(185, 8, 3);
+      b.foe('scorpion', 191); b.row(194, 9, 'BB'); b.foe('goat', 198);
+      b.stairs(202, 6, 1); b.pillar(209, 6);
+      b.decor('stall', 6);
+      b.decor('sela', 18);
+      b.decor('tannur', 35);
+      b.decor('afra', 66);
+      b.decor('dana', 135);
+      b.decor('olive', 10, 40, 56, 90, 110, 145, 170, 200, 230);
+      b.decor('shrub', 2, 28, 52, 80, 108, 130, 155, 182, 218);
+      b.decor('rock', 24, 60, 100, 160, 190);
+    } },
+  { name: "MA'AN", ar: 'معان', theme: 'maan', width: 238, flag: 219, goal: 226, checkpoint: 118,
+    build(b) {
+      b.row(15, 9, '?B?'); b.foe('scorpion', 18); b.foe('scorpion', 21);
+      b.gap(24, 2); b.coins(24, 10, 2);
+      b.row(29, 9, 'B?B?B'); b.foe('goat', 32);
+      b.col(36, 3); b.foe('bird', 39, 6); b.col(42, 2);
+      b.gap(45, 3); b.coins(45, 10, 3);
+      b.stairs(49, 4, 1); b.gap(53, 3); b.coins(53, 6, 3); b.stairs(56, 4, -1);
+      b.row(63, 9, 'BMB'); b.item('mansaf', 67); b.item('dallah', 72); b.foe('goat', 65);
+      b.gap(76, 3); b.coins(76, 7, 3); b.foe('bird', 80, 7);
+      b.col(84, 4); b.col(88, 2); b.foe('scorpion', 92); b.foe('scorpion', 95);
+      b.row(99, 9, '?B?B?'); b.foe('goat', 102);
+      b.gap(106, 2); b.gap(110, 2); b.coins(106, 10, 2); b.coins(110, 10, 2);
+      b.row(114, 9, 'BB?BB'); b.foe('bird', 117, 5);
+      b.stairs(122, 5, 1); b.gap(127, 3); b.coins(127, 6, 3); b.stairs(130, 5, -1);
+      b.foe('goat', 136); b.foe('scorpion', 139);
+      b.row(143, 9, 'B?B'); b.row(147, 6, 'BBB'); b.coins(147, 5, 3); b.foe('bird', 145, 7);
+      b.gap(151, 2); b.gap(155, 2); b.coins(151, 10, 2); b.coins(155, 10, 2);
+      b.foe('goat', 161); b.foe('scorpion', 164);
+      b.col(168, 3); b.col(172, 4); b.foe('bird', 176, 6);
+      b.row(180, 9, '?B?'); b.gap(185, 3); b.coins(185, 8, 3);
+      b.foe('scorpion', 191); b.row(194, 9, 'BB'); b.foe('goat', 198);
+      b.stairs(203, 7, 1); b.pillar(210, 7);
+      b.decor('stall', 6);
+      b.decor('maancastle', 17);
+      b.decor('wingedlion', 59);
+      b.decor('shobak', 90);
+      b.decor('hijaz', 140);
+      b.decor('olive', 32, 76, 112, 156, 186, 230);
+      b.decor('shrub', 2, 27, 50, 82, 108, 132, 168, 200, 234);
+      b.decor('palm', 44, 104, 176, 216);
+      b.decor('rock', 34, 94, 164);
+    } },
+  { name: 'AQABA', ar: 'العقبة', theme: 'aqaba', width: 236, flag: 217, goal: 224, checkpoint: 114,
+    build(b) {
+      b.row(14, 9, '?B?'); b.foe('scorpion', 17);
+      b.gap(22, 2); b.coins(22, 10, 2);
+      b.row(27, 9, 'B?B?B'); b.foe('goat', 30); b.col(34, 3); b.foe('bird', 37, 6);
+      b.gap(41, 2); b.coins(41, 10, 2);
+      b.stairs(45, 4, 1); b.gap(49, 3); b.coins(49, 6, 3); b.stairs(52, 4, -1);
+      b.row(58, 9, 'BMB'); b.item('mansaf', 62); b.item('dallah', 67); b.foe('goat', 60);
+      b.gap(71, 2); b.coins(71, 10, 2); b.gap(75, 2);
+      b.col(79, 4); b.foe('scorpion', 83); b.foe('scorpion', 86);
+      b.row(90, 9, '?B?B?'); b.foe('bird', 93, 5);
+      b.gap(97, 2); b.gap(101, 2); b.coins(97, 10, 2); b.coins(101, 10, 2);
+      b.row(105, 9, 'BB?BB'); b.foe('goat', 108);
+      b.stairs(118, 5, 1); b.gap(123, 3); b.coins(123, 6, 3); b.stairs(126, 5, -1);
+      b.foe('scorpion', 132); b.row(135, 9, 'B?B'); b.foe('goat', 138);
+      b.row(142, 9, 'BBBB'); b.row(147, 6, 'BBB'); b.coins(147, 5, 3); b.foe('bird', 144, 7);
+      b.gap(152, 2); b.gap(156, 2); b.coins(152, 10, 2); b.coins(156, 10, 2);
+      b.foe('goat', 162); b.foe('scorpion', 165);
+      b.col(169, 3); b.col(173, 4); b.foe('bird', 177, 6);
+      b.row(181, 9, '?B?'); b.gap(186, 3); b.coins(186, 8, 3);
+      b.foe('scorpion', 192); b.row(195, 9, 'BB'); b.foe('goat', 199);
+      b.stairs(203, 6, 1); b.pillar(210, 6);
+      b.decor('stall', 6);
+      b.decor('ayla', 17);
+      b.decor('aqabacastle', 56);
+      b.decor('aqabamuseum', 90);
+      b.decor('palm', 30, 70, 105, 140, 175, 200, 230);
+      b.decor('olive', 44, 82, 118, 152, 186);
+      b.decor('shrub', 2, 26, 48, 78, 100, 128, 160, 190, 222);
+      b.decor('rock', 34, 110, 168);
+    } },
+  { name: 'MAFRAQ', ar: 'المفرق', theme: 'mafraq', width: 234, flag: 215, goal: 222, checkpoint: 112,
+    build(b) {
+      b.row(15, 9, '?B?'); b.foe('scorpion', 18); b.col(21, 3);
+      b.gap(25, 2); b.coins(25, 10, 2);
+      b.row(30, 9, 'B?B?B'); b.foe('goat', 33);
+      b.gap(38, 3); b.coins(38, 10, 3);
+      b.stairs(43, 4, 1); b.gap(47, 3); b.coins(47, 6, 3); b.stairs(50, 4, -1);
+      b.row(56, 9, 'BMB'); b.item('mansaf', 60); b.item('dallah', 65); b.foe('goat', 58);
+      b.gap(69, 2); b.coins(69, 10, 2); b.gap(73, 2); b.coins(73, 10, 2);
+      b.col(77, 4); b.foe('scorpion', 81); b.foe('bird', 84, 6);
+      b.row(88, 9, '?B?B?'); b.foe('goat', 91);
+      b.gap(95, 2); b.gap(99, 2); b.coins(95, 10, 2); b.coins(99, 10, 2);
+      b.row(103, 9, 'BB?BB'); b.foe('scorpion', 106);
+      b.stairs(116, 5, 1); b.gap(121, 3); b.coins(121, 6, 3); b.stairs(124, 5, -1);
+      b.foe('goat', 130); b.foe('bird', 133, 7);
+      b.row(137, 9, 'B?B'); b.row(141, 6, 'BBB'); b.coins(141, 5, 3); b.foe('bird', 139, 7);
+      b.gap(146, 2); b.gap(150, 2); b.coins(146, 10, 2); b.coins(150, 10, 2);
+      b.foe('goat', 156); b.foe('scorpion', 159);
+      b.col(163, 3); b.col(167, 4); b.foe('bird', 171, 6);
+      b.row(175, 9, '?B?'); b.gap(180, 3); b.coins(180, 8, 3);
+      b.foe('scorpion', 186); b.row(189, 9, 'BB'); b.foe('goat', 193);
+      b.stairs(198, 6, 1); b.pillar(205, 6);
+      b.decor('stall', 6);
+      b.decor('umjimal', 17);
+      b.decor('burqu', 56);
+      b.decor('jawa', 88);
+      b.decor('deirkahf', 135);
+      b.decor('shrub', 2, 26, 45, 70, 100, 120, 150, 175, 200, 228);
+      b.decor('olive', 34, 66, 108, 145, 190, 214);
+      b.decor('rock', 40, 92, 160, 218);
+    } },
+  { name: 'ZARQA', ar: 'الزرقاء', theme: 'zarqa', width: 240, flag: 221, goal: 228, checkpoint: 120,
+    build(b) {
+      b.row(14, 9, '?B?'); b.foe('scorpion', 17); b.foe('scorpion', 20);
+      b.gap(24, 2); b.coins(24, 10, 2);
+      b.row(29, 9, 'B?B?B'); b.foe('goat', 32);
+      b.col(36, 3); b.foe('bird', 39, 6); b.col(42, 2);
+      b.gap(46, 3); b.coins(46, 10, 3);
+      b.stairs(50, 4, 1); b.gap(54, 3); b.coins(54, 6, 3); b.stairs(57, 4, -1);
+      b.row(63, 9, 'BMB'); b.item('mansaf', 67); b.item('dallah', 72); b.foe('goat', 65);
+      b.gap(76, 3); b.coins(76, 7, 3); b.foe('bird', 80, 7);
+      b.col(84, 4); b.col(88, 2); b.foe('scorpion', 92); b.foe('scorpion', 95);
+      b.row(99, 9, '?B?B?'); b.foe('goat', 102);
+      b.gap(106, 2); b.gap(110, 2); b.coins(106, 10, 2); b.coins(110, 10, 2);
+      b.row(114, 9, 'BB?BB'); b.foe('bird', 117, 5);
+      b.stairs(124, 5, 1); b.gap(129, 3); b.coins(129, 6, 3); b.stairs(132, 5, -1);
+      b.foe('goat', 138); b.foe('scorpion', 141);
+      b.row(145, 9, 'B?B'); b.row(149, 6, 'BBB'); b.coins(149, 5, 3); b.foe('bird', 147, 7);
+      b.gap(153, 2); b.gap(157, 2); b.coins(153, 10, 2); b.coins(157, 10, 2);
+      b.foe('goat', 163); b.foe('scorpion', 166);
+      b.col(170, 3); b.col(174, 4); b.foe('bird', 178, 6);
+      b.row(182, 9, '?B?'); b.gap(187, 3); b.coins(187, 8, 3);
+      b.foe('scorpion', 193); b.row(196, 9, 'BB'); b.foe('goat', 200);
+      b.stairs(205, 7, 1); b.pillar(212, 7);
+      b.decor('stall', 6);
+      b.decor('hallabat', 17);
+      b.decor('amra', 64);
+      b.decor('shabib', 90);
+      b.decor('shrub', 2, 26, 45, 75, 100, 126, 150, 178, 205, 232);
+      b.decor('palm', 38, 96, 140, 200);
+      b.decor('olive', 52, 110, 165, 186, 220);
+      b.decor('rock', 32, 82, 170);
     } }
 ];
 
@@ -388,7 +718,8 @@ function buildLevel(idx) {
       else e.y = ((row == null ? 12 : row) + 1) * T - d.h;
       lv.foes.push(e);
     },
-    decor(type) { for (let i = 1; i < arguments.length; i++) lv.decor.push({ type, x: arguments[i] * T + T / 2 }); }
+    decor(type) { for (let i = 1; i < arguments.length; i++) lv.decor.push({ type, x: arguments[i] * T + T / 2 }); },
+    item(type, x, row) { lv.items.push({ type, x: x * T + 3, y: (row == null ? 11 : row) * T, w: 30, h: 26, vx: 0, vy: 0, emerge: 0, onGround: false }); }
   };
   def.build(b);
   return lv;
@@ -927,7 +1258,7 @@ function getBg(theme) {
         else if (s.k > 0.72) { g.fillStyle = '#6a8654'; g.beginPath(); g.arc(s.x + s.w + 4, s.y + s.h - 9, 9, 0, TAU); g.fill(); g.fillStyle = '#7c985f'; g.beginPath(); g.arc(s.x + s.w + 2, s.y + s.h - 12, 5, 0, TAU); g.fill(); }
       }
     });
-  } else {
+  } else if (theme === 'rum') {
     far = makeLayer(g => {
       const segs = mesaSegs(rng(31), 330, 190, 120, 300);
       g.fillStyle = '#6b3364'; mesaPath(g, segs); g.fill();
@@ -943,6 +1274,24 @@ function getBg(theme) {
       g.fillStyle = '#3a1620';
       for (let i = 0; i < 5; i++) { const x = 600 + i * 62; camelShape(g, x, dune(x) + 2, 0.8); }
       for (let i = 0; i < 2; i++) { const x = 1500 + i * 70; camelShape(g, x, dune(x) + 2, 0.8); }
+    });
+  } else {
+    far = makeLayer(g => {
+      const rnd = rng(900);
+      const d = x => 430 - 26 * Math.sin(x / LW * TAU * 2 + 0.4) - 12 * Math.sin(x / LW * TAU * 5 + 1.1);
+      hillPath(g, d, '#c9d4bd');
+      for (let i = 0; i < 120; i++) { const x = rnd() * LW; g.beginPath(); g.arc(x, d(x) + 8 + rnd() * 60, 3 + rnd() * 4, 0, TAU); g.fill(); }
+    });
+    mid = makeLayer(g => {
+      const rnd = rng(950);
+      const d2 = x => 520 - 24 * Math.sin(x / LW * TAU * 2 + 0.9) - 10 * Math.sin(x / LW * TAU * 5 + 0.2);
+      hillPath(g, d2, '#b9c4ae');
+      for (let i = 0; i < 8; i++) {
+        const x = 60 + i * 320 + rnd() * 40, h = 26 + rnd() * 40;
+        g.fillStyle = '#d8c8a4'; g.fillRect(x, d2(x) - h, 46, h);
+        g.fillStyle = '#f6ecd4'; g.fillRect(x, d2(x) - h, 46, 4);
+        g.fillStyle = '#c2ae86'; g.fillRect(x + 40, d2(x) - h, 6, h);
+      }
     });
   }
   return (bgCache[theme] = { far, mid });
@@ -967,11 +1316,17 @@ function drawSkyExtras(theme) {
   } else if (theme === 'petra') {
     ctx.fillStyle = 'rgba(255,246,214,.9)'; ell(ctx, 720, 120, 52, 52);
     ctx.fillStyle = 'rgba(255,246,214,.25)'; ell(ctx, 720, 120, 80, 80);
-  } else {
+  } else if (theme === 'rum') {
     for (const s of STARS) { ctx.globalAlpha = 0.45 + 0.45 * Math.sin(frame * 0.04 + s.p); ctx.fillStyle = '#fff'; R(s.x, s.y, s.s, s.s); }
     ctx.globalAlpha = 1;
     ctx.fillStyle = '#fff3d6'; ell(ctx, 770, 90, 30, 30);
     ctx.fillStyle = '#35205a'; ell(ctx, 758, 82, 26, 26);
+  } else {
+    // new governorate worlds: sunny day with sun and clouds
+    ctx.fillStyle = 'rgba(255,255,255,.9)';
+    for (const c of CLOUDS) { let x = (c[0] - camX * 0.06 - frame * 0.06) % 1300; if (x < -150) x += 1300; const s = c[2]; ell(ctx, x, c[1], 44 * s, 15 * s); ell(ctx, x - 22 * s, c[1] - 9 * s, 22 * s, 15 * s); ell(ctx, x + 16 * s, c[1] - 13 * s, 26 * s, 18 * s); }
+    ctx.fillStyle = '#ffdf6b'; ell(ctx, 120, 70, 26, 26); ell(ctx, 118, 68, 40, 30);
+    if (theme === 'aqaba') { ctx.fillStyle = 'rgba(255,255,255,.25)'; ell(ctx, 820, 80, 58, 58); }
   }
 }
 
@@ -1030,6 +1385,41 @@ function miniPalm(px, py, sc) {
 }
 function miniOlive(px, py, sc) {
   ctx.save(); ctx.translate(px, py); ctx.scale(sc, sc); DECOR.olive(0, 0); ctx.restore();
+}
+function crenels(x, y, w, col, step) {
+  ctx.fillStyle = col;
+  for (let i = 0; i + 9 <= w; i += (step || 16)) R(x + i, y - 7, 10, 8);
+}
+function stoneWall(x, y, w, h, col, dark, light, step) {
+  ctx.fillStyle = col; R(x, y, w, h);
+  ctx.fillStyle = light; R(x, y, w, 3);
+  ctx.fillStyle = dark; R(x, y + h - 4, w, 4); R(x + w - 4, y, 4, h);
+  crenels(x, y, w, col, step || 18);
+}
+function archHole(cx, y, w, h, col) { ctx.fillStyle = col; archFill(cx - w / 2, cx + w / 2, y, y + h, false); }
+function colRow(x, y, n, gap, h, col, dark, light) {
+  for (let i = 0; i < n; i++) {
+    const cx = x + i * gap;
+    ctx.fillStyle = col; R(cx - 7, y - h, 14, h);
+    ctx.fillStyle = light; R(cx - 7, y - h, 4, h);
+    ctx.fillStyle = dark; R(cx + 3, y - h, 4, h);
+    ctx.fillStyle = col; R(cx - 10, y - h - 6, 20, 7);
+    ctx.fillStyle = dark; R(cx - 10, y - h - 6, 20, 2);
+    ctx.fillStyle = col; R(cx - 10, y - 4, 20, 5);
+  }
+}
+function domeCap(cx, y, r, col, dark, light) {
+  ctx.fillStyle = col; ell(ctx, cx, y, r, r * 0.92); R(cx - r, y, r * 2, 12);
+  ctx.fillStyle = dark; R(cx - r * 0.5, y - r * 0.98, 2.5, 8);
+  ctx.fillStyle = light; ell(ctx, cx - r * 0.32, y - r * 0.28, r * 0.3, r * 0.26);
+}
+function pineTree(x, y, h, col, dark) {
+  ctx.fillStyle = '#5a4128'; R(x - 2.5, y - 7, 5, 9);
+  for (let i = 0; i < 3; i++) {
+    const w = 22 - i * 5, yy = y - 6 - i * h * 0.26;
+    ctx.fillStyle = col; tri(ctx, x - w, yy, x, yy - h * 0.45, x + w, yy);
+    ctx.fillStyle = dark; tri(ctx, x - w * 0.3, yy, x, yy - h * 0.45, x + 1, yy);
+  }
 }
 const DECOR = {
   olive(x, y) {
@@ -1489,8 +1879,629 @@ const DECOR = {
     ctx.fillStyle = '#4f7a3f'; ell(ctx, x0 + 4, y - 66, 15, 20); ell(ctx, x0 + 16, y - 96, 14, 18); ell(ctx, x0 - 4, y - 40, 10, 14);
     ctx.fillStyle = '#d94f8a'; for (const d of [[2, -74], [12, -86], [18, -102], [-2, -52], [8, -108], [20, -92]]) ell(ctx, x0 + d[0], y + d[1], 3.5, 3.5);
     ctx.fillStyle = '#f08ab4'; for (const d of [[4, -70], [14, -98], [0, -48]]) ell(ctx, x0 + d[0], y + d[1], 2, 2);
+  },
+  /* ---------- shared market stall: jameed + dallah everywhere ---------- */
+  stall(x, y) {
+    const w = 148, x0 = x - w / 2;
+    ctx.fillStyle = '#a83a2a';
+    for (let i = 0; i < 7; i++) { ctx.fillStyle = i % 2 ? '#f6efe0' : '#a83a2a'; R(x0 - 8 + i * 24, y - 106, 24, 20); }
+    ctx.fillStyle = '#7a5230'; R(x0, y - 96, 5, 96); R(x0 + w - 5, y - 96, 5, 96);
+    ctx.fillStyle = '#3b2414'; R(x - 36, y - 80, 72, 18);
+    txt('جميد ودلة', x, y - 71, 12, '#ffd34d', 'center');
+    ctx.fillStyle = '#9a6b3d'; R(x0 + 6, y - 44, w - 12, 10);
+    ctx.fillStyle = '#7d5228'; R(x0 + 10, y - 32, w - 24, 28);
+    for (let i = 0; i < 3; i++) {
+      const jx = x0 + 34 + i * 26;
+      ctx.strokeStyle = '#c9b58f'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(jx, y - 72); ctx.lineTo(jx, y - 60); ctx.stroke();
+      ctx.fillStyle = '#f7f2e2'; ell(ctx, jx, y - 50, 10, 12);
+      ctx.fillStyle = '#e0d6bd'; ell(ctx, jx - 3, y - 53, 4, 4.5);
+    }
+    drawDallah(x + 44, y - 56, 0.8);
+    drawMansaf(x - 44, y - 56, 0.55);
+  },
+  /* ---------- Jerash landmarks ---------- */
+  hadrian(x, y) { // Hadrian's Arch
+    const w = 204, x0 = x - w / 2;
+    ctx.fillStyle = '#e3d4b1'; R(x0, y - 170, w, 170);
+    ctx.fillStyle = '#f8f0d9'; R(x0, y - 170, 8, 170);
+    ctx.fillStyle = '#c2ae86'; R(x0 + w - 6, y - 170, 6, 170);
+    ctx.fillStyle = '#d6c49f'; R(x0 - 6, y - 182, w + 12, 14); R(x0 - 6, y - 182, 10, 6);
+    crenels(x0 - 6, y - 182, w + 12, '#d6c49f', 18);
+    for (const [ax, hw, top] of [[x0 + 40, 26, y - 128], [x0 + w / 2, 34, y - 140], [x0 + w - 40, 26, y - 128]]) {
+      ctx.fillStyle = '#f2e7c8'; archFill(ax - hw, ax + hw, top, y, true);
+      ctx.fillStyle = '#6d5a3e'; archFill(ax - hw + 7, ax + hw - 7, top + 8, y, true);
+    }
+    for (const px of [x0 + w / 2 - 10, x0 + w / 2 + 10]) { ctx.fillStyle = '#c2ae86'; R(px, y - 140, 6, 140); }
+  },
+  ovalplaza(x, y) { // Oval Plaza
+    const w = 252, x0 = x - w / 2;
+    ctx.fillStyle = '#c9b692'; ell(ctx, x, y - 6, w / 2, 15);
+    ctx.fillStyle = '#ded0ac'; ell(ctx, x, y - 10, w / 2 - 12, 11);
+    ctx.fillStyle = '#b3a87c'; ell(ctx, x, y - 2, w / 2 - 16, 8);
+    for (let i = 0; i < 12; i++) {
+      const t = i / 11, cx = x0 + 16 + t * (w - 32), lift = Math.sin(t * Math.PI) * 30;
+      const cy = y - 6 - lift;
+      ctx.fillStyle = '#e0d0ac'; R(cx - 7, cy - 64, 14, 64);
+      ctx.fillStyle = '#f7eed3'; R(cx - 7, cy - 64, 4, 64);
+      ctx.fillStyle = '#c2ae86'; R(cx + 3, cy - 64, 4, 64);
+      ctx.fillStyle = '#c2ae86'; R(cx - 10, cy - 72, 20, 7);
+    }
+    ctx.strokeStyle = '#d8c8a4'; ctx.lineWidth = 8; ctx.beginPath();
+    ctx.moveTo(x0 + 8, y - 74); ctx.quadraticCurveTo(x, y - 122, x0 + w - 8, y - 74); ctx.stroke();
+    ctx.strokeStyle = '#b8a480'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(x0 + 8, y - 70); ctx.quadraticCurveTo(x, y - 118, x0 + w - 8, y - 70); ctx.stroke();
+  },
+  artemis(x, y) { // Temple of Artemis
+    const w = 196, x0 = x - w / 2;
+    ctx.fillStyle = '#d9c9a4'; R(x0 - 8, y - 24, w + 16, 24);
+    ctx.fillStyle = '#f3e9d0'; R(x0 - 8, y - 24, w + 16, 5);
+    ctx.fillStyle = '#bda87c'; R(x0 - 4, y - 20, w + 8, 3);
+    for (const r of [0, 1]) {
+      for (let i = 0; i < 3; i++) {
+        const cx = x0 + 32 + i * 48;
+        ctx.fillStyle = '#e8dcc0'; R(cx - 7, y - 28 - r * 26, 14, 26 + r * 26);
+        ctx.fillStyle = '#f7eed3'; R(cx - 7, y - 28 - r * 26, 4, 26 + r * 26);
+        ctx.fillStyle = '#c2ae86'; R(cx + 3, y - 28 - r * 26, 4, 26 + r * 26);
+        ctx.fillStyle = '#c2ae86'; R(cx - 10, y - 40 - r * 26, 20, 7);
+      }
+    }
+    ctx.fillStyle = '#e8dcc0'; R(x0 - 4, y - 148, w + 8, 20);
+    ctx.fillStyle = '#c2ae86'; R(x0 - 4, y - 148, w + 8, 4);
+    ctx.fillStyle = '#e8dcc0'; tri(ctx, x0 - 4, y - 148, x, y - 196, x0 + w + 4, y - 148);
+    ctx.fillStyle = '#c2ae86'; tri(ctx, x0 - 4 + (w + 8) / 3, y - 148, x, y - 196, x0 + w + 4 - (w + 8) / 3, y - 148);
+    ctx.fillStyle = '#c2ae86'; R(x - 18, y - 52, 36, 8);
+  },
+  hippodrome(x, y) { // Hippodrome
+    const w = 262, x0 = x - w / 2;
+    ctx.fillStyle = '#dcccaa'; R(x0, y - 92, w, 92);
+    ctx.fillStyle = '#f2e8ce'; R(x0, y - 92, w, 5);
+    ctx.fillStyle = '#bda87c'; R(x0, y - 8, w, 12);
+    crenels(x0, y - 92, w, '#dcccaa', 20);
+    for (let i = 0; i < 9; i++) {
+      const ax = x0 + 24 + i * 27;
+      ctx.fillStyle = '#f6eed6'; archFill(ax - 11, ax + 11, y - 70, y - 10, false);
+      ctx.fillStyle = '#6f5c40'; archFill(ax - 7, ax + 7, y - 64, y - 10, false);
+      ctx.fillStyle = '#bda87c'; R(ax + 11, y - 72, 3, 62);
+    }
+    ctx.fillStyle = '#e7d6ae'; R(x0 - 8, y - 8, w + 16, 8);
+    const ox = x0 + 16;
+    ctx.fillStyle = '#cbb894'; R(ox - 9, y - 156, 18, 58); tri(ctx, ox - 9, y - 156, ox, y - 180, ox + 9, y - 156);
+    ctx.fillStyle = '#e6d8b8'; R(ox - 9, y - 156, 5, 58);
+    for (let i = 0; i < 3; i++) { const tx = x0 + w - 18 - i * 30; ctx.fillStyle = '#b8a480'; R(tx - 5, y - 30 - i * 8, 10, 26); }
+  },
+  /* ---------- Ajloun landmarks ---------- */
+  ajlouncast(x, y) { // Ajloun Castle
+    ctx.fillStyle = '#a89a7e'; ell(ctx, x, y + 6, 128, 24);
+    ctx.fillStyle = '#b9ab8e'; ell(ctx, x, y, 118, 16);
+    const base = y - 8;
+    ctx.fillStyle = '#9d8f74'; R(x - 56, base - 148, 112, 148);
+    ctx.fillStyle = '#b5a68a'; R(x - 56, base - 148, 16, 148);
+    ctx.fillStyle = '#7d7159'; R(x + 36, base - 148, 20, 148);
+    crenels(x - 56, base - 148, 112, '#9d8f74', 16);
+    ctx.fillStyle = '#8e8069'; R(x - 60, base - 150, 120, 8);
+    ctx.fillStyle = 'rgba(50,44,32,.18)';
+    for (let j = 1; j < 7; j++) R(x - 56, base - 148 + j * 22, 112, 1.5);
+    for (const [tx, th] of [[x - 74, 122], [x + 74, 134]]) {
+      ctx.fillStyle = '#9d8f74'; R(tx - 18, base - th, 36, th); ell(ctx, tx, base - th, 18, 13);
+      ctx.fillStyle = '#b5a68a'; R(tx - 18, base - th, 8, th);
+      crenels(tx - 20, base - th, 40, '#9d8f74', 14);
+      ctx.fillStyle = '#3d3226'; R(tx - 2, base - th + 36, 4, 16); R(tx - 7, base - th + 42, 14, 4);
+    }
+    ctx.fillStyle = '#efe4c8'; archFill(x - 20, x + 20, base - 58, base, true);
+    ctx.fillStyle = '#4a3d2c'; archFill(x - 14, x + 14, base - 50, base, true);
+    ctx.fillStyle = '#6a5c44'; R(x + 34, base - 214, 3, 58);
+    paintFlag(ctx, x + 37, base - 214, 26, 17);
+  },
+  marelias(x, y) { // Tell Mar Elias
+    ctx.fillStyle = '#a89a7e'; ell(ctx, x, y + 4, 140, 24);
+    ctx.fillStyle = '#b9ab8e'; ell(ctx, x, y, 130, 16);
+    const base = y - 10;
+    ctx.fillStyle = '#e6dac0'; R(x - 72, base - 76, 144, 76);
+    ctx.fillStyle = '#cabfa4'; R(x - 72, base - 76, 144, 6);
+    ctx.fillStyle = '#c3b79d';
+    for (let i = 0; i < 7; i++) R(x - 72 + i * 20, base - 96 + (i % 3) * 8, 20, 34);
+    for (const cx of [x - 42, x, x + 42]) {
+      ctx.fillStyle = '#efe6cc'; archFill(cx - 16, cx + 16, base - 56, base, false);
+      ctx.fillStyle = '#6b5c44'; archFill(cx - 11, cx + 11, base - 49, base, false);
+    }
+    ctx.fillStyle = '#e9dcbd'; R(x - 56, base + 8, 112, 9);
+    const mc = ['#c0392b', '#2d6a9f', '#d4a017', '#3f7a4a'];
+    for (let i = 0; i < 24; i++) { ctx.fillStyle = mc[i % 4]; R(x - 54 + i * 4.5, base + 10 + (i % 2) * 2, 4, 3); R(x - 54 + i * 4.5 + 2, base + 10, 3, 3); }
+  },
+  telfric(x, y) { // Tell Ajloun cable car
+    ctx.strokeStyle = '#7d7d7d'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(x - 16, y); ctx.lineTo(x - 5, y - 150);
+    ctx.moveTo(x + 16, y); ctx.lineTo(x + 5, y - 150); ctx.stroke();
+    ctx.lineWidth = 2; ctx.strokeStyle = '#9a9a9a';
+    for (let i = 0; i < 5; i++) {
+      const yy = y - 12 - i * 26, ww = 15 - i * 2;
+      ctx.beginPath(); ctx.moveTo(x - ww, yy); ctx.lineTo(x + ww, yy - 26); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + ww, yy); ctx.lineTo(x - ww, yy - 26); ctx.stroke();
+    }
+    ctx.strokeStyle = '#4a4a4a'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(x - 128, y - 170); ctx.quadraticCurveTo(x, y - 136, x + 128, y - 176); ctx.stroke();
+    for (const [cx, cy] of [[x - 70, y - 160], [x + 52, y - 150]]) {
+      ctx.fillStyle = '#ce1126'; R(cx - 9, cy, 18, 15);
+      ctx.fillStyle = '#ffd34d'; R(cx - 7, cy + 3, 14, 6);
+      ctx.strokeStyle = '#4a4a4a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - 9); ctx.stroke();
+    }
+  },
+  forest(x, y) { // pine forest cluster
+    for (let i = 0; i < 6; i++) pineTree(x - 60 + i * 26, y - ((i % 2) ? 4 : 0), 84 + (i % 3) * 26, '#3f6b3a', '#2b4a27');
+  },
+  pine(x, y) { // single pine
+    pineTree(x, y, 120, '#3f6b3a', '#2b4a27');
+  },
+  /* ---------- Salt landmarks ---------- */
+  saltold(x, y) { // old Salt stone houses
+    const w = 186, h = 150, x0 = x - w / 2;
+    ctx.fillStyle = '#d8b47e'; R(x0, y - h, w, h);
+    ctx.fillStyle = '#eccd9a'; R(x0, y - h, w, 6);
+    ctx.fillStyle = '#b08a56'; R(x0 + w - 10, y - h, 10, h);
+    ctx.fillStyle = 'rgba(120,80,36,.14)';
+    for (let j = 1; j < 7; j++) R(x0, y - h + j * 20, w, 1.5);
+    for (let r = 0; r < 2; r++) {
+      const n = r === 0 ? 3 : 2;
+      for (let i = 0; i < n; i++) {
+        const cx = x0 + (r === 0 ? 34 : (n === 2 ? w / 2 - 40 : 34)) + i * ((r === 0 ? 58 : 80));
+        const top = y - h + (r === 0 ? 24 : 88);
+        ctx.fillStyle = '#f6e6c4'; archFill(cx - 13, cx + 13, top, top + 36, false);
+        ctx.fillStyle = '#4a3520'; archFill(cx - 9, cx + 9, top + 5, top + 36, false);
+        ctx.fillStyle = '#8a6a3c'; R(cx - 13, top + 36, 26, 3);
+      }
+    }
+    ctx.fillStyle = '#7a4f2a'; R(x0 - 8, y - h + 58, w + 16, 6);
+    ctx.fillStyle = '#5c3a1e'; for (let i = 0; i < 20; i++) R(x0 - 6 + i * 10, y - h + 48, 2, 10);
+    ctx.fillStyle = '#f6e6c4'; archFill(x - 16, x + 16, y - 52, y, true);
+    ctx.fillStyle = '#4a3520'; archFill(x - 11, x + 11, y - 45, y, true);
+  },
+  joshua(x, y) { // Prophet Joshua shrine
+    const w = 116, x0 = x - w / 2;
+    ctx.fillStyle = '#f4f0e2'; R(x0, y - 98, w, 98);
+    ctx.fillStyle = '#d9d2bf'; R(x0, y - 98, w, 5);
+    ctx.fillStyle = '#c8bfa9'; R(x0 + w - 6, y - 98, 6, 98);
+    domeCap(x, y - 98, 44, '#e7e2d2', '#c3bca9', '#fbf9f2');
+    ctx.fillStyle = '#e7e2d2'; R(x - 44, y - 98, 88, 7);
+    ctx.fillStyle = '#efe8d2'; archFill(x - 20, x + 20, y - 60, y - 8, true);
+    ctx.fillStyle = '#4a4030'; archFill(x - 14, x + 14, y - 52, y - 8, true);
+    ctx.fillStyle = '#4a4030'; R(x - 6, y - 96, 12, 88);
+    for (const sx of [x - 40, x + 40]) { ctx.fillStyle = '#e7e2d2'; archFill(sx - 9, sx + 9, y - 74, y - 30, false); ctx.fillStyle = '#4a4030'; archFill(sx - 5, sx + 5, y - 68, y - 30, false); }
+  },
+  oldmarket(x, y) { // old Salt market arcade
+    const w = 244, x0 = x - w / 2, h = 118;
+    ctx.fillStyle = '#c99f68'; R(x0, y - h, w, h);
+    ctx.fillStyle = '#e3bd86'; R(x0, y - h, w, 6);
+    ctx.fillStyle = '#b98d55'; R(x0 + w - 8, y - h, 8, h);
+    crenels(x0, y - h, w, '#c99f68', 20);
+    for (let i = 0; i < 5; i++) {
+      const ax = x0 + 30 + i * 45;
+      ctx.fillStyle = '#f0d5a4'; archFill(ax - 17, ax + 17, y - 84, y - 6, true);
+      ctx.fillStyle = '#5a3f22'; archFill(ax - 12, ax + 12, y - 76, y - 6, true);
+      ctx.fillStyle = '#b05a2a'; R(ax - 9, y - 34, 18, 6);
+      ctx.fillStyle = '#d4a017'; R(ax - 9, y - 26, 18, 6);
+      ctx.fillStyle = '#3f7a4a'; R(ax - 9, y - 18, 18, 6);
+    }
+    ctx.fillStyle = '#8a4a2a'; R(x0 - 8, y - h - 10, w + 16, 12);
+    ctx.fillStyle = '#a35c34'; for (let i = 0; i < 12; i++) R(x0 - 8 + i * 21, y - h - 10, 10, 12);
+    ctx.fillStyle = '#ffd34d'; for (let i = 0; i < 6; i++) ell(ctx, x0 + 20 + i * 40, y - h + 4, 4, 5.5);
+  },
+  saltmosque(x, y) { // Salt mosque with minaret
+    const w = 150, x0 = x - w / 2;
+    ctx.fillStyle = '#efe8d4'; R(x0, y - 92, w, 92);
+    ctx.fillStyle = '#d6cdb4'; R(x0, y - 92, w, 5);
+    domeCap(x - 26, y - 92, 40, '#e2dcc8', '#bdb6a0', '#faf7ee');
+    ctx.fillStyle = '#e2dcc8'; R(x - 44, y - 92, 88, 7);
+    const mx = x + 56;
+    ctx.fillStyle = '#efe8d4'; R(mx - 9, y - 188, 18, 188);
+    ctx.fillStyle = '#d6cdb4'; R(mx + 4, y - 188, 5, 188);
+    ctx.fillStyle = '#e2dcc8'; R(mx - 14, y - 128, 28, 7);
+    ctx.fillStyle = '#bdb6a0'; tri(ctx, mx - 11, y - 194, mx, y - 214, mx + 11, y - 194);
+    ctx.fillStyle = '#c9a54a'; R(mx - 1.5, y - 222, 3, 10); ell(ctx, mx, y - 223, 4, 4);
+    ctx.fillStyle = '#efe8d2'; archFill(x - 16, x + 16, y - 58, y - 6, true);
+    ctx.fillStyle = '#4a4030'; archFill(x - 11, x + 11, y - 50, y - 6, true);
+    ctx.fillStyle = '#d6cdb4'; R(x - 4, y - 94, 8, 86);
+    ctx.fillStyle = '#e2dcc8'; R(mx - 4, y - 130, 8, 8);
+  },
+  nebo(x, y) { // Mount Nebo
+    ctx.fillStyle = '#b8a684'; ell(ctx, x, y + 4, 138, 24);
+    ctx.fillStyle = '#c9b795'; ell(ctx, x, y, 128, 16);
+    const base = y - 10;
+    ctx.fillStyle = '#efe4c8'; R(x - 74, base - 100, 148, 100);
+    ctx.fillStyle = '#d9c9a4'; R(x - 74, base - 100, 148, 5);
+    ctx.fillStyle = '#c3ae88'; R(x + 66, base - 100, 10, 100);
+    ctx.fillStyle = '#d9c9a4';
+    for (let i = 0; i < 6; i++) R(x - 74 + i * 24, base - 112 + (i % 2) * 9, 24, 22);
+    for (let i = 0; i < 5; i++) R(x - 56 + i * 28, base - 60, 10, 60);
+    for (const cx of [x - 44, x, x + 44]) {
+      ctx.fillStyle = '#faf1d8'; archFill(cx - 15, cx + 15, base - 52, base - 4, false);
+      ctx.fillStyle = '#6b5c44'; archFill(cx - 10, cx + 10, base - 46, base - 4, false);
+    }
+    const nx = x + 66, nh = 132;
+    ctx.fillStyle = '#cbb894'; R(nx - 7, base - nh - 18, 14, nh + 18);
+    ctx.fillStyle = '#e6d8b8'; R(nx - 7, base - nh - 18, 4, nh + 18);
+    ctx.fillStyle = '#d9c9a4'; R(nx - 10, base - nh - 22, 24, 8);
+    tri(ctx, nx - 7, base - nh - 18, nx, base - nh - 46, nx + 7, base - nh - 18);
+    ctx.fillStyle = '#c9a54a'; R(nx - 1.5, base - nh - 46, 3, 12); ell(ctx, nx, base - nh - 47, 4, 4);
+    ctx.strokeStyle = '#8a7a5a'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(nx - 2, base - nh + 24); ctx.quadraticCurveTo(nx, base - nh + 10, nx + 4, base - nh + 24); ctx.stroke();
+    ctx.fillStyle = '#e9dcbd'; R(x - 56, base + 8, 112, 9);
+    const mc = ['#c9a227', '#8a6d3b', '#5f7f4a'];
+    for (let i = 0; i < 22; i++) { ctx.fillStyle = mc[i % 3]; R(x - 54 + i * 5, base + 10, 4, 3); R(x - 54 + i * 5 + 2, base + 14, 3, 2); }
+  },
+  apostles(x, y) { // Church of the Apostles
+    const w = 190, h = 120, x0 = x - w / 2;
+    ctx.fillStyle = '#e0d2b0'; R(x0, y - h, w, h);
+    ctx.fillStyle = '#f6ecda'; R(x0, y - h, w, 6);
+    ctx.fillStyle = '#bfb094'; R(x0 + w - 8, y - h, 8, h);
+    crenels(x0, y - h, w, '#e0d2b0', 18);
+    for (const cx of [x0 + 40, x0 + w / 2, x0 + w - 40]) {
+      ctx.fillStyle = '#e0d2b0'; R(cx - 5, y - h - 44, 10, 44);
+      ctx.fillStyle = '#f6ecda'; R(cx - 5, y - h - 44, 3, 44);
+      ctx.fillStyle = '#faf1d8'; archFill(cx - 12, cx + 12, y - h - 30, y - h + 20, false);
+      ctx.fillStyle = '#6b5c44'; archFill(cx - 8, cx + 8, y - h - 26, y - h + 20, false);
+    }
+    ctx.fillStyle = '#e9dcbd'; R(x0, y - 6, w, 6);
+    const mc = ['#c9a227', '#8a6d3b', '#5f7f4a', '#3a6ea5'];
+    for (let i = 0; i < 30; i++) { ctx.fillStyle = mc[i % 4]; R(x0 + (i % 9) * 20, y - 6 + Math.floor(i / 9) * 5, 18, 4); }
+  },
+  mosaicSchool(x, y) { // mosaic school wall
+    const w = 168, h = 108, x0 = x - w / 2;
+    ctx.fillStyle = '#e4d7ba'; R(x0, y - h, w, h);
+    ctx.fillStyle = '#f6edda'; R(x0, y - h, w, 5);
+    ctx.fillStyle = '#c9b893'; R(x0 + w - 8, y - h, 8, h);
+    crenels(x0, y - h, w, '#e4d7ba', 18);
+    ctx.fillStyle = '#241b12'; R(x - 58, y - 92, 116, 54);
+    const mc = ['#c0392b', '#2d6a9f', '#d4a017', '#3f7a4a', '#8e44ad', '#e8dcc0'];
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 20; c++) {
+      ctx.fillStyle = mc[(r * 7 + c * 3 + (r % 2)) % 6];
+      R(x - 56 + c * 5.6, y - 90 + r * 9, 5, 8.4);
+    }
+    ctx.strokeStyle = '#c9a54a'; ctx.lineWidth = 3; ctx.strokeRect(x - 58, y - 92, 116, 54);
+    ctx.fillStyle = '#c9a54a'; R(x - 58, y - 92, 116, 3);
+    ctx.fillStyle = '#8a5a34'; R(x0 - 8, y - h - 10, w + 16, 12);
+    txt('مدرسة الفسيفساء', x, y - h + 20, 11, '#4a3520', 'center');
+  },
+  madabahouse(x, y) { // Madaba stone house
+    const w = 150, h = 136, x0 = x - w / 2;
+    ctx.fillStyle = '#d9cbb0'; R(x0, y - h, w, h);
+    ctx.fillStyle = '#efe4cc'; R(x0, y - h, w, 5);
+    ctx.fillStyle = '#b7a984'; R(x0 + w - 8, y - h, 8, h);
+    ctx.fillStyle = '#efe4cc'; R(x0, y - h - 48, w - 6, 48);
+    for (const cx of [x0 + 26, x0 + w - 26]) {
+      ctx.fillStyle = '#faf1d8'; archFill(cx - 12, cx + 12, y - h - 38, y - h - 6, false);
+      ctx.fillStyle = '#4a3520'; archFill(cx - 8, cx + 8, y - h - 34, y - h - 6, false);
+    }
+    for (const cx of [x0 + 26, x0 + w - 26]) {
+      ctx.fillStyle = '#faf1d8'; R(cx - 13, y - h + 26, 26, 26);
+      ctx.fillStyle = '#4a3520'; R(cx - 9, y - h + 26, 18, 18);
+    }
+    ctx.fillStyle = '#faf1d8'; archFill(x - 16, x + 16, y - 52, y - 6, true);
+    ctx.fillStyle = '#4a3520'; archFill(x - 11, x + 11, y - 44, y - 6, true);
+    ctx.fillStyle = '#3b2414'; R(x - 44, y - h + 8, 88, 16);
+    txt('متحف مادبا', x, y - h + 16, 11, '#ffd34d', 'center');
+  },
+  /* ---------- Karak landmarks ---------- */
+  karakold(x, y) { // Karak old town houses on a slope
+    const hs = [[-64, 82, 80], [-8, 96, 104], [48, 66, 68]];
+    for (const [dx, w, h] of hs) {
+      const x0 = x + dx - w / 2;
+      ctx.fillStyle = '#cdb488'; R(x0, y - h, w, h);
+      ctx.fillStyle = '#e3cda4'; R(x0, y - h, w, 5);
+      ctx.fillStyle = '#a98d63'; R(x0 + w - 6, y - h, 6, h);
+      for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) {
+        ctx.fillStyle = '#3f3223'; R(x0 + 14 + c * ((w - 28) / 2), y - h + 18 + r * 30, (w - 28) / 2 - 4, 16);
+        ctx.fillStyle = '#8a7048'; R(x0 + 14 + c * ((w - 28) / 2), y - h + 18 + r * 30, 4, 16);
+      }
+      ctx.fillStyle = '#3f3223'; archFill(x0 + w / 2 - 8, x0 + w / 2 + 8, y - 34, y, false);
+    }
+  },
+  mazar(x, y) { // Al-Mazar shrine
+    const w = 112, x0 = x - w / 2;
+    ctx.fillStyle = '#f2ecdc'; R(x0, y - 88, w, 88);
+    ctx.fillStyle = '#d8d1bf'; R(x0, y - 88, w, 5);
+    domeCap(x, y - 88, 42, '#e9e4d4', '#c4bda9', '#fcfaf4');
+    ctx.fillStyle = '#e9e4d4'; R(x - 44, y - 88, 88, 7);
+    ctx.fillStyle = '#efe8d2'; archFill(x - 20, x + 20, y - 56, y - 6, true);
+    ctx.fillStyle = '#4a4030'; archFill(x - 14, x + 14, y - 48, y - 6, true);
+    ctx.fillStyle = '#7a6d55'; R(x + 52, y - 126, 3, 128);
+    ctx.fillStyle = '#1f7a3f'; R(x + 55, y - 126, 26, 15);
+    ctx.fillStyle = '#ffffff'; R(x + 55, y - 126, 26, 2);
+  },
+  karakview(x, y) { // Wadi Mujib viewpoint
+    ctx.fillStyle = '#a88a5e'; tri(ctx, x - 110, y, x - 12, y - 44, x + 96, y);
+    ctx.fillStyle = '#c9b48c'; tri(ctx, x - 96, y, x - 8, y - 58, x + 60, y);
+    ctx.fillStyle = '#8f7a52'; tri(ctx, x - 70, y, x + 6, y - 30, x + 70, y);
+    ctx.fillStyle = '#6a5638'; R(x - 78, y - 52, 156, 5); R(x - 78, y - 36, 156, 4);
+    for (let i = 0; i < 9; i++) R(x - 78 + i * 20, y - 52, 4, 48);
+    ctx.fillStyle = '#3b2414'; R(x - 34, y - 80, 68, 20);
+    txt('وادي الموجب', x, y - 70, 11, '#ffd34d', 'center');
+    ctx.fillStyle = '#6a5638'; R(x - 30, y - 62, 4, 12); R(x + 26, y - 62, 4, 12);
+  },
+  /* ---------- Tafilah / Ma'an / Aqaba / Mafraq / Zarqa landmarks ---------- */
+  sela(x, y) { // Sela Castle
+    ctx.fillStyle = '#a4703f';
+    tri(ctx, x - 96, y, x - 44, y - 132, x + 8, y);
+    tri(ctx, x - 24, y, x + 36, y - 168, x + 90, y);
+    tri(ctx, x - 46, y - 36, x - 4, y - 132, x + 24, y - 36);
+    ctx.fillStyle = '#bb8450';
+    tri(ctx, x - 14, y, x + 48, y - 176, x + 102, y);
+    ctx.fillStyle = '#8d5c33';
+    tri(ctx, x - 44, y - 40, x - 6, y - 132, x + 20, y - 40);
+    ctx.fillStyle = '#cfc0a0'; R(x - 46, y - 154, 92, 26);
+    crenels(x - 46, y - 154, 92, '#cfc0a0', 16);
+    ctx.fillStyle = '#b0a184'; R(x - 46, y - 128, 92, 4);
+    ctx.fillStyle = '#cfc0a0'; R(x + 24, y - 184, 30, 60);
+    crenels(x + 24, y - 184, 30, '#cfc0a0', 15);
+    ctx.fillStyle = '#4b3a26'; R(x - 26, y - 146, 8, 12); R(x + 38, y - 168, 8, 12);
+  },
+  tannur(x, y) { // Khirbet al-Tannur
+    ctx.fillStyle = '#c8b48c'; R(x - 74, y - 30, 148, 30);
+    ctx.fillStyle = '#e0d0aa'; R(x - 74, y - 30, 148, 5);
+    ctx.fillStyle = '#d8c69e'; R(x - 50, y - 120, 100, 90);
+    ctx.fillStyle = '#b9a67e'; R(x - 50, y - 120, 100, 5);
+    ctx.fillStyle = '#8f7d5c'; R(x + 42, y - 120, 8, 90);
+    ctx.fillStyle = '#d8c69e';
+    for (let i = 0; i < 5; i++) R(x - 50 + i * 20, y - 130 + (i % 2) * 8, 20, 16);
+    ctx.fillStyle = '#f2e8c8'; archFill(x - 26, x + 26, y - 96, y - 34, false);
+    ctx.fillStyle = '#8a7550'; ell(ctx, x, y - 78, 9, 11);
+    ctx.fillStyle = '#6b5a3e'; R(x - 9, y - 68, 18, 24);
+    ctx.fillStyle = '#c2ae86'; R(x + 52, y - 18, 26, 18);
+    ctx.fillStyle = '#a5926a'; R(x + 56, y - 24, 18, 6);
+  },
+  afra(x, y) { // Afra hot springs
+    ctx.fillStyle = '#b3805a'; ell(ctx, x, y - 6, 96, 26);
+    ctx.fillStyle = '#8d5c3b'; ell(ctx, x, y - 12, 78, 18);
+    ctx.fillStyle = '#7fbfc4'; ell(ctx, x, y - 14, 64, 13);
+    ctx.fillStyle = '#a9dbe0'; ell(ctx, x - 14, y - 16, 30, 7);
+    ctx.fillStyle = '#c79a72'; for (let i = 0; i < 7; i++) R(x - 84 + i * 26, y - 16, 16, 12);
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath(); ctx.moveTo(x - 28 + i * 30, y - 18);
+      ctx.quadraticCurveTo(x - 42 + i * 30, y - 52, x - 22 + i * 30, y - 74); ctx.stroke();
+    }
+    ctx.lineCap = 'butt';
+  },
+  dana(x, y) { // Dana reserve
+    const bands = [['#c99a72', 0], ['#b3825c', 44], ['#d8ac86', 88], ['#a4714e', 132]];
+    for (const [c, dy] of bands) { ctx.fillStyle = c; R(x - 110, y - 220 + dy, 220, 56); }
+    ctx.fillStyle = 'rgba(80,50,30,.22)';
+    for (let i = 1; i < 4; i++) R(x - 110, y - 220 + i * 44, 220, 4);
+    ctx.fillStyle = '#5a4128'; R(x - 40, y - 64, 5, 20);
+    ctx.fillStyle = '#3d6b45'; ell(ctx, x - 38, y - 72, 20, 14); ell(ctx, x - 50, y - 84, 14, 10);
+    ctx.fillStyle = '#5a4432'; ell(ctx, x + 30, y - 152, 9, 5);
+    ctx.fillStyle = '#4a3a28'; R(x + 26, y - 148, 2.5, 9); R(x + 32, y - 148, 2.5, 9);
+    ctx.strokeStyle = '#5a4432'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x + 42, y - 156); ctx.quadraticCurveTo(x + 50, y - 170, x + 42, y - 176); ctx.stroke();
+  },
+  maancastle(x, y) { // Ma'an Seraya
+    const w = 176, h = 168, x0 = x - w / 2;
+    ctx.fillStyle = '#d8c49c'; R(x0, y - h, w, h);
+    ctx.fillStyle = '#efdfbc'; R(x0, y - h, w, 6);
+    ctx.fillStyle = '#b39a70'; R(x0 + w - 8, y - h, 8, h);
+    ctx.fillStyle = '#c3ab80'; R(x0 - 6, y - 92, w + 12, 8);
+    for (const cx of [x0 + 36, x0 + w - 36]) {
+      ctx.fillStyle = '#f6ead0'; archFill(cx - 11, cx + 11, y - 144, y - 94, false);
+      ctx.fillStyle = '#463527'; archFill(cx - 7, cx + 7, y - 138, y - 94, false);
+    }
+    ctx.fillStyle = '#f6ead0'; archFill(x - 20, x + 20, y - 56, y, true);
+    ctx.fillStyle = '#463527'; archFill(x - 15, x + 15, y - 48, y, true);
+    crenels(x0, y - h, w, '#d8c49c', 18);
+    ctx.fillStyle = '#7a6d55'; R(x + 42, y - h - 42, 3, 42);
+    paintFlag(ctx, x + 45, y - h - 42, 24, 15);
+  },
+  wingedlion(x, y) { // Winged Lion temple
+    ctx.fillStyle = '#cbb894'; R(x - 70, y - 34, 140, 34);
+    ctx.fillStyle = '#e6d8b8'; R(x - 70, y - 34, 140, 5);
+    ctx.fillStyle = '#dccaa6'; R(x - 52, y - 116, 104, 84);
+    ctx.fillStyle = '#bda87c'; R(x - 52, y - 116, 104, 4);
+    ctx.fillStyle = '#a99268';
+    ell(ctx, x, y - 76, 30, 15);
+    ell(ctx, x - 26, y - 88, 11, 11);
+    tri(ctx, x - 6, y - 88, x + 30, y - 110, x + 22, y - 72);
+    tri(ctx, x - 14, y - 86, x + 16, y - 116, x + 12, y - 78);
+    ctx.fillStyle = '#a99268'; R(x - 22, y - 66, 5, 12); R(x - 6, y - 66, 5, 12); R(x + 12, y - 66, 5, 12);
+    ctx.strokeStyle = '#a99268'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x + 28, y - 74); ctx.quadraticCurveTo(x + 40, y - 92, x + 32, y - 100); ctx.stroke();
+    ctx.fillStyle = '#5c4a2c'; ell(ctx, x - 30, y - 90, 2, 2);
+  },
+  shobak(x, y) { // Shobak castle on a hill
+    ctx.fillStyle = '#b09a72'; ell(ctx, x, y + 4, 132, 26);
+    const base = y - 12;
+    ctx.fillStyle = '#cfc0a2'; R(x - 88, base - 92, 176, 92);
+    ctx.fillStyle = '#b3a486'; R(x - 88, base - 92, 176, 5);
+    ctx.fillStyle = '#b3a486'; R(x + 78, base - 92, 10, 92);
+    crenels(x - 88, base - 92, 176, '#cfc0a2', 18);
+    for (const tx of [x - 88, x + 66]) {
+      ctx.fillStyle = '#cfc0a2'; R(tx - 6, base - 130, 38, 130);
+      crenels(tx - 6, base - 130, 38, '#cfc0a2', 15);
+      ctx.fillStyle = '#b3a486'; R(tx + 32, base - 130, 8, 130);
+    }
+    ctx.fillStyle = 'rgba(70,58,40,.14)';
+    for (let j = 1; j < 5; j++) R(x - 88, base - 92 + j * 18, 176, 1.5);
+    ctx.fillStyle = '#efe6ca'; archFill(x - 22, x + 22, base - 58, base, true);
+    ctx.fillStyle = '#4a3d2c'; archFill(x - 16, x + 16, base - 50, base, true);
+  },
+  hijaz(x, y) { // Hejaz railway station
+    ctx.fillStyle = '#e2d4b4'; R(x - 96, y - 96, 108, 96);
+    ctx.fillStyle = '#f4ead2'; R(x - 96, y - 96, 108, 5);
+    ctx.fillStyle = '#c8b894'; R(x - 96, y - 18, 108, 20);
+    crenels(x - 96, y - 96, 108, '#e2d4b4', 18);
+    for (let i = 0; i < 3; i++) {
+      const cx = x - 74 + i * 32;
+      ctx.fillStyle = '#f8f0d8'; archFill(cx - 11, cx + 11, y - 70, y - 22, false);
+      ctx.fillStyle = '#4a3d2c'; archFill(cx - 7, cx + 7, y - 64, y - 22, false);
+    }
+    ctx.fillStyle = '#3b2414'; R(x - 86, y - 94, 88, 14);
+    txt('سكة الحجاز', x - 42, y - 87, 10, '#ffd34d', 'center');
+    const lx = x + 40;
+    ctx.fillStyle = '#3f4a52'; R(lx, y - 46, 62, 30);
+    ctx.fillStyle = '#2e353b'; R(lx + 44, y - 62, 18, 30);
+    ctx.fillStyle = '#556069'; R(lx, y - 46, 62, 4);
+    ctx.fillStyle = '#c9a54a'; R(lx + 6, y - 56, 8, 12);
+    ctx.fillStyle = '#20262b'; for (const wx of [lx + 12, lx + 30, lx + 48]) ell(ctx, wx, y - 12, 9, 9);
+    ctx.fillStyle = '#8a939a'; for (const wx of [lx + 12, lx + 30, lx + 48]) ell(ctx, wx, y - 12, 4, 4);
+    ctx.fillStyle = '#6b6257'; R(lx - 6, y - 4, 76, 4);
+    ctx.fillStyle = 'rgba(230,230,230,.8)';
+    ell(ctx, lx + 54, y - 72, 8, 7); ell(ctx, lx + 64, y - 86, 10, 9);
+  },
+  ayla(x, y) { // Ayla Islamic city
+    const w = 214, h = 118;
+    ctx.fillStyle = '#d8c39a'; R(x - w / 2, y - h, w, h);
+    ctx.fillStyle = '#eedcb4'; R(x - w / 2, y - h, w, 6);
+    ctx.fillStyle = '#b59a6e'; R(x + w / 2 - 6, y - h, 6, h);
+    crenels(x - w / 2, y - h, w, '#d8c39a', 20);
+    for (const tx of [x - 46, x + 46]) {
+      ctx.fillStyle = '#d8c39a'; R(tx - 18, y - h - 30, 36, h + 30);
+      ctx.fillStyle = '#eedcb4'; R(tx - 18, y - h - 30, 7, h + 30);
+      crenels(tx - 20, y - h - 30, 40, '#d8c39a', 14);
+    }
+    ctx.fillStyle = '#f4e4bc'; archFill(x - 20, x + 20, y - 76, y - 6, true);
+    ctx.fillStyle = '#5a452c'; archFill(x - 14, x + 14, y - 68, y - 6, true);
+    ctx.fillStyle = 'rgba(120,90,50,.14)';
+    for (let j = 1; j < 5; j++) R(x - w / 2, y - h + j * 22, w, 1.5);
+  },
+  aqabacastle(x, y) { // Aqaba Castle
+    const w = 200, x0 = x - w / 2;
+    ctx.fillStyle = '#d9c9a6'; R(x0, y - 116, w, 116);
+    ctx.fillStyle = '#f0e2c0'; R(x0, y - 116, w, 6);
+    ctx.fillStyle = '#b5a37c'; R(x0 + w - 9, y - 116, 9, 116);
+    crenels(x0, y - 116, w, '#d9c9a6', 22);
+    for (const [bx, bh] of [[x0 + 22, 150], [x0 + w - 52, 136]]) {
+      ctx.fillStyle = '#d9c9a6'; R(bx - 26, y - bh, 52, bh);
+      ell(ctx, bx, y - bh, 26, 14);
+      ctx.fillStyle = '#f0e2c0'; R(bx - 26, y - bh, 9, bh);
+      crenels(bx - 26, y - bh, 52, '#d9c9a6', 15);
+      ctx.fillStyle = '#4a3d2c'; R(bx - 2, y - bh + 34, 4, 16); R(bx - 8, y - bh + 40, 16, 4);
+    }
+    ctx.fillStyle = '#f6ead0'; archFill(x + 30, x + 76, y - 68, y, true);
+    ctx.fillStyle = '#4a3d2c'; archFill(x + 36, x + 70, y - 60, y, true);
+    ctx.fillStyle = '#7a6d55'; R(x + 74, y - 186, 3, 60);
+    paintFlag(ctx, x + 77, y - 186, 26, 17);
+  },
+  aqabamuseum(x, y) { // Sharif Hussein museum
+    const w = 158, h = 148, x0 = x - w / 2;
+    ctx.fillStyle = '#f2ece0'; R(x0, y - h, w, h);
+    ctx.fillStyle = '#d9d2c4'; R(x0, y - h, w, 5);
+    ctx.fillStyle = '#c9c2b4'; R(x0 + w - 7, y - h, 7, h);
+    ctx.fillStyle = '#e6dfd0'; R(x0 - 6, y - h - 10, w + 12, 11);
+    ctx.fillStyle = '#5b4130'; R(x0 - 8, y - 84, w + 16, 5);
+    for (let i = 0; i < 16; i++) R(x0 - 6 + i * 11, y - 94, 2.5, 9);
+    for (const cx of [x0 + 26, x0 + w - 26]) {
+      ctx.fillStyle = '#3b4a5a'; R(cx - 13, y - h + 26, 26, 26);
+      ctx.fillStyle = '#2f7fa8'; R(cx - 13, y - h + 26, 6, 26); R(cx + 7, y - h + 26, 6, 26);
+      ctx.fillStyle = '#cfd8dd'; R(cx - 1, y - h + 26, 2, 26);
+    }
+    ctx.fillStyle = '#5b4130'; archFill(x - 16, x + 16, y - 48, y, false);
+    ctx.fillStyle = '#8a6a4a'; R(x - 12, y - 42, 24, 42);
+    ctx.fillStyle = '#3b2414'; R(x - 44, y - h + 4, 88, 16);
+    txt('متحف الشريف حسين', x, y - h + 12, 9, '#ffd34d', 'center');
+  },
+  /* ---------- Mafraq / Zarqa landmarks ---------- */
+  umjimal(x, y) { // Umm al-Jimal basalt ruins
+    const dk = '#3f3a34', md = '#5c554c', lt = '#7a7166';
+    const segs = [[-104, 44, 96], [-56, 40, 68], [-12, 46, 118], [38, 38, 84], [80, 30, 60]];
+    for (const [dx, w, h] of segs) {
+      const x0 = x + dx;
+      ctx.fillStyle = md; R(x0, y - h, w, h);
+      ctx.fillStyle = lt; R(x0, y - h, w, 4);
+      ctx.fillStyle = dk; R(x0 + w - 5, y - h, 5, h);
+      for (let i = 0; i < Math.floor(w / 12); i++) { ctx.fillStyle = md; R(x0 + i * 12, y - h - (i % 2 ? 10 : 4), 12, 14); }
+      ctx.fillStyle = dk; archFill(x0 + w / 2 - 9, x0 + w / 2 + 9, y - 40, y, true);
+    }
+    ctx.fillStyle = dk; for (let i = 0; i < 9; i++) R(x - 110 + i * 25, y - 8, 16, 8);
+  },
+  burqu(x, y) { // Qasr Burqu by the lake
+    ctx.fillStyle = '#5f9ec4'; ell(ctx, x + 20, y - 6, 96, 14);
+    ctx.fillStyle = '#8fc2dc'; ell(ctx, x + 6, y - 8, 60, 7);
+    const fx = x - 62;
+    ctx.fillStyle = '#b5a687'; R(fx - 46, y - 92, 92, 92);
+    ctx.fillStyle = '#cfc0a2'; R(fx - 46, y - 92, 92, 5);
+    ctx.fillStyle = '#8f8168'; R(fx + 38, y - 92, 8, 92);
+    crenels(fx - 46, y - 92, 92, '#b5a687', 16);
+    tri(ctx, fx - 48, y - 92, fx - 22, y - 122, fx + 4, y - 92);
+    ctx.fillStyle = '#4a4234'; archFill(fx - 10, fx + 10, y - 40, y, true);
+    ctx.fillStyle = 'rgba(60,52,40,.18)';
+    for (let j = 1; j < 5; j++) R(fx - 46, y - 92 + j * 18, 92, 1.5);
+  },
+  jawa(x, y) { // Jawa dam
+    ctx.fillStyle = '#b5a07a'; tri(ctx, x - 130, y, x - 40, y - 40, x + 10, y);
+    ctx.fillStyle = '#c8b48c'; tri(ctx, x + 20, y, x + 70, y - 34, x + 132, y);
+    const w = 130, x0 = x - w / 2;
+    ctx.fillStyle = '#9d8f74'; R(x0, y - 76, w, 76);
+    ctx.fillStyle = '#b8a98c'; R(x0, y - 76, w, 4);
+    for (let j = 1; j < 5; j++) {
+      ctx.fillStyle = 'rgba(50,42,30,.18)'; R(x0, y - 76 + j * 15, w, 1.4);
+      ctx.fillStyle = '#8b7d63'; for (let i = 0; i < 8; i++) R(x0 + 4 + i * 16 + (j % 2) * 7, y - 76 + j * 15 - 12, 14, 12);
+    }
+    ctx.fillStyle = '#7fb8cf'; ell(ctx, x - 30, y - 12, 14, 5); ell(ctx, x + 30, y - 12, 14, 5);
+    ctx.fillStyle = '#a8d6e8'; R(x - 34, y - 14, 68, 2);
+  },
+  deirkahf(x, y) { // Deir al-Kahf
+    ctx.fillStyle = '#c9a97e'; R(x - 120, y - 200, 240, 200);
+    ctx.fillStyle = '#d8b892'; R(x - 120, y - 200, 240, 6);
+    ctx.fillStyle = '#a98a62'; R(x - 120, y - 60, 240, 60);
+    ctx.fillStyle = 'rgba(90,64,40,.2)';
+    for (let i = 1; i < 6; i++) R(x - 120, y - 200 + i * 30, 240, 2.5);
+    ctx.fillStyle = '#2f261c'; archFill(x - 30, x + 30, y - 92, y - 8, true);
+    ctx.fillStyle = '#4a3c2b'; archFill(x - 22, x + 22, y - 82, y - 8, true);
+    ctx.fillStyle = '#e2d3b2'; R(x + 40, y - 96, 62, 88);
+    ctx.fillStyle = '#cfbf9c'; R(x + 40, y - 96, 62, 4);
+    ctx.fillStyle = '#f4e8c8'; archFill(x + 60, x + 82, y - 70, y - 30, false);
+    ctx.fillStyle = '#4a3c2b'; archFill(x + 64, x + 78, y - 64, y - 30, false);
+    ctx.fillStyle = '#6a5a42'; R(x + 68, y - 118, 5, 22); R(x + 60, y - 110, 21, 5);
+  },
+  hallabat(x, y) { // Qasr al-Hallabat
+    const w = 176, h = 108, x0 = x - w / 2;
+    ctx.fillStyle = '#c4a87c'; R(x0, y - h, w, h);
+    ctx.fillStyle = '#dcc39a'; R(x0, y - h, w, 5);
+    ctx.fillStyle = '#a58a62'; R(x0 + w - 8, y - h, 8, h);
+    crenels(x0, y - h, w, '#c4a87c', 18);
+    for (const tx of [x0, x0 + w - 34]) {
+      ctx.fillStyle = '#c4a87c'; R(tx - 4, y - h - 26, 38, h + 26);
+      crenels(tx - 4, y - h - 26, 38, '#c4a87c', 13);
+      ctx.fillStyle = '#dcc39a'; R(tx + 32, y - h - 26, 6, h + 26);
+    }
+    ctx.fillStyle = '#8f7550'; R(x0, y - h + 14, w, 3);
+    ctx.fillStyle = '#e8d6ae'; archFill(x - 20, x + 20, y - 60, y - 6, true);
+    ctx.fillStyle = '#4a3b28'; archFill(x - 14, x + 14, y - 52, y - 6, true);
+    ctx.fillStyle = '#4a3b28'; R(x - 58, y - 84, 12, 18); R(x + 46, y - 84, 12, 18);
+    ctx.fillStyle = 'rgba(70,52,32,.16)';
+    for (let j = 1; j < 4; j++) R(x0, y - h + j * 24, w, 1.5);
+  },
+  amra(x, y) { // Qasr Amra — domed bathhouse
+    const w = 150, h = 96, x0 = x - w / 2;
+    ctx.fillStyle = '#c7a878'; R(x0, y - h, w, h);
+    ctx.fillStyle = '#dfc59a'; R(x0, y - h, w, 5);
+    ctx.fillStyle = '#a5885c'; R(x0 + w - 8, y - h, 8, h);
+    domeCap(x - 44, y - h, 26, '#cbb08a', '#a5895f', '#e8d6b2');
+    domeCap(x, y - h, 32, '#cbb08a', '#a5895f', '#e8d6b2');
+    domeCap(x + 46, y - h, 24, '#cbb08a', '#a5895f', '#e8d6b2');
+    ctx.fillStyle = '#b99d72'; R(x0, y - h, w, 6);
+    const fc = ['#c0392b', '#2d6a9f', '#d4a017', '#3f7a4a', '#8e6b3c'];
+    for (let i = 0; i < 30; i++) { ctx.fillStyle = fc[i % 5]; R(x0 + 6 + i * 4.6, y - h + 14, 4, 8); }
+    ctx.fillStyle = '#efe0bc'; archFill(x - 18, x + 18, y - 56, y - 6, true);
+    ctx.fillStyle = '#4a3a26'; archFill(x - 12, x + 12, y - 48, y - 6, true);
+    ctx.fillStyle = '#4a3a26'; R(x - 56, y - 46, 14, 16);
+    ctx.fillStyle = 'rgba(70,52,32,.16)';
+    for (let j = 1; j < 4; j++) R(x0, y - h + 26 + j * 20, w, 1.5);
+  },
+  shabib(x, y) { // Qasr Shabib
+    const w = 108, h = 122, x0 = x - w / 2;
+    ctx.fillStyle = '#bda279'; R(x0, y - h, w, h);
+    ctx.fillStyle = '#d8bf95'; R(x0, y - h, w, 5);
+    ctx.fillStyle = '#9c825c'; R(x0 + w - 7, y - h, 7, h);
+    ctx.fillStyle = '#bda279';
+    R(x0, y - h - 26, 36, 28);
+    crenels(x0, y - h - 26, 36, '#bda279', 13);
+    ctx.fillStyle = '#a98e66'; tri(ctx, x0 + 60, y - h, x0 + w, y - h, x0 + w, y - h + 22);
+    ctx.fillStyle = '#4a3b28'; R(x - 4, y - 92, 5, 20); R(x - 10, y - 86, 17, 4);
+    ctx.fillStyle = '#efe0bc'; archFill(x - 18, x + 18, y - 54, y - 6, true);
+    ctx.fillStyle = '#4a3b26'; archFill(x - 12, x + 12, y - 46, y - 6, true);
+    ctx.fillStyle = 'rgba(70,52,32,.16)';
+    for (let j = 1; j < 5; j++) R(x0, y - h + j * 22, w, 1.5);
   }
 };
+
 const GOALS = {
   amman(x, y) { // falafel shop
     const w = 180, h = 132;
@@ -1599,6 +2610,184 @@ const GOALS = {
     prodCrate(x0 + 10, y, 'tomato'); prodCrate(x0 + 12, y - 16, 'greens');
     prodCrate(x0 + 184, y, 'orange'); prodCrate(x0 + 226, y, 'banana'); prodCrate(x0 + 268, y, 'melon'); prodCrate(x0 + 310, y, 'eggplant');
     prodCrate(x0 + 205, y - 16, 'tomato'); prodCrate(x0 + 288, y - 16, 'lemon');
+  },
+  jerash(x, y) { // South Theatre
+    const w = 236, h = 140, x0 = x;
+    ctx.fillStyle = '#d9c9a4';
+    for (let i = 0; i < 5; i++) R(x0 + i * 26 - 10, y - 30 + i * 7, 26, 7);
+    ctx.fillStyle = '#e6d8b6'; R(x0, y - h, w, h);
+    ctx.fillStyle = '#f6ecd2'; R(x0, y - h, w, 6);
+    ctx.fillStyle = '#c6b28a'; R(x0 + w - 10, y - h, 10, h);
+    crenels(x0, y - h, w, '#e6d8b6', 22);
+    for (let i = 0; i < 3; i++) {
+      const cx = x0 + 46 + i * 74;
+      ctx.fillStyle = '#faf2da'; archFill(cx - 24, cx + 24, y - 104, y - 6, false);
+      ctx.fillStyle = '#5b4a32'; archFill(cx - 18, cx + 18, y - 96, y - 6, false);
+      ctx.fillStyle = '#8d7a56'; R(cx - 18, y - 52, 36, 3);
+    }
+    ctx.fillStyle = '#e6d8b6'; R(x0 + 6, y - h, w - 12, 16);
+    ctx.fillStyle = '#c6b28a'; R(x0 + 6, y - h, w - 12, 4);
+    ctx.fillStyle = '#e6d8b6'; tri(ctx, x0 + 6, y - h, x0 + w / 2, y - h - 44, x0 + w - 6, y - h);
+    ctx.fillStyle = '#3b2414'; R(x0 + 70, y - h + 8, 110, 20);
+    txt('المسرح الجنوبي', x0 + 125, y - h + 18, 12, '#ffd34d', 'center');
+  },
+  ajloun(x, y) { // Ajloun Castle
+    const w = 232, h = 192, x0 = x;
+    ctx.fillStyle = '#9d8f74'; R(x0, y - h, w, h);
+    ctx.fillStyle = '#b5a68a'; R(x0, y - h, 16, h);
+    ctx.fillStyle = '#7d7159'; R(x0 + w - 16, y - h, 16, h);
+    ctx.fillStyle = '#8e8069'; R(x0 - 8, y - h - 12, w + 16, 14);
+    crenels(x0 - 8, y - h - 12, w + 16, '#8e8069', 18);
+    ctx.fillStyle = 'rgba(50,44,32,.18)';
+    for (let j = 1; j < 7; j++) R(x0, y - h + j * 26, w, 1.6);
+    for (const tx of [x0 + 6, x0 + w - 6]) {
+      ctx.fillStyle = '#a3947a'; R(tx - 26, y - h - 26, 52, h + 26);
+      ell(ctx, tx, y - h - 26, 26, 14);
+      ctx.fillStyle = '#b6a88b'; R(tx - 26, y - h - 26, 9, h + 26);
+      crenels(tx - 26, y - h - 26, 52, '#a3947a', 15);
+    }
+    ctx.fillStyle = '#efe4c8'; archFill(x0 + w / 2 - 34, x0 + w / 2 + 34, y - 96, y, true);
+    ctx.fillStyle = '#463a29'; archFill(x0 + w / 2 - 26, x0 + w / 2 + 26, y - 84, y, true);
+    ctx.fillStyle = '#6a5c44'; R(x0 + w / 2, y - h - 70, 3, 52);
+    paintFlag(ctx, x0 + w / 2 + 3, y - h - 70, 28, 18);
+    ctx.fillStyle = '#3b2414'; R(x0 + w / 2 - 52, y - 118, 104, 18);
+    txt('قلعة عجلون', x0 + w / 2, y - 109, 12, '#ffd34d', 'center');
+  },
+  salt(x, y) { // Abu Jaber House
+    const w = 240, h = 176, x0 = x;
+    ctx.fillStyle = '#dcb881'; R(x0, y - h, w, h);
+    ctx.fillStyle = '#f0d3a4'; R(x0, y - h, w, 6);
+    ctx.fillStyle = '#b78f5c'; R(x0 + w - 12, y - h, 12, h);
+    ctx.fillStyle = '#7a4f2a'; R(x0 - 10, y - h - 12, w + 20, 12);
+    ctx.fillStyle = '#5c3a1e'; for (let i = 0; i < 15; i++) R(x0 - 8 + i * 17, y - h - 12, 2, 12);
+    crenels(x0 - 10, y - h - 12, w + 20, '#7a4f2a', 17);
+    ctx.fillStyle = 'rgba(120,80,36,.14)';
+    for (let j = 1; j < 8; j++) R(x0, y - h + j * 22, w, 1.5);
+    for (let i = 0; i < 3; i++) {
+      const cx = x0 + 52 + i * 68;
+      ctx.fillStyle = '#f9e9c6'; archFill(cx - 26, cx + 26, y - 130, y - 40, true);
+      ctx.fillStyle = '#5b4126'; archFill(cx - 20, cx + 20, y - 120, y - 40, true);
+    }
+    ctx.fillStyle = '#7a4f2a'; R(x0 - 10, y - 132, w + 20, 6);
+    ctx.fillStyle = '#5c3a1e'; for (let i = 0; i < 22; i++) R(x0 - 8 + i * 11, y - 140, 2, 9);
+    for (let i = 0; i < 2; i++) {
+      const cx = x0 + 40 + i * 54;
+      ctx.fillStyle = '#f9e9c6'; archFill(cx - 14, cx + 14, y - 166, y - 140, false);
+      ctx.fillStyle = '#4a3520'; archFill(cx - 9, cx + 9, y - 160, y - 140, false);
+    }
+    ctx.fillStyle = '#4a3520'; archFill(x0 + w / 2 - 18, x0 + w / 2 + 18, y - 44, y, true);
+    ctx.fillStyle = '#3b2414'; R(x0 + w / 2 - 56, y - h + 6, 112, 18);
+    txt('متحف أبو جابر', x0 + w / 2, y - h + 15, 12, '#ffd34d', 'center');
+  },
+  madaba(x, y) { // St George Church with the mosaic map
+    const w = 244, h = 168, x0 = x;
+    ctx.fillStyle = '#e6d7b8'; R(x0, y - h, w, h);
+    ctx.fillStyle = '#f6ecd4'; R(x0, y - h, w, 6);
+    ctx.fillStyle = '#c3ae88'; R(x0 + w - 10, y - h, 10, h);
+    crenels(x0, y - h, w, '#e6d7b8', 22);
+    ctx.fillStyle = '#faf1d8'; archFill(x0 + 30, x0 + 70, y - 74, y - 6, true);
+    ctx.fillStyle = '#4a3520'; archFill(x0 + 36, x0 + 64, y - 66, y - 6, true);
+    const mx = x0 + 88, mw = 142, my = y - 116, mh = 84;
+    ctx.fillStyle = '#241b12'; R(mx, my, mw, mh);
+    const mc = ['#c9a227', '#8a6d3b', '#5f7f4a', '#3a6ea5', '#a8442f', '#d9c9a4'];
+    for (let r = 0; r < 14; r++) for (let c = 0; c < 24; c++) {
+      ctx.fillStyle = mc[(r * 3 + c * 5) % 6];
+      R(mx + 1 + c * 5.8, my + 1 + r * 5.8, 5, 5);
+    }
+    ctx.fillStyle = '#d9c9a4'; txt('خريطة مادبا', mx + mw / 2, my + mh / 2, 13, '#fff', 'center', 'rgba(0,0,0,.75)');
+    ctx.fillStyle = '#8a6d3b'; R(mx + 34, my + 18, 12, 46); ell(ctx, mx + 40, my + 66, 16, 9);
+    ctx.fillStyle = '#3b2414'; R(x0 + 26, y - h + 8, 116, 18);
+    txt('كنيسة القديس جاورجيوس', x0 + 84, y - h + 17, 10, '#ffd34d', 'center');
+  },
+  karak(x, y) { // Karak Castle
+    const w = 252, h = 186, x0 = x;
+    ctx.fillStyle = '#b09268'; R(x0, y - h, w, h);
+    ctx.fillStyle = '#c9ab81'; R(x0, y - h, w, 6);
+    ctx.fillStyle = '#8f7452'; R(x0 + w - 14, y - h, 14, h);
+    ctx.fillStyle = '#8f7452'; R(x0 - 10, y - h - 14, w + 20, 15);
+    crenels(x0 - 10, y - h - 14, w + 20, '#8f7452', 18);
+    for (const tx of [x0 - 4, x0 + w - 54]) {
+      ctx.fillStyle = '#b09268'; R(tx, y - h - 40, 54, h + 40);
+      ctx.fillStyle = '#c9ab81'; R(tx, y - h - 40, 8, h + 40);
+      crenels(tx, y - h - 40, 54, '#b09268', 17);
+    }
+    ctx.fillStyle = 'rgba(60,44,26,.18)';
+    for (let j = 1; j < 8; j++) R(x0, y - h + j * 24, w, 1.6);
+    ctx.fillStyle = '#dcc49c'; archFill(x0 + w / 2 - 36, x0 + w / 2 + 36, y - 104, y, true);
+    ctx.fillStyle = '#2f261c'; archFill(x0 + w / 2 - 28, x0 + w / 2 + 28, y - 92, y, true);
+    ctx.fillStyle = '#3b2414'; R(x0 + w / 2 - 56, y - 128, 112, 18);
+    txt('قلعة الكرك', x0 + w / 2, y - 119, 12, '#ffd34d', 'center');
+  },
+  tafilah(x, y) { // Tafilah Castle
+    const w = 220, h = 160, x0 = x;
+    ctx.fillStyle = '#bd8a68'; R(x0, y - h, w, h);
+    ctx.fillStyle = '#d6a583'; R(x0, y - h, w, 6);
+    ctx.fillStyle = '#9c6d4c'; R(x0 + w - 12, y - h, 12, h);
+    crenels(x0, y - h, w, '#bd8a68', 20);
+    for (const tx of [x0, x0 + w - 40]) {
+      ctx.fillStyle = '#bd8a68'; R(tx - 6, y - h - 34, 46, h + 34);
+      ctx.fillStyle = '#d6a583'; R(tx - 6, y - h - 34, 8, h + 34);
+      crenels(tx - 6, y - h - 34, 46, '#bd8a68', 15);
+    }
+    ctx.fillStyle = '#efe8d2'; archFill(x0 + w / 2 - 30, x0 + w / 2 + 30, y - 88, y - 6, true);
+    ctx.fillStyle = '#3f2d20'; archFill(x0 + w / 2 - 22, x0 + w / 2 + 22, y - 78, y - 6, true);
+    ctx.fillStyle = '#3f2d20'; R(x0 + 40, y - 130, 14, 20); R(x0 + w - 60, y - 130, 14, 20);
+    ctx.fillStyle = '#3b2414'; R(x0 + w / 2 - 54, y - 112, 108, 18);
+    txt('قلعة الطفيلة', x0 + w / 2, y - 103, 12, '#ffd34d', 'center');
+  },
+  maan(x, y) { // Ma'an Seraya
+    const w = 230, h = 176, x0 = x;
+    ctx.fillStyle = '#d8c49c'; R(x0, y - h, w, h);
+    ctx.fillStyle = '#efdfbc'; R(x0, y - h, w, 6);
+    ctx.fillStyle = '#b39a70'; R(x0 + w - 12, y - h, 12, h);
+    crenels(x0, y - h, w, '#d8c49c', 20);
+    ctx.fillStyle = '#c3ab80'; R(x0 - 6, y - 92, w + 12, 8);
+    for (const cx of [x0 + 36, x0 + w - 36]) {
+      ctx.fillStyle = '#f6ead0'; archFill(cx - 11, cx + 11, y - 144, y - 94, false);
+      ctx.fillStyle = '#463527'; archFill(cx - 7, cx + 7, y - 138, y - 94, false);
+    }
+    ctx.fillStyle = '#f6ead0'; archFill(x - 20, x + 20, y - 56, y, true);
+    ctx.fillStyle = '#463527'; archFill(x - 15, x + 15, y - 48, y, true);
+    ctx.fillStyle = '#3b2414'; R(x - 44, y - 118, 88, 18);
+    txt('السريا العمانية', x, y - 109, 12, '#ffd34d', 'center');
+  },
+  aqaba(x, y) { // Aqaba flagpole
+    const px = x + 90;
+    ctx.fillStyle = '#d8c8a4'; R(x, y - 18, 240, 18);
+    ctx.fillStyle = '#e8dcbe'; R(x, y - 22, 240, 5);
+    ctx.fillStyle = '#cfd6da'; R(px - 4, y - 330, 8, 310);
+    ctx.fillStyle = '#9aa6ac'; R(px + 1, y - 330, 3, 310);
+    paintFlag(ctx, px + 3, y - 330, 96, 62);
+    ctx.fillStyle = '#3b2414'; R(x + 6, y - 60, 118, 20);
+    txt('سارية العقبة', x + 65, y - 50, 12, '#ffd34d', 'center');
+  },
+  mafraq(x, y) { // Umm al-Jimal
+    const w = 210, h = 156, x0 = x;
+    ctx.fillStyle = '#5c554c'; R(x0, y - h, w, h);
+    ctx.fillStyle = '#7a7166'; R(x0, y - h, w, 4);
+    ctx.fillStyle = '#3f3a34'; R(x0 + w - 10, y - h, 10, h);
+    ctx.fillStyle = '#5c554c';
+    for (let i = 0; i < Math.floor(w / 26); i++) R(x0 + i * 26, y - h - (i % 2 ? 10 : 4), 26, 14);
+    for (const ax of [x0 + 52, x0 + 132]) {
+      ctx.fillStyle = '#7a7166'; archFill(ax - 30, ax + 30, y - 100, y, true);
+      ctx.fillStyle = '#3f3a34'; archFill(ax - 22, ax + 22, y - 92, y, true);
+    }
+    ctx.fillStyle = '#3b2414'; R(x0 + w / 2 - 56, y - 128, 112, 18);
+    txt('أم الجمال', x0 + w / 2, y - 119, 12, '#ffd34d', 'center');
+  },
+  zarqa(x, y) { // Qasr al-Azraq
+    const w = 224, h = 170, x0 = x;
+    ctx.fillStyle = '#4e4a42'; R(x0, y - h, w, h);
+    ctx.fillStyle = '#6f6a5f'; R(x0, y - h, w, 4);
+    ctx.fillStyle = '#33302b'; R(x0 + w - 12, y - h, 12, h);
+    ctx.fillStyle = '#4e4a42'; R(x0 - 8, y - h - 12, w + 16, 13);
+    crenels(x0 - 8, y - h - 12, w + 16, '#4e4a42', 18);
+    ctx.fillStyle = '#6f6a5f'; archFill(x0 + w / 2 - 40, x0 + w / 2 + 40, y - 104, y, true);
+    ctx.fillStyle = '#33302b'; archFill(x0 + w / 2 - 32, x0 + w / 2 + 32, y - 92, y, true);
+    ctx.fillStyle = '#33302b';
+    for (let j = 0; j < 7; j++) { ctx.fillStyle = (j % 2 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.1)'); for (let i = 0; i < 10; i++) R(x0 + 6 + i * 22 + (j % 2) * 11, y - h + j * 24 + 4, 20, 18); }
+    ctx.fillStyle = '#1b1916'; R(x0 + w / 2 - 56, y - 128, 108, 18);
+    txt('قصر الأزرق', x0 + w / 2, y - 119, 12, '#ffd34d', 'center');
   }
 };
 
@@ -1916,6 +3105,53 @@ function cardArt(def, px, py, pw, ph) {
     ctx.fillStyle = '#5b2414'; camelShape(ctx, px + pw / 2 + 8, gy - 5, 1.15);
     ctx.fillStyle = '#ffd27a'; ell(ctx, px + pw - 26, py + 18, 9, 9);
     ctx.fillStyle = '#1d1440'; ell(ctx, px + pw - 22, py + 16, 8, 8);
+  } else if (def.theme === 'jerash') {
+    ctx.fillStyle = '#c8b98d'; ctx.beginPath(); ctx.moveTo(px - 4, gy + 2); ctx.quadraticCurveTo(px + pw * 0.5, gy - 42, px + pw + 4, gy + 2); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#e6d8b6';
+    for (let i = 0; i < 4; i++) { const bx = px + i * (pw / 4.2); ctx.fillRect(bx, gy - 32 - i * 7, pw / 4.2 - 5, 28 + i * 7); }
+    ctx.fillStyle = '#faf2da'; archFill(px + pw * 0.25 - 9, px + pw * 0.25 + 9, gy - 28, gy - 4, false);
+    ctx.fillStyle = '#5b4a32'; archFill(px + pw * 0.25 - 6, px + pw * 0.25 + 6, gy - 24, gy - 4, false);
+  } else if (def.theme === 'ajloun') {
+    ctx.fillStyle = '#c9b692'; ctx.beginPath(); ctx.moveTo(px - 4, gy + 2); ctx.quadraticCurveTo(px + pw * 0.5, gy - 36, px + pw + 4, gy + 2); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#9d8f74';
+    ctx.fillRect(px - 10, gy - 56, 30, 56); ctx.fillRect(px + pw - 20, gy - 66, 26, 66);
+    crenels(px - 10, gy - 56, 30, '#9d8f74', 14);
+    ctx.fillStyle = '#b5a68a'; ctx.fillRect(px - 10, gy - 56, 30, 5);
+  } else if (def.theme === 'salt') {
+    ctx.fillStyle = '#dcb881'; R(px, gy - 96, pw, 96);
+    ctx.fillStyle = '#f0d3a4'; R(px, gy - 96, pw, 6);
+    for (let i = 0; i < 3; i++) { const cx = px + (i - 1) * (pw / 2); ctx.fillStyle = '#f9e9c6'; archFill(cx - 20, cx + 20, gy - 70, gy - 6, true); ctx.fillStyle = '#5b4126'; archFill(cx - 14, cx + 14, gy - 62, gy - 6, true); }
+  } else if (def.theme === 'madaba') {
+    ctx.fillStyle = '#e6d7b6'; R(px, gy - 104, pw, 104);
+    ctx.fillStyle = '#241b12'; R(px + pw / 2 - 24, gy - 86, 48, 40);
+    const mc = ['#c9a227', '#8a6d3b', '#5f7f4a', '#3a6ea5'];
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 8; c++) { ctx.fillStyle = mc[(r * 3 + c) % 4]; R(px + pw / 2 - 23 + c * 5.5, gy - 84 + r * 9, 5, 8); }
+  } else if (def.theme === 'karak') {
+    ctx.fillStyle = '#c9ab81'; ctx.beginPath(); ctx.moveTo(px - 4, gy + 2); ctx.quadraticCurveTo(px + pw * 0.5, gy - 44, px + pw + 4, gy + 2); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#b09268';
+    ctx.fillRect(px - 6, gy - 70, pw - 6, 70);
+    for (const tx of [px, px + pw - 34]) { ctx.fillRect(tx, gy - 96, 34, 34); }
+    ctx.fillStyle = '#dcc49c'; archFill(px + pw / 2 - 18, px + pw / 2 + 18, gy - 56, gy - 6, true);
+    ctx.fillStyle = '#2f261c'; archFill(px + pw / 2 - 12, px + pw / 2 + 12, gy - 50, gy - 6, true);
+  } else if (def.theme === 'tafilah') {
+    ctx.fillStyle = '#c9ab81'; ctx.beginPath(); ctx.moveTo(px - 4, gy + 2); ctx.quadraticCurveTo(px + pw * 0.5, gy - 44, px + pw + 4, gy + 2); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#bd8a68';
+    ctx.fillRect(px - 4, gy - 66, pw - 4, 66);
+    for (const tx of [px, px + pw - 40]) { ctx.fillRect(tx - 3, gy - 92, 46, 46); }
+    ctx.fillStyle = '#efe8d2'; archFill(px + pw / 2 - 14, px + pw / 2 + 14, gy - 52, gy - 6, true);
+  } else if (def.theme === 'maan') {
+    ctx.fillStyle = '#d8c49c'; R(px, gy - 104, pw, 104);
+    ctx.fillStyle = '#efdfbc'; R(px, gy - 104, pw, 5);
+    for (let i = 0; i < 2; i++) { const cx = px + (i - 0.5) * (pw - 40); ctx.fillStyle = '#f6ead0'; archFill(cx - 9, cx + 9, gy - 74, gy - 40, false); ctx.fillStyle = '#463527'; archFill(cx - 6, cx + 6, gy - 68, gy - 40, false); }
+  } else if (def.theme === 'aqaba') {
+    ctx.fillStyle = '#cfd6da'; R(px + pw * 0.55, gy - 34, 4, 32);
+    paintFlag(ctx, px + pw * 0.55 + 3, gy - 34, 26, 14);
+  } else if (def.theme === 'mafraq') {
+    ctx.fillStyle = '#5c554c'; R(px, gy - 78, pw, 78);
+    ctx.fillStyle = '#3f3a34'; archFill(px + pw / 2 - 26, px + pw / 2 + 26, gy - 60, gy - 6, true);
+  } else if (def.theme === 'zarqa') {
+    ctx.fillStyle = '#4e4a42'; R(px, gy - 84, pw, 84);
+    ctx.fillStyle = '#33302b'; archFill(px + pw / 2 - 24, px + pw / 2 + 24, gy - 62, gy - 6, true);
   } else {
     ctx.fillStyle = '#a9c3c4';
     ctx.beginPath(); ctx.moveTo(px - 4, gy + 2); ctx.quadraticCurveTo(px + pw * 0.5, gy - 50, px + pw + 4, gy + 2); ctx.closePath(); ctx.fill();
@@ -1959,7 +3195,7 @@ function cardArt(def, px, py, pw, ph) {
 
 function drawWorldCard(i, sel) {
   const def = LEVELS[i], r = cardRect(i);
-  const px = r.x + 4, py = r.y + 4, pw = r.w - 8, ph = 112;
+  const px = r.x + 3, py = r.y + 3, pw = r.w - 6, ph = 72;
   ctx.fillStyle = sel ? '#3a2417' : '#241811'; R(r.x, r.y, r.w, r.h);
   const th = THEMES[def.theme];
   for (let k = 0; k < th.sky.length; k++) {
@@ -1970,12 +3206,19 @@ function drawWorldCard(i, sel) {
   ctx.beginPath(); ctx.rect(px, py, pw, ph); ctx.clip();
   cardArt(def, px, py, pw, ph);
   ctx.restore();
+  ctx.fillStyle = 'rgba(8,4,3,.55)';
+  R(px, py + 2, 46, 15);
+  txt('WORLD ' + (i + 1), px + 5, py + 10, 9, '#ffd34d', 'left');
   ctx.fillStyle = sel ? 'rgba(206,17,38,.94)' : 'rgba(10,6,4,.72)';
-  R(r.x + 4, py + ph, r.w - 8, r.h - ph - 4);
-  txt('WORLD ' + (i + 1), r.x + 12, py + ph + 16, 10, '#ffd34d', 'left');
-  txt(def.name, r.x + r.w / 2, py + ph + 40, 20, '#fff', 'center', '#000');
-  txt(def.ar, r.x + r.w / 2, py + ph + 62, 16, '#ffe9b0', 'center');
-  if (sel) { const oy = Math.sin(frame * 0.15) * 3; ctx.fillStyle = '#ffd34d'; tri(ctx, r.x + r.w / 2 - 9, r.y - 16 + oy, r.x + r.w / 2 + 9, r.y - 16 + oy, r.x + r.w / 2, r.y - 5 + oy); }
+  R(r.x + 3, py + ph, r.w - 6, r.h - ph - 3);
+  txt(def.name, r.x + r.w / 2, r.y + 90, 15, '#fff', 'center', '#000');
+  txt(def.ar, r.x + r.w / 2, r.y + 106, 13, '#ffe9b0', 'center');
+  if (sel) {
+    const pulse = 0.5 + 0.5 * Math.sin(frame * 0.16);
+    ctx.globalAlpha = 0.35 + pulse * 0.4; ctx.fillStyle = '#ffd34d';
+    tri(ctx, r.x + r.w - 15, r.y + 9, r.x + r.w - 5, r.y + 15, r.x + r.w - 15, r.y + 21);
+    ctx.globalAlpha = 1;
+  }
   ctx.strokeStyle = sel ? '#ffd34d' : 'rgba(255,255,255,.25)';
   ctx.lineWidth = sel ? 3 : 1.5;
   ctx.strokeRect(r.x + 1, r.y + 1, r.w - 2, r.h - 2);
@@ -1999,8 +3242,8 @@ function render() {
     txt('SUPER NASHMI', W / 2, 140, 76, '#000', 'center', '#000');
     txt('SUPER NASHMI', W / 2, 134, 76, '#ce1126', 'center', '#fff');
     txt('سوبر نشمي', W / 2, 196, 40, '#fff', 'center', '#000');
-    txt('A Jordanian adventure: Amman → Petra → Wadi Rum → Irbid', W / 2, 234, 17, '#ffe9b0', 'center', '#000');
-    drawMenuButton(TITLE_BTNS[0], titleSel === 0, 'STORY MODE', 'القصة', 'Play all four worlds in order — Amman → Petra → Wadi Rum → Irbid');
+    txt('A Jordanian adventure: Amman → Petra → Wadi Rum → Irbid → Jerash → Ajloun → Salt → Madaba → Karak → Tafilah → Ma\'an → Aqaba → Mafraq → Zarqa', W / 2, 234, 17, '#ffe9b0', 'center', '#000');
+    drawMenuButton(TITLE_BTNS[0], titleSel === 0, 'STORY MODE', 'القصة', 'Play all 14 worlds in order — Amman → Petra → Wadi Rum → Irbid → Jerash → Ajloun → Salt → Madaba → Karak → Tafilah → Ma\'an → Aqaba → Mafraq → Zarqa');
     drawMenuButton(TITLE_BTNS[1], titleSel === 1, 'SELECT WORLD', 'اختر عالم', 'Jump straight into any world you like');
     if ((frame >> 5) % 2) txt('↑ ↓  choose      ENTER  play      or tap a button', W / 2, 444, 14, '#fff', 'center', '#000');
     ctx.fillStyle = 'rgba(0,0,0,.5)'; R(0, 460, W, 80);
@@ -2017,16 +3260,15 @@ function render() {
     ctx.fillStyle = '#fff'; R(0, 10, W, 6);
     ctx.fillStyle = '#007a3d'; R(0, 16, W, 6);
     ctx.fillStyle = '#ce1126'; tri(ctx, 0, 0, 28, 11, 0, 22);
-    txt('SELECT WORLD', W / 2, 58, 38, '#ffd34d', 'center', '#000');
-    txt('اختر عالمك', W / 2, 94, 23, '#fff', 'center', '#000');
+    txt('SELECT WORLD', W / 2, 36, 30, '#ffd34d', 'center', '#000');
+    txt('اختر عالمك', W / 2, 66, 17, '#fff', 'center', '#000');
     for (let i = 0; i < LEVELS.length; i++) drawWorldCard(i, i === selectSel);
-    txt('← →  choose      ENTER  play      ESC  back', W / 2, 394, 15, '#ffe9b0', 'center', '#000');
+    txt('← → ↑ ↓  choose      ENTER  play      ESC  back', W / 2, 512, 13, '#ffe9b0', 'center', '#000');
     const bb = SELECT_BACK;
     ctx.fillStyle = '#241811'; R(bb.x, bb.y, bb.w, bb.h);
     ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 2; ctx.strokeRect(bb.x + 1, bb.y + 1, bb.w - 2, bb.h - 2);
-    txt('← BACK TO MENU', bb.x + bb.w / 2, bb.y + bb.h / 2, 15, '#fff', 'center');
-    if (hiScore) txt('HI-SCORE  ' + String(hiScore).padStart(6, '0'), W / 2, 490, 15, '#ffd34d', 'center', '#000');
-    txt('tap a card to play', W / 2, 514, 12, 'rgba(255,255,255,.55)', 'center');
+    txt('← BACK TO MENU', bb.x + bb.w / 2, bb.y + bb.h / 2, 14, '#fff', 'center');
+    if (hiScore) txt('HI-SCORE  ' + String(hiScore).padStart(6, '0'), W - 24, 36, 12, '#ffd34d', 'right', '#000');
     return;
   }
   if (state === 'intro') {
@@ -2059,7 +3301,7 @@ function render() {
     wavingFlag(W / 2 - 50, 146, 100, 50);
     txt('MABROOK YA NASHMI!', W / 2, 236, 50, '#ffd34d', 'center', '#000');
     txt('!مبروك يا نشمي', W / 2, 288, 34, '#fff', 'center');
-    txt('You crossed Jordan from Amman to Irbid via Petra and Wadi Rum. Mansaf is on us.', W / 2, 332, 19, '#ffe9b0', 'center');
+    txt('You crossed Jordan from Amman to Zarqa via Petra, Wadi Rum, Irbid, Jerash, Ajloun, Salt, Madaba, Karak, Tafilah, Ma\'an and Aqaba. Mansaf is on us.', W / 2, 332, 19, '#ffe9b0', 'center');
     txt('FINAL SCORE  ' + String(score).padStart(6, '0'), W / 2, 366, 24, '#fff', 'center');
     drawMansaf(W / 2 - 390, 204, 2.2); drawDallah(W / 2 + 326, 200, 2);
     if (stateT > 150 && (frame >> 5) % 2) txt('press Enter', W / 2, 398, 16, '#fff', 'center');
