@@ -1,6 +1,8 @@
 # Super Nashmi — سوبر نشمي
 
-A Jordanian platformer that runs in the browser: Amman → Petra → Wadi Rum.
+A Jordanian platformer that runs in the browser: Amman → Petra → Wadi Rum → Irbid.
+
+The Irbid world features مقهى الكمال, بيت عرار, بيت النابلسي, متحف دار السرايا, ياسين الفوال, قاسمية الفوال, أحمد الفلافل, حسبة إربد (سوق الخضار), and the old houses around Tell Irbid.
 
 **Play it:** https://generalsubs101-hub.github.io/super-nashmi/
 

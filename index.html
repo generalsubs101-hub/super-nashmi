@@ -188,7 +188,8 @@ function wavingFlag(x, y, w, h) {
 const THEMES = {
   amman: { sky: ['#62b8ee', '#cfeafb', '#f2f6ea'], ground: '#d8c49a', groundDark: '#bfa878', groundTop: '#f4ead0', brick: '#dba866', mortar: '#8f6332', stone: '#c9b086', stoneDark: '#7d6842', stoneLight: '#fbf5e4' },
   petra: { sky: ['#f0a96c', '#f9d3a0', '#fdeccf'], ground: '#c8775b', groundDark: '#a95e47', groundTop: '#eaae8c', brick: '#de9575', mortar: '#9f5943', stone: '#c27d62', stoneDark: '#93513d', stoneLight: '#e6aa8c' },
-  rum: { sky: ['#1d1440', '#5a2a66', '#c04d5e', '#f59a4a', '#ffd27a'], ground: '#c2512c', groundDark: '#9d3e20', groundTop: '#ee8d47', brick: '#b96a43', mortar: '#743821', stone: '#9f5536', stoneDark: '#6e331e', stoneLight: '#cf8057' }
+  rum: { sky: ['#1d1440', '#5a2a66', '#c04d5e', '#f59a4a', '#ffd27a'], ground: '#c2512c', groundDark: '#9d3e20', groundTop: '#ee8d47', brick: '#b96a43', mortar: '#743821', stone: '#9f5536', stoneDark: '#6e331e', stoneLight: '#cf8057' },
+  irbid: { sky: ['#3f8fd8', '#8ec8f0', '#d9eef8', '#f8f1df'], ground: '#d9c69c', groundDark: '#bba77c', groundTop: '#f3e8cc', brick: '#e3c48a', mortar: '#8a6a3c', stone: '#b3a68a', stoneDark: '#59555a', stoneLight: '#f4eddb' }
 };
 const FOE = { scorpion: { w: 30, h: 20, speed: 1.0 }, goat: { w: 34, h: 28, speed: 1.6 }, bird: { w: 30, h: 20, speed: 1.7 } };
 
@@ -260,6 +261,54 @@ const LEVELS = [
       b.decor('shrub', 4, 9, 28, 45, 64, 88, 105, 117, 135, 150, 160, 179, 199, 215);
       b.decor('rock', 16, 58, 93, 130, 170, 206);
       b.decor('palm', 2, 219);
+    } },
+  { name: 'IRBID', ar: 'إربد', theme: 'irbid', width: 232, flag: 212, goal: 219, checkpoint: 148,
+    build(b) {
+      // start — Kamal Cafe (tiles 4-10 free)
+      b.row(12, 9, '?B?'); b.foe('scorpion', 15); b.foe('scorpion', 19); b.col(20, 2); b.col(22, 3);
+      // Beit Arar (footprint 22-30)
+      b.row(31, 9, 'B?B?B'); b.foe('goat', 34);
+      b.gap(36, 3); b.coins(36, 10, 3);
+      // Beit Al-Nabulsi (footprint 40-46)
+      b.gap(48, 3); b.coins(48, 10, 3);
+      b.row(52, 9, '?B?'); b.row(54, 6, 'BB'); b.foe('bird', 55, 5); b.col(56, 2);
+      // Dar Al-Saraya museum (footprint 58-68)
+      b.gap(70, 3); b.coins(70, 10, 3); b.foe('bird', 72, 6);
+      b.row(74, 9, 'B?B'); b.foe('scorpion', 76); b.foe('scorpion', 78);
+      // Hesbeh vegetable market (footprint 80-89)
+      b.stairs(91, 4, 1); b.gap(95, 3); b.coins(95, 6, 3); b.stairs(98, 4, -1); b.foe('bird', 96, 5);
+      // The fawal shops: Yaseen, Qasmiyeh, Ahmad (footprint 101-119)
+      b.foe('goat', 105); b.foe('scorpion', 110); b.foe('goat', 115); b.row(108, 6, '?B?');
+      // Tell Irbid old houses (footprint 129-136 and 138-144)
+      b.col(121, 3); b.foe('scorpion', 124); b.gap(126, 2); b.coins(126, 10, 2);
+      b.gap(135, 2); b.coins(135, 10, 2); b.foe('goat', 141);
+      // platforming run to the checkpoint (148)
+      b.row(150, 9, 'B?B?B'); b.foe('scorpion', 153); b.row(155, 6, 'BBB'); b.coins(155, 5, 3);
+      b.col(159, 2); b.col(162, 3); b.foe('bird', 158, 6); b.foe('scorpion', 164);
+      b.gap(166, 2); b.coins(166, 10, 2);
+      b.row(169, 9, 'BB?BB'); b.foe('goat', 170); b.foe('bird', 176, 5);
+      // old house at 180
+      b.stairs(182, 4, 1); b.gap(186, 3); b.coins(186, 6, 3); b.foe('bird', 187, 7); b.stairs(189, 4, -1);
+      b.foe('goat', 195); b.foe('bird', 198, 6); b.row(193, 9, '?B?');
+      // climb to the flag
+      b.stairs(202, 6, 1); b.pillar(208, 6); b.foe('scorpion', 200);
+      // landmarks & street life
+      b.decor('kamal', 7);
+      b.decor('arar', 26);
+      b.decor('nabulsi', 43);
+      b.decor('saraya', 63);
+      b.decor('hesbeh', 84);
+      b.decor('yaseen', 104);
+      b.decor('qasmiyeh', 111);
+      b.decor('ahmad', 116);
+      b.decor('oldhouse', 131);
+      b.decor('liwan', 141);
+      b.decor('oldhouse', 178);
+      b.decor('liwan', 196);
+      b.decor('olive', 3, 11, 33, 38, 47, 57, 69, 90, 120, 146, 167, 174, 200, 226);
+      b.decor('palm', 15, 52, 122, 158, 228);
+      b.decor('shrub', 2, 24, 45, 66, 89, 128, 163, 178, 204);
+      b.decor('saber', 20, 61, 72, 125, 171, 211);
     } }
 ];
 
@@ -697,6 +746,99 @@ function getBg(theme) {
         g.fillStyle = '#3b1a14'; g.fillRect(cx - 9, by - 46, 18, 46);
       }
     });
+  } else if (theme === 'irbid') {
+    const f1 = x => 300 - 36 * Math.sin(x / LW * TAU + 0.4) - 15 * Math.sin(x / LW * TAU * 3 + 1.2);
+    const f2 = x => 408 - 38 * Math.sin(x / LW * TAU * 2 + 0.8) - 15 * Math.sin(x / LW * TAU * 5 + 0.3);
+    far = makeLayer(g => {
+      const rnd = rng(53);
+      hillPath(g, f1, '#a9c3c4');
+      const cols = ['#eef0e6', '#e3e8dc', '#f4f4ec', '#d7dfd2'];
+      for (let i = 0; i < 160; i++) {
+        const w = 8 + rnd() * 12, h = 6 + rnd() * 9, x = rnd() * (LW - w), y = f1(x + w / 2) - h * 0.3 + rnd() * 140;
+        g.fillStyle = cols[i % 4]; g.fillRect(x, y, w, h);
+        g.fillStyle = 'rgba(70,85,95,.3)'; g.fillRect(x, y, w, 2);
+      }
+    });
+    mid = makeLayer(g => {
+      const rnd = rng(67);
+      hillPath(g, f2, '#c8b98d');
+      // olive groves dotted across the hillside
+      g.fillStyle = '#93a277';
+      for (let i = 0; i < 110; i++) { const x = rnd() * LW; g.beginPath(); g.arc(x, f2(x) + 8 + rnd() * 70, 3 + rnd() * 4, 0, TAU); g.fill(); }
+      // Tell Irbid mound with Dar Al-Saraya silhouette, minaret and houses
+      const tx = 640, ty = f2(tx) - 56;
+      g.fillStyle = '#bcab7e';
+      g.beginPath(); g.moveTo(tx - 200, f2(tx - 200) + 8);
+      g.quadraticCurveTo(tx - 84, ty + 14, tx - 26, ty);
+      g.lineTo(tx + 30, ty);
+      g.quadraticCurveTo(tx + 104, ty + 14, tx + 214, f2(tx + 214) + 8);
+      g.lineTo(tx + 214, H); g.lineTo(tx - 200, H); g.closePath(); g.fill();
+      // minaret
+      g.fillStyle = '#f1ecdf'; g.fillRect(tx + 33, ty - 62, 6, 62);
+      g.fillStyle = '#d8cfc0'; g.fillRect(tx + 29, ty - 48, 14, 3);
+      g.fillStyle = '#e8e0d0'; tri(g, tx + 29, ty - 62, tx + 36, ty - 78, tx + 43, ty - 62);
+      // Saraya: basalt lower floor, white upper floor, timber balcony
+      g.fillStyle = '#54504b'; g.fillRect(tx - 54, ty - 25, 70, 28);
+      g.fillStyle = '#f2ecdd'; g.fillRect(tx - 50, ty - 47, 60, 23);
+      g.fillStyle = '#7a5632'; g.fillRect(tx - 56, ty - 52, 72, 5);
+      g.fillStyle = '#6b4826'; for (let i = 0; i < 5; i++) g.fillRect(tx - 52 + i * 13, ty - 47, 2, 21);
+      g.fillStyle = '#332f2b'; g.fillRect(tx - 27, ty - 16, 9, 19);
+      g.fillStyle = '#4a4642'; for (let i = 0; i < 4; i++) g.fillRect(tx - 4 + i * 11, ty - 40, 5, 9);
+      // houses stepping down the slope
+      const tc = ['#f4efe2', '#ebe2cc', '#f8f4ea', '#e3d9c0'];
+      const th = [[-150, 20, 18], [-122, 26, 26], [-90, 22, 22], [-60, 24, 24], [48, 26, 24], [80, 22, 20], [108, 28, 26], [140, 22, 18]];
+      for (let i = 0; i < th.length; i++) {
+        const dx = th[i][0], w = th[i][1], h = th[i][2], yb = ty + 8 + Math.max(0, Math.abs(dx) - 24) * 0.32;
+        g.fillStyle = '#5a5550'; g.fillRect(tx + dx, yb - h, w, 4);
+        g.fillStyle = tc[i % 4]; g.fillRect(tx + dx, yb - h + 4, w, h - 4);
+        g.fillStyle = '#55504b'; g.fillRect(tx + dx + 3, yb - h + 11, w * 0.3, h * 0.38);
+        g.fillStyle = '#f1ecdf'; g.fillRect(tx + dx + w * 0.45, yb - h + 11, w * 0.3, h * 0.38);
+        g.fillStyle = '#6a645c'; g.fillRect(tx + dx + 3, yb - 4, w - 6, 4);
+      }
+      // water tower
+      const wx = 1330, wy = f2(wx) + 26;
+      g.strokeStyle = '#8b979d'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(wx - 15, wy); g.lineTo(wx - 6, wy - 58); g.moveTo(wx + 15, wy); g.lineTo(wx + 6, wy - 58); g.moveTo(wx - 10, wy); g.lineTo(wx + 4, wy - 58); g.moveTo(wx + 10, wy); g.lineTo(wx - 4, wy - 58); g.stroke();
+      g.fillStyle = '#e9e6dc'; g.beginPath(); g.ellipse(wx, wy - 70, 24, 16, 0, 0, TAU); g.fill(); g.fillRect(wx - 24, wy - 70, 48, 16);
+      g.fillStyle = '#c5d1d6'; g.fillRect(wx - 24, wy - 66, 48, 4);
+      g.fillStyle = '#8b979d'; tri(g, wx - 25, wy - 72, wx, wy - 94, wx + 25, wy - 72);
+      // mosque minaret and church bell tower
+      const m2 = 1510, my = f2(m2) + 44;
+      g.fillStyle = '#efe9db'; g.fillRect(m2 - 4, my - 86, 8, 86); g.fillStyle = '#e4dccb'; g.fillRect(m2 - 9, my - 68, 18, 4);
+      g.fillStyle = '#d8cfbd'; tri(g, m2 - 6, my - 86, m2, my - 102, m2 + 6, my - 86);
+      const c2 = 1584, cy = f2(c2) + 42;
+      g.fillStyle = '#e5d8bd'; g.fillRect(c2 - 8, cy - 58, 16, 58);
+      g.fillStyle = '#6b4a33'; tri(g, c2 - 11, cy - 58, c2, cy - 80, c2 + 11, cy - 58);
+      g.fillStyle = '#4a4038'; g.fillRect(c2 - 4, cy - 50, 8, 12);
+      // cypress and olive trees
+      for (let i = 0; i < 46; i++) {
+        const x = rnd() * LW, y = f2(x) + 14 + rnd() * 130, r = 6 + rnd() * 7;
+        if (x > 430 && x < 870) continue;
+        g.fillStyle = rnd() < 0.55 ? '#5f7d4f' : '#7b8f5c';
+        if (rnd() < 0.3) { g.beginPath(); g.moveTo(x - r * 0.5, y); g.lineTo(x, y - r * 3.2); g.lineTo(x + r * 0.5, y); g.closePath(); g.fill(); }
+        else { g.beginPath(); g.arc(x, y - r, r, 0, TAU); g.fill(); g.fillRect(x - 1.5, y - 2, 3, 5); }
+      }
+      // white limestone houses spilling over the hills
+      const cols = ['#f2ecdd', '#ebe2cc', '#f7f2e6', '#e2d8bf', '#efe7d6'];
+      const hs = [];
+      for (let i = 0; i < 150; i++) {
+        const w = 28 + rnd() * 34, h = 24 + rnd() * 30, x = rnd() * (LW - w);
+        if (x + w > 430 && x < 870) continue;
+        hs.push({ x, y: f2(x + w / 2) - h * 0.5 + rnd() * 120, w, h, c: cols[(rnd() * 5) | 0], k: rnd() });
+      }
+      hs.sort((a, b) => a.y - b.y);
+      for (const s of hs) {
+        g.fillStyle = s.c; g.fillRect(s.x, s.y, s.w, s.h);
+        g.fillStyle = '#57524c'; g.fillRect(s.x, s.y, s.w, 3);
+        g.fillStyle = 'rgba(0,0,0,.14)'; g.fillRect(s.x + s.w - 5, s.y, 5, s.h); g.fillRect(s.x, s.y + s.h - 3, s.w, 3);
+        g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(s.x, s.y + 3, s.w, 1.5);
+        g.fillStyle = '#55504b';
+        for (let wy = s.y + 9; wy < s.y + s.h - 9; wy += 13)
+          for (let wx = s.x + 5; wx < s.x + s.w - 10; wx += 11) g.fillRect(wx, wy, 5, 7);
+        if (s.k < 0.4) { g.fillStyle = '#5b5650'; g.fillRect(s.x + 5, s.y - 6, 11, 6); g.fillRect(s.x + 7, s.y - 2, 2, 2); g.fillRect(s.x + 12, s.y - 2, 2, 2); }
+        else if (s.k > 0.72) { g.fillStyle = '#6a8654'; g.beginPath(); g.arc(s.x + s.w + 4, s.y + s.h - 9, 9, 0, TAU); g.fill(); g.fillStyle = '#7c985f'; g.beginPath(); g.arc(s.x + s.w + 2, s.y + s.h - 12, 5, 0, TAU); g.fill(); }
+      }
+    });
   } else {
     far = makeLayer(g => {
       const segs = mesaSegs(rng(31), 330, 190, 120, 300);
@@ -725,8 +867,9 @@ function drawLayer(c, par) {
 const STARS = (() => { const r = rng(77), a = []; for (let i = 0; i < 90; i++) a.push({ x: r() * W, y: r() * 260, s: 1 + r() * 1.6, p: r() * TAU }); return a; })();
 const CLOUDS = [[80, 70, 1], [380, 120, 0.7], [640, 55, 1.2], [900, 100, 0.8], [1150, 80, 1]];
 function drawSkyExtras(theme) {
-  if (theme === 'amman') {
-    ctx.fillStyle = '#fff6c8'; ell(ctx, 820, 80, 34, 34);
+  if (theme === 'amman' || theme === 'irbid') {
+    ctx.fillStyle = theme === 'irbid' ? '#fff4c4' : '#fff6c8'; ell(ctx, 820, 80, 34, 34);
+    if (theme === 'irbid') { ctx.fillStyle = 'rgba(255,244,196,.28)'; ell(ctx, 820, 80, 58, 58); }
     ctx.fillStyle = 'rgba(255,255,255,.9)';
     for (const c of CLOUDS) {
       let x = (c[0] - camX * 0.06 - frame * 0.06) % 1300; if (x < -150) x += 1300;
@@ -745,6 +888,61 @@ function drawSkyExtras(theme) {
 }
 
 /* ---------------- decor & goals ---------------- */
+function archFill(x1, x2, yTop, yBot, pointed) {
+  const cx = (x1 + x2) / 2, r = (x2 - x1) / 2;
+  ctx.beginPath();
+  if (pointed) {
+    ctx.moveTo(x1, yBot); ctx.lineTo(x1, yTop + r * 0.8);
+    ctx.quadraticCurveTo(x1 + r * 0.12, yTop + r * 0.12, cx, yTop);
+    ctx.quadraticCurveTo(x2 - r * 0.12, yTop + r * 0.12, x2, yTop + r * 0.8);
+    ctx.lineTo(x2, yBot);
+  } else {
+    ctx.moveTo(x1, yBot); ctx.lineTo(x1, yTop + r);
+    ctx.arc(cx, yTop + r, r, Math.PI, 0);
+    ctx.lineTo(x2, yBot);
+  }
+  ctx.closePath(); ctx.fill();
+}
+function prodCrate(x, y, kind) { // x = left edge, y = bottom edge
+  const w = 38, h = 16, px = x + w / 2, py = y - h - 2;
+  if (kind === 'tomato' || kind === 'orange' || kind === 'lemon') {
+    const col = kind === 'tomato' ? '#d4352a' : kind === 'orange' ? '#ef8f22' : '#f2d13a';
+    const hi = kind === 'tomato' ? '#f06a55' : kind === 'orange' ? '#ffb347' : '#ffe98a';
+    for (const p of [[-12, -4], [0, -6], [12, -4], [-6, 1], [6, 1], [0, -11]]) {
+      ctx.fillStyle = col; ell(ctx, px + p[0], py + p[1], 6.5, 6.5);
+      ctx.fillStyle = hi; ell(ctx, px + p[0] - 2, py + p[1] - 2, 2.2, 1.8);
+    }
+  } else if (kind === 'greens') {
+    ctx.fillStyle = '#3f8a3a'; ell(ctx, px - 9, py - 4, 9, 8); ell(ctx, px + 8, py - 5, 10, 8.5); ell(ctx, px, py - 10, 9, 8);
+    ctx.fillStyle = '#6fb54f'; ell(ctx, px - 4, py - 8, 5, 4); ell(ctx, px + 7, py - 9, 5, 4);
+  } else if (kind === 'banana') {
+    ctx.strokeStyle = '#f2cc2e'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(px, py - 15 + i * 3, 15, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); }
+    ctx.lineCap = 'butt';
+    ctx.fillStyle = '#8a6a1c'; R(px - 2, py - 20, 4, 5);
+  } else if (kind === 'melon') {
+    for (const m of [[-10, -4, 10], [9, -4, 9]]) {
+      ctx.fillStyle = '#2f7a3a'; ell(ctx, px + m[0], py + m[1], m[2], 9.5);
+      ctx.fillStyle = '#7ab55a'; R(px + m[0] - m[2] * 0.4, py + m[1] - 8, 2, 16); R(px + m[0] + m[2] * 0.3, py + m[1] - 8, 2, 16);
+    }
+  } else {
+    for (const p of [[-10, -3], [2, -5], [11, -2]]) {
+      ctx.fillStyle = '#5a2a6e'; ell(ctx, px + p[0], py + p[1], 7, 5);
+      ctx.fillStyle = '#8a4aa0'; ell(ctx, px + p[0] - 1, py + p[1] - 1, 3, 2);
+      ctx.fillStyle = '#3f6b2f'; R(px + p[0] + 4, py + p[1] - 5, 3, 2);
+    }
+  }
+  ctx.fillStyle = '#b9874a'; R(x, y - h, w, h);
+  ctx.fillStyle = '#d8a968'; R(x, y - h, w, 3);
+  ctx.fillStyle = '#8a5f30'; R(x, y - 6, w, 2); R(x, y - h + 7, w, 2); R(x + 5, y - h + 3, 3, h - 4); R(x + w - 8, y - h + 3, 3, h - 4);
+  ctx.fillStyle = '#6f4a22'; R(x, y - h, w, 1.5); R(x, y - 1, w, 1.5);
+}
+function miniPalm(px, py, sc) {
+  ctx.save(); ctx.translate(px, py); ctx.scale(sc, sc); DECOR.palm(0, 0); ctx.restore();
+}
+function miniOlive(px, py, sc) {
+  ctx.save(); ctx.translate(px, py); ctx.scale(sc, sc); DECOR.olive(0, 0); ctx.restore();
+}
 const DECOR = {
   olive(x, y) {
     ctx.fillStyle = '#6b4a2b'; R(x - 5, y - 38, 10, 38); R(x - 12, y - 46, 6, 14); R(x + 6, y - 50, 6, 16);
@@ -779,6 +977,430 @@ const DECOR = {
     ctx.fillStyle = L.theme.stoneDark; ell(ctx, x, y - 2, 30, 20);
     ctx.fillStyle = L.theme.stone; ell(ctx, x - 6, y - 8, 20, 14); ell(ctx, x + 16, y - 2, 12, 9);
     ctx.fillStyle = L.theme.ground; R(x - 34, y, 68, 20);
+  },
+  /* ----- Irbid landmarks ----- */
+  kamal(x, y) { // Kamal Cafe — limestone facade, green sign, arched openings with red-striped floor
+    const w = 224, h = 138, x0 = x - w / 2;
+    ctx.fillStyle = '#e9dcc0'; R(x0, y - h, w, h);
+    ctx.fillStyle = 'rgba(140,110,70,.16)';
+    for (let j = 1; j < 6; j++) R(x0, y - h + j * 22, w, 1.5);
+    ctx.fillStyle = '#55504a'; R(x0, y - 16, w, 16);
+    ctx.fillStyle = '#6a645c'; for (let i = 0; i < 14; i++) R(x0 + 4 + i * 16 + (i % 2) * 4, y - 13 - (i % 2) * 6, 9, 5);
+    ctx.fillStyle = '#d9cbab'; R(x0, y - h - 13, w, 8);
+    ctx.fillStyle = '#f4ecd8'; R(x0 - 8, y - h - 6, w + 16, 8);
+    ctx.fillStyle = '#8c7a5c'; R(x0 - 8, y - h + 2, w + 16, 3);
+    // green sign with gold frame
+    ctx.fillStyle = '#0e5638'; R(x0 + 32, y - h + 11, w - 64, 32);
+    ctx.strokeStyle = '#d7b45a'; ctx.lineWidth = 2; ctx.strokeRect(x0 + 36, y - h + 15, w - 72, 24);
+    ctx.fillStyle = '#d7b45a'; R(x0 + 40, y - h + 27, 4, 4); R(x0 + w - 44, y - h + 27, 4, 4);
+    txt('مقهى الكمال', x, y - h + 28, 17, '#ffe6a0', 'center');
+    // arched openings: window, door, window
+    const oy = y - 74;
+    for (const ox of [-74, 0, 74]) {
+      const isDoor = ox === 0;
+      ctx.fillStyle = '#f5eeda'; archFill(x + ox - 23, x + ox + 23, oy - 8, isDoor ? y : y - 22, false);
+      if (isDoor) {
+        ctx.fillStyle = '#c98a3c'; archFill(x + ox - 17, x + ox + 17, oy - 1, y - 2, false);
+        ctx.fillStyle = '#7a4a22'; archFill(x + ox - 17, x + ox + 17, oy + 4, oy + 26, false);
+        ctx.fillStyle = '#9e2f28'; R(x + ox - 16, y - 24, 32, 14);
+        ctx.fillStyle = '#e8cf9a'; for (let i = 0; i < 4; i++) R(x + ox - 15 + i * 9, y - 24, 2, 14);
+        ctx.fillStyle = '#e8cf9a'; R(x + ox - 16, y - 26, 32, 2);
+        ctx.fillStyle = '#5a3418'; R(x + ox + 5, y - 34, 9, 2); R(x + ox + 8, y - 34, 2, 10);
+        ctx.fillStyle = '#ffe9a8'; ell(ctx, x + ox - 6, oy + 15, 4, 5);
+        ctx.fillStyle = '#3a2616'; R(x + ox - 7, oy + 6, 2, 7);
+      } else {
+        ctx.fillStyle = '#d99a45'; archFill(x + ox - 17, x + ox + 17, oy - 1, y - 34, false);
+        ctx.fillStyle = '#f6cf82'; archFill(x + ox - 12, x + ox + 12, oy + 5, y - 48, false);
+        ctx.fillStyle = '#3a2616'; R(x + ox - 1.5, oy + 4, 3, 36); R(x + ox - 17, y - 64, 34, 3);
+        ctx.fillStyle = '#d9c9a4'; R(x + ox - 26, y - 27, 52, 5);
+      }
+    }
+    // wall lanterns and street furniture
+    for (const ox of [-44, 44]) { ctx.fillStyle = '#c9a54a'; R(x + ox - 4, y - 96, 8, 10); ctx.fillStyle = '#ffe9a8'; R(x + ox - 2, y - 94, 4, 6); ctx.fillStyle = '#3a2616'; R(x + ox - 1, y - 100, 2, 4); }
+    ctx.fillStyle = '#5a3a1c'; R(x0 - 16, y - 14, 26, 3); R(x0 - 12, y - 11, 3, 11); R(x0 + 2, y - 11, 3, 11); R(x0 - 22, y - 24, 3, 24); R(x0 - 26, y - 24, 10, 3);
+    ctx.fillStyle = '#7a5a36'; ell(ctx, x0 - 10, y - 19, 5, 3);
+  },
+  arar(x, y) { // Beit Arar — rubble wall gate, stone arch, iron doors, courtyard tree, sign
+    const w = 286, h = 118, x0 = x - w / 2, gx = x - 34;
+    // gnarled mulberry tree behind the wall
+    ctx.fillStyle = '#5a4126';
+    ctx.beginPath(); ctx.moveTo(x - 124, y - h + 8); ctx.quadraticCurveTo(x - 132, y - h - 28, x - 114, y - h - 52); ctx.lineTo(x - 103, y - h - 50); ctx.quadraticCurveTo(x - 116, y - h - 26, x - 108, y - h + 8); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#5a4126'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    for (const b of [[-110, -44, -152, -74], [-108, -50, -78, -86], [-112, -52, -126, -96], [-100, -52, -52, -70]]) {
+      ctx.beginPath(); ctx.moveTo(x + b[0], y + h * 0 + b[1] - h); ctx.quadraticCurveTo(x + (b[0] + b[2]) / 2 - 4, y + (b[1] + b[3]) / 2 - h - 10, x + b[2], y + b[3] - h); ctx.stroke();
+    }
+    ctx.fillStyle = '#4f7a3f'; ell(ctx, x - 140, y - h - 78, 34, 22); ell(ctx, x - 92, y - h - 92, 38, 25); ell(ctx, x - 172, y - h - 90, 26, 18); ell(ctx, x - 120, y - h - 106, 32, 21); ell(ctx, x - 62, y - h - 72, 24, 17);
+    ctx.fillStyle = '#6f9a55'; ell(ctx, x - 128, y - h - 98, 22, 14); ell(ctx, x - 90, y - h - 102, 18, 12); ell(ctx, x - 160, y - h - 94, 14, 10);
+    ctx.fillStyle = '#3f6533'; for (const d of [[-152, -84], [-112, -76], [-80, -94], [-128, -112], [-170, -96], [-96, -82], [-148, -104]]) ell(ctx, x + d[0], y - h + d[1], 5, 4);
+    // rubble wall
+    ctx.fillStyle = '#cdbfa4'; R(x0, y - h, w, h);
+    const bl = [[10, 12, 26, 14], [44, 6, 20, 12], [74, 16, 28, 13], [110, 8, 22, 12], [140, 14, 26, 14], [174, 6, 24, 12], [206, 14, 26, 13], [232, 8, 20, 11], [24, 36, 24, 14], [58, 42, 28, 12], [96, 34, 22, 13], [130, 40, 26, 14], [166, 34, 24, 12], [202, 42, 26, 13], [236, 36, 18, 12], [12, 68, 26, 13], [50, 64, 22, 12], [82, 72, 26, 13], [118, 64, 22, 12], [150, 70, 26, 13], [188, 64, 20, 12], [218, 72, 26, 12], [30, 92, 22, 12], [66, 90, 26, 12], [104, 94, 20, 11], [176, 90, 24, 12], [212, 92, 24, 11], [246, 88, 20, 12]];
+    ctx.fillStyle = '#b9a988'; for (const b of bl) R(x0 + b[0], y - h + b[1], b[2], b[3]);
+    ctx.fillStyle = 'rgba(255,255,255,.25)'; for (const b of bl) R(x0 + b[0], y - h + b[1], b[2], 2);
+    ctx.fillStyle = '#e6dbc0'; R(x0 - 4, y - h - 5, w + 8, 7);
+    ctx.fillStyle = '#a8987a'; R(x0 - 4, y - h + 2, w + 8, 2);
+    // white sign on the right side of the wall
+    ctx.fillStyle = '#f8f4e8'; R(x + 26, y - 110, 106, 30);
+    ctx.strokeStyle = '#2d5a3a'; ctx.lineWidth = 2; ctx.strokeRect(x + 28, y - 108, 102, 26);
+    txt('بيت عرار الثقافي', x + 79, y - 99, 13, '#1d4d2b', 'center');
+    txt('The Cultural House of Arrar', x + 79, y - 88, 7, '#3c4c40', 'center');
+    // flag poles
+    for (const fx of [gx - 58, gx + 58]) {
+      ctx.fillStyle = '#b9b9b9'; R(fx - 1, y - 172, 2, 172);
+      ctx.fillStyle = '#ffd34d'; ell(ctx, fx, y - 174, 3, 3);
+      paintFlag(ctx, fx + 1, y - 170, 26, 13);
+    }
+    // pointed stone gate with courtyard view
+    ctx.fillStyle = '#e8dcc0'; archFill(gx - 47, gx + 47, y - 106, y, true);
+    ctx.fillStyle = '#d3c4a4'; archFill(gx - 39, gx + 39, y - 98, y, true);
+    ctx.fillStyle = '#ecd9aa'; archFill(gx - 32, gx + 32, y - 91, y, true);
+    // courtyard: liwan, tree, paving
+    ctx.fillStyle = '#c9b58c'; archFill(gx - 20, gx + 20, y - 82, y - 12, false);
+    ctx.fillStyle = '#7a5e3a'; archFill(gx - 14, gx + 14, y - 76, y - 12, false);
+    ctx.fillStyle = '#5a4126'; R(gx + 3, y - 44, 5, 32);
+    ctx.fillStyle = '#5b8a46'; ell(ctx, gx + 5, y - 54, 15, 11); ell(ctx, gx - 5, y - 49, 10, 8); ctx.fillStyle = '#7fae62'; ell(ctx, gx + 8, y - 57, 8, 5);
+    ctx.fillStyle = '#d9c7a0'; R(gx - 32, y - 12, 64, 12);
+    ctx.fillStyle = '#c2ad82'; for (let i = 0; i < 5; i++) R(gx - 30 + i * 13, y - 9, 8, 2);
+    // two dark iron door leaves with circular motifs
+    ctx.fillStyle = '#2e3b3c'; R(gx - 32, y - 58, 17, 58); R(gx + 15, y - 58, 17, 58);
+    ctx.fillStyle = '#42535a'; R(gx - 30, y - 55, 3, 53); R(gx + 17, y - 55, 3, 53);
+    ctx.strokeStyle = '#c9a24a'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(gx - 23, y - 31, 5.5, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.arc(gx + 23, y - 31, 5.5, 0, TAU); ctx.stroke();
+    ctx.fillStyle = '#3a2a1a'; R(gx - 33, y - 61, 19, 3); R(gx + 14, y - 61, 19, 3);
+    // small lanterns beside the gate
+    for (const lx of [gx - 54, gx + 54]) { ctx.fillStyle = '#3a2a1a'; R(lx - 3, y - 86, 6, 9); ctx.fillStyle = '#ffe9a8'; R(lx - 1.5, y - 84, 3, 5); }
+  },
+  nabulsi(x, y) { // Beit Al-Nabulsi — white limestone corner house, pointed arches, iron balcony, palms
+    const x0 = x - 104, mw = 190, face = 38, h = 184;
+    // angled right (corner) face
+    ctx.fillStyle = '#dfd6bf'; R(x0 + mw, y - h + 4, face, h - 4);
+    ctx.fillStyle = 'rgba(90,80,60,.22)'; R(x0 + mw, y - h + 4, 3, h - 4);
+    for (const fy of [y - h + 36, y - h + 112]) {
+      ctx.fillStyle = '#f0ead8'; archFill(x0 + mw + 9, x0 + mw + 29, fy, fy + 46, true);
+      ctx.fillStyle = '#3d3a36'; archFill(x0 + mw + 12, x0 + mw + 26, fy + 5, fy + 34, true);
+      ctx.fillStyle = '#f0ead8'; R(x0 + mw + 18, fy + 18, 2, 22);
+    }
+    ctx.fillStyle = '#57524c'; R(x0 + mw, y - 24, face, 24);
+    ctx.fillStyle = '#6f6960'; for (let i = 0; i < 4; i++) R(x0 + mw + 4 + (i % 2) * 15, y - 19 - (i >> 1) * 9, 11, 5);
+    // main block
+    ctx.fillStyle = '#f3eee0'; R(x0, y - h, mw, h);
+    ctx.fillStyle = 'rgba(150,135,105,.2)';
+    for (let j = 1; j < 8; j++) R(x0, y - h + j * 23, mw, 1.5);
+    ctx.fillStyle = '#4d4843'; R(x0, y - h, mw, 7);
+    ctx.fillStyle = '#faf7ee'; R(x0 - 10, y - h - 8, mw + face + 18, 9);
+    ctx.fillStyle = '#b9ad93'; R(x0 - 10, y - h, mw + face + 18, 3);
+    ctx.fillStyle = '#e6dfcb'; R(x0 - 2, y - h - 16, mw + 4, 8);
+    ctx.fillStyle = '#57524c'; R(x0, y - 24, mw, 24);
+    ctx.fillStyle = '#6f6960'; for (let i = 0; i < 12; i++) R(x0 + 4 + i * 16 + (i % 3) * 3, y - 19 - (i % 2) * 9, 11, 5);
+    // first-floor pointed windows with dark shutters
+    for (const cx of [x0 + 42, x0 + 95, x0 + 148]) {
+      ctx.fillStyle = '#faf6ec'; archFill(cx - 20, cx + 20, y - 174, y - 122, true);
+      ctx.fillStyle = '#3b3835'; archFill(cx - 14, cx + 14, y - 167, y - 126, true);
+      ctx.fillStyle = '#5b5550'; R(cx - 1.5, y - 160, 3, 34); R(cx - 14, y - 146, 28, 2);
+    }
+    // ground-floor windows with grilles + door
+    for (const cx of [x0 + 46, x0 + 144]) {
+      ctx.fillStyle = '#faf6ec'; archFill(cx - 22, cx + 22, y - 88, y - 30, true);
+      ctx.fillStyle = '#35322f'; archFill(cx - 16, cx + 16, y - 82, y - 34, true);
+      ctx.fillStyle = '#8a8278'; R(cx - 1.5, y - 78, 3, 44); R(cx - 16, y - 56, 32, 2.5); R(cx - 16, y - 44, 32, 2.5);
+      ctx.fillStyle = '#e0d7c2'; R(cx - 26, y - 34, 52, 5);
+    }
+    ctx.fillStyle = '#faf6ec'; archFill(x0 + 74, x0 + 116, y - 94, y, true);
+    ctx.fillStyle = '#4a3524'; archFill(x0 + 80, x0 + 110, y - 87, y, true);
+    ctx.fillStyle = '#6b4d30'; R(x0 + 84, y - 58, 10, 58); R(x0 + 96, y - 58, 10, 58);
+    ctx.fillStyle = '#c9a24a'; ell(ctx, x0 + 93, y - 30, 2, 2);
+    // wrap-around wrought-iron balcony
+    ctx.fillStyle = '#d8cfb8'; R(x0 - 10, y - 100, mw + 26, 7);
+    ctx.fillStyle = '#b6ab90'; R(x0 - 10, y - 93, mw + 26, 2);
+    ctx.fillStyle = '#2b2b2d'; R(x0 - 12, y - 131, mw + 30, 3); R(x0 - 12, y - 104, mw + 30, 3);
+    for (let bx = x0 - 8; bx <= x0 + mw + 14; bx += 7) R(bx, y - 129, 2, 25);
+    ctx.strokeStyle = '#2b2b2d'; ctx.lineWidth = 1.6;
+    for (let bx = x0 + 2; bx < x0 + mw + 12; bx += 28) { ctx.beginPath(); ctx.arc(bx, y - 117, 4.5, 0, TAU); ctx.stroke(); ctx.beginPath(); ctx.arc(bx + 14, y - 117, 4.5, 0, TAU); ctx.stroke(); }
+    ctx.fillStyle = '#2b2b2d'; R(x0 - 12, y - 139, 3, 39); R(x0 + mw + 16, y - 139, 3, 39); R(x0 + 78, y - 139, 3, 39);
+    ctx.fillStyle = '#cfc5ac'; for (let bx = x0 + 4; bx < x0 + mw + 12; bx += 36) R(bx, y - 93, 6, 9);
+    // palm trees in front
+    miniPalm(x0 - 22, y, 0.66); miniPalm(x0 + mw + 34, y, 0.6);
+  },
+  saraya(x, y) { // Dar Al-Saraya museum — basalt ground floor, white upper floor, timber terrace, stairs, minaret
+    const lo = x - 126, lw = 252, yLo = y - 96, yUp = y - 196;
+    // minaret behind
+    const mx = x + 96;
+    ctx.fillStyle = '#e9dfc8'; R(mx - 6, y - 344, 12, 250);
+    ctx.fillStyle = '#cfc2a6'; R(mx + 2, y - 344, 4, 250);
+    ctx.fillStyle = '#d8ccb2'; R(mx - 11, y - 300, 22, 5);
+    ctx.fillStyle = '#b9aa8b'; R(mx - 9, y - 306, 18, 6);
+    ctx.fillStyle = '#e3d7bd'; tri(ctx, mx - 8, y - 344, mx, y - 374, mx + 8, y - 344);
+    ctx.fillStyle = '#c9a54a'; R(mx - 1, y - 382, 2, 9); ell(ctx, mx, y - 381, 3.5, 3.5);
+    // timber terrace roof, posts, railing
+    ctx.fillStyle = '#7a5632'; R(lo - 14, yUp + 10, lw + 28, 11);
+    ctx.fillStyle = '#5e3f22'; for (let i = 0; i < 14; i++) R(lo - 12 + i * 20, yUp + 10, 2, 11);
+    ctx.fillStyle = '#4a2f18'; R(lo - 14, yUp + 20, lw + 28, 3);
+    // upper floor
+    ctx.fillStyle = '#efe6d2'; R(x - 114, yUp + 22, 228, 78);
+    ctx.fillStyle = 'rgba(150,130,95,.18)'; for (let j = 1; j < 4; j++) R(x - 114, yUp + 22 + j * 20, 228, 1.5);
+    // sign
+    ctx.fillStyle = '#f8f4e6'; R(x - 48, yUp + 26, 96, 15);
+    ctx.strokeStyle = '#1f5a3c'; ctx.lineWidth = 1.5; ctx.strokeRect(x - 46, yUp + 28, 92, 11);
+    txt('متحف دار السرايا', x, yUp + 34, 10, '#174a30', 'center');
+    // upper arched windows
+    for (const cx of [x - 66, x, x + 66]) {
+      ctx.fillStyle = '#faf5e8'; archFill(cx - 19, cx + 19, yUp + 46, yUp + 92, false);
+      ctx.fillStyle = '#3b342c'; archFill(cx - 13, cx + 13, yUp + 52, yUp + 89, false);
+      ctx.fillStyle = '#8a7a5a'; R(cx - 13, yUp + 70, 26, 2); R(cx - 1, yUp + 52, 2, 37);
+    }
+    // balcony floor slab
+    ctx.fillStyle = '#d9cdb5'; R(lo - 8, yLo - 3, lw + 16, 8);
+    ctx.fillStyle = '#a99a7f'; R(lo - 8, yLo + 5, lw + 16, 3);
+    // timber posts
+    for (let i = 0; i < 6; i++) {
+      const px = lo + 4 + i * 48;
+      ctx.fillStyle = '#6b4826'; R(px, yUp + 23, 5, yLo - yUp - 23);
+      ctx.fillStyle = '#8a6238'; R(px, yUp + 23, 2, yLo - yUp - 23);
+    }
+    // wooden balustrade
+    ctx.fillStyle = '#5c3e22'; R(lo - 4, yLo - 24, lw + 8, 4);
+    for (let bx = lo; bx < lo + lw; bx += 8) R(bx, yLo - 21, 3, 19);
+    ctx.fillStyle = '#6b4826'; R(lo - 4, yLo - 4, lw + 8, 3);
+    // basalt ground floor
+    ctx.fillStyle = '#4f4a45'; R(lo, yLo + 8, lw, y - yLo - 8);
+    ctx.fillStyle = '#5e5852';
+    for (let j = 0; j < 4; j++) for (let i = 0; i < 13; i++) R(lo + 6 + i * 19 + (j % 2) * 9, yLo + 16 + j * 19, 10, 2.5);
+    // small lit window on the left
+    ctx.fillStyle = '#efe6d2'; archFill(x - 112, x - 84, y - 70, y - 34, false);
+    ctx.fillStyle = '#c98a3c'; archFill(x - 107, x - 89, y - 64, y - 39, false);
+    ctx.fillStyle = '#3a2a1a'; R(x - 99, y - 64, 2, 25); R(x - 107, y - 52, 18, 2);
+    // central arched doorway with ablaq masonry
+    const ax = x - 34, aTop = y - 86, cyA = aTop + 32;
+    ctx.fillStyle = '#2c2825'; R(ax - 36, cyA, 12, y - cyA);
+    for (let j = 0; j < 6; j++) { ctx.fillStyle = j % 2 ? '#f2ecdd' : '#2c2825'; R(ax - 37, cyA + j * 10, 12, 10); R(ax + 25, cyA + j * 10, 12, 10); }
+    for (let i = 0; i < 9; i++) {
+      const a0 = Math.PI + i * Math.PI / 9, a1 = a0 + Math.PI / 9;
+      ctx.strokeStyle = i % 2 ? '#f2ecdd' : '#2c2825'; ctx.lineWidth = 12; ctx.lineCap = 'butt';
+      ctx.beginPath(); ctx.arc(ax, cyA, 30, a0, a1); ctx.stroke();
+    }
+    ctx.fillStyle = '#261f19'; archFill(ax - 23, ax + 23, aTop + 4, y, false);
+    ctx.fillStyle = '#3a2e22'; archFill(ax - 14, ax + 14, aTop + 28, y - 36, false);
+    ctx.fillStyle = '#6b4826'; R(ax - 16, y - 38, 32, 38);
+    ctx.fillStyle = '#553818'; R(ax - 1, y - 38, 2, 38); R(ax - 14, y - 24, 11, 2); R(ax + 3, y - 24, 11, 2);
+    // external stone staircase on the right
+    ctx.fillStyle = '#b5a789'; ctx.beginPath(); ctx.moveTo(x + 66, yLo - 2); ctx.lineTo(x + 66, y); ctx.lineTo(x + 128, y); ctx.closePath(); ctx.fill();
+    for (let i = 0; i < 9; i++) {
+      const sx = x + 66 + i * 6.8, sy = yLo - 1 + i * 11;
+      ctx.fillStyle = '#dfd4bd'; R(sx, sy, 12, 11);
+      ctx.fillStyle = '#f3ecdb'; R(sx, sy, 12, 2.5);
+      ctx.fillStyle = '#a99b7e'; R(sx + 10, sy + 2, 2, 9);
+    }
+    // courtyard olive tree
+    miniOlive(x - 116, y, 0.82);
+  },
+  hesbeh(x, y) { // Hesbeh — covered vegetable market hall with steel truss roof and produce stalls
+    const x0 = x - 150, w = 300, eave = y - 124, top = y - 100;
+    // dark interior
+    ctx.fillStyle = '#3b4844'; R(x0, top, w, 100);
+    ctx.fillStyle = '#2c3835'; R(x0, top, w, 8);
+    // produce stalls inside the hall
+    const kindsIn = ['#cf3b2e', '#e5902a', '#5fa046', '#e8c63c', '#8a3f96'];
+    for (let i = 0; i < 5; i++) {
+      const bx = x0 + 14 + i * 56;
+      ctx.fillStyle = '#5a675f'; R(bx, top + 14, 44, 4);
+      ctx.fillStyle = kindsIn[i]; ell(ctx, bx + 22, top + 42, 18, 11);
+      ctx.fillStyle = '#d9b06a'; ell(ctx, bx + 14, top + 38, 6, 4); ell(ctx, bx + 28, top + 40, 6, 4);
+      ctx.fillStyle = '#7a5227'; R(bx, top + 46, 44, 18);
+      ctx.fillStyle = '#9a6c38'; R(bx, top + 46, 44, 3);
+    }
+    // hanging bulbs
+    for (let i = 0; i < 6; i++) { ctx.fillStyle = '#ffe9a0'; ell(ctx, x0 + 26 + i * 50, top + 10, 3, 4); }
+    // front sign band
+    ctx.fillStyle = '#1c6b4a'; R(x0 + 10, eave + 1, w - 20, 24);
+    ctx.fillStyle = '#d8b45e'; R(x0 + 10, eave + 1, w - 20, 2); R(x0 + 10, eave + 23, w - 20, 2);
+    txt('حسبة إربد  •  سوق الخضار', x, eave + 13, 16, '#fff3d0', 'center');
+    // steel truss gable roof
+    const ctrlY = eave - 96, arcY = xx => { const t = (xx - x0) / w; return (1 - t) * (1 - t) * eave + 2 * (1 - t) * t * ctrlY + t * t * eave; };
+    ctx.fillStyle = '#d6e1dc';
+    ctx.beginPath(); ctx.moveTo(x0, eave); ctx.quadraticCurveTo(x, ctrlY, x0 + w, eave); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(120,145,138,.25)';
+    for (let i = 0; i < 12; i++) { const xx = x0 + i * 25; ctx.beginPath(); ctx.moveTo(xx, eave); ctx.lineTo(xx + 12, arcY(xx + 12)); ctx.lineTo(xx + 16, arcY(xx + 16)); ctx.lineTo(xx + 4, eave); ctx.closePath(); ctx.fill(); }
+    ctx.strokeStyle = '#5e7a71'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(x0 - 12, eave); ctx.quadraticCurveTo(x, ctrlY, x0 + w + 12, eave); ctx.stroke();
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(x0 - 6, eave - 1); ctx.lineTo(x0 + w + 6, eave - 1); ctx.stroke();
+    for (let i = 0; i < 12; i++) {
+      const xa = x0 + i * 25, xb = xa + 25;
+      ctx.beginPath(); ctx.moveTo(xa, eave - 1); ctx.lineTo(xb, arcY(xb)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(xb, eave - 1); ctx.lineTo(xb, arcY(xb)); ctx.stroke();
+    }
+    ctx.fillStyle = '#8fa59d'; R(x0 - 12, eave - 4, w + 24, 5);
+    // front produce crates (two tiers)
+    const kinds = ['tomato', 'greens', 'orange', 'eggplant', 'melon', 'lemon'];
+    for (let i = 0; i < 6; i++) prodCrate(x0 + 22 + i * 44, y, kinds[i]);
+    prodCrate(x0 + 44, y - 16, 'banana'); prodCrate(x0 + 132, y - 16, 'tomato'); prodCrate(x0 + 220, y - 16, 'greens');
+  },
+  yaseen(x, y) { // Yaseen Al-Fawal — old shopfront, white/green calligraphy sign, yellow "Yaseen" sign
+    const x0 = x - 62, w = 124, top = y - 152;
+    ctx.fillStyle = '#efe8d8'; R(x0, top, w, 152);
+    ctx.fillStyle = '#d9cfb8'; R(x0 + w - 11, top, 11, 152);
+    ctx.fillStyle = '#f7f2e6'; R(x0 - 4, top - 6, w + 8, 7);
+    ctx.fillStyle = '#b9ac90'; R(x0 - 4, top + 1, w + 8, 2);
+    for (const cx of [x - 30, x + 26]) {
+      ctx.fillStyle = '#f7f2e6'; R(cx - 16, top + 14, 32, 38);
+      ctx.fillStyle = '#2f4a3c'; R(cx - 12, top + 18, 24, 30);
+      ctx.fillStyle = '#5b7a68'; R(cx - 12, top + 30, 24, 2); R(cx - 1, top + 18, 2, 30);
+      ctx.fillStyle = '#1d5a3f'; R(cx - 22, top + 14, 6, 38); R(cx + 16, top + 14, 6, 38);
+    }
+    ctx.fillStyle = '#cdbfa2'; R(x0, y - 76, w, 4);
+    ctx.fillStyle = '#fbfaf3'; R(x0 + 4, y - 72, w - 8, 36);
+    ctx.strokeStyle = '#1f6b45'; ctx.lineWidth = 2.5; ctx.strokeRect(x0 + 6, y - 70, w - 12, 32);
+    txt('ياسين الفوال', x, y - 59, 16, '#1f6b45', 'center');
+    // door + small yellow sign
+    ctx.fillStyle = '#3a2c1e'; R(x0 + 6, y - 36, 32, 36);
+    ctx.fillStyle = '#57432d'; R(x0 + 9, y - 33, 26, 33);
+    ctx.fillStyle = '#3c2f20'; R(x0 + 20, y - 33, 2, 33);
+    ctx.fillStyle = '#f2c230'; R(x0 + 6, y - 36, 30, 13);
+    ctx.strokeStyle = '#c28f10'; ctx.lineWidth = 1.5; ctx.strokeRect(x0 + 6, y - 36, 30, 13);
+    txt('ياسين', x0 + 21, y - 29, 9, '#5a2a12', 'center');
+    // shop window with bowls of foul
+    ctx.fillStyle = '#4a3a2a'; R(x + 4, y - 36, 56, 36);
+    ctx.fillStyle = '#e2b25a'; R(x + 7, y - 32, 50, 22);
+    ctx.fillStyle = '#8a5a22'; R(x + 8, y - 15, 48, 4);
+    for (let i = 0; i < 3; i++) {
+      ctx.fillStyle = '#d9d2c4'; ell(ctx, x + 19 + i * 14, y - 24, 6, 3.5);
+      ctx.fillStyle = '#a8762e'; ell(ctx, x + 19 + i * 14, y - 25, 4.5, 2.6);
+    }
+    ctx.fillStyle = '#4a3a2a'; for (let i = 0; i < 2; i++) R(x + 30 + i * 20, y - 32, 3, 22);
+    // steam wisps
+    ctx.strokeStyle = 'rgba(255,245,225,.55)'; ctx.lineWidth = 2;
+    for (let i = 0; i < 2; i++) { const sx = x + 18 + i * 16, sy = y - 42 - ((frame * 0.3 + i * 9) % 12); ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(sx + 4, sy - 4, sx, sy - 8); ctx.stroke(); }
+  },
+  qasmiyeh(x, y) { // Qasmiyeh Al-Fawal — two-storey grey corner building with yellow sign and bird logo
+    const x0 = x - 76, w = 152, top = y - 178;
+    ctx.fillStyle = '#6a6660'; R(x0 - 5, top - 6, w + 10, 8);
+    ctx.fillStyle = '#e9e6de'; R(x0 + 8, top - 17, 30, 12); R(x0 + 6, top - 18, 34, 3);
+    ctx.fillStyle = '#cfc9bd'; R(x0, top, w, 100);
+    ctx.fillStyle = '#bfb8aa'; R(x0 + w - 18, top, 18, 100);
+    ctx.fillStyle = 'rgba(90,85,75,.25)'; for (let j = 1; j < 4; j++) R(x0, top + j * 25, w, 1.5);
+    for (let i = 0; i < 3; i++) {
+      const cx = x0 + 26 + i * 44;
+      ctx.fillStyle = '#f3f0e6'; R(cx - 15, top + 34, 30, 40);
+      ctx.fillStyle = '#6c9bb8'; R(cx - 12, top + 37, 24, 34);
+      ctx.fillStyle = '#b9d9ea'; R(cx - 12, top + 37, 24, 10);
+      ctx.fillStyle = '#4a4a4a'; R(cx - 12, top + 53, 26, 2); R(cx - 1, top + 37, 2, 36);
+    }
+    // yellow sign band with red lettering and bird logo
+    ctx.fillStyle = '#f2c11e'; R(x0 - 6, y - 84, w + 12, 34);
+    ctx.fillStyle = '#d99f0e'; R(x0 - 6, y - 52, w + 12, 3);
+    ctx.strokeStyle = '#b5860c'; ctx.lineWidth = 2; ctx.strokeRect(x0 - 3, y - 81, w + 6, 28);
+    txt('قاسمية الفوال', x - 10, y - 67, 16, '#7a1e12', 'center');
+    ctx.fillStyle = '#fff7e0'; ell(ctx, x + 56, y - 67, 11, 11);
+    ctx.fillStyle = '#7a1e12'; ell(ctx, x + 55, y - 66, 5, 4); tri(ctx, x + 59, y - 67, x + 65, y - 67, x + 59, y - 64);
+    ctx.fillStyle = '#e0a51a'; tri(ctx, x + 61, y - 70, x + 64, y - 69, x + 61, y - 68);
+    // glass shopfront with warm interior
+    ctx.fillStyle = '#3f3f3f'; R(x0, y - 50, w, 50);
+    ctx.fillStyle = '#e9c06a'; R(x0 + 4, y - 46, w - 8, 34);
+    ctx.fillStyle = '#c79a45'; R(x0 + 4, y - 30, w - 8, 3);
+    for (let i = 0; i < 4; i++) {
+      ctx.fillStyle = '#8a5a22'; ell(ctx, x0 + 24 + i * 34, y - 22, 9, 5);
+      ctx.fillStyle = '#6b3f16'; ell(ctx, x0 + 24 + i * 34, y - 24, 7, 3.6);
+    }
+    ctx.fillStyle = '#3f3f3f'; for (let i = 0; i < 4; i++) R(x0 + 34 + i * 34, y - 50, 4, 50);
+    ctx.fillStyle = '#57534d'; R(x0, y - 8, w, 8);
+  },
+  ahmad(x, y) { // Ahmad Al-Falafel — simple falafel shop with striped awning and trays
+    const x0 = x - 54, w = 108, top = y - 142;
+    ctx.fillStyle = '#e8d6ab'; R(x0, top, w, 142);
+    ctx.fillStyle = '#d4bf90'; R(x0 + w - 12, top, 12, 142);
+    ctx.fillStyle = '#f3e6c4'; R(x0 - 4, top - 6, w + 8, 8);
+    ctx.fillStyle = '#b09a6e'; R(x0 - 4, top + 2, w + 8, 2);
+    ctx.fillStyle = '#f5eedb'; R(x - 17, top + 16, 34, 36);
+    ctx.fillStyle = '#4a3b2a'; R(x - 13, top + 20, 26, 28);
+    ctx.fillStyle = '#6c9bb8'; R(x - 11, top + 22, 22, 11);
+    ctx.fillStyle = '#ce2a20'; R(x0 - 2, y - 86, w + 4, 30);
+    ctx.fillStyle = '#f6c32c'; R(x0 + 3, y - 82, w - 6, 22);
+    txt('أحمد الفلافل', x, y - 71, 14, '#a1160f', 'center');
+    for (let i = 0; i < 9; i++) { ctx.fillStyle = i % 2 ? '#f4efe2' : '#c92c22'; R(x0 - 8 + i * 14, y - 56, 14, 14); }
+    ctx.fillStyle = '#8e1e16'; R(x0 - 8, y - 42, w + 16, 3);
+    // counter with falafel tray and pita
+    ctx.fillStyle = '#3a2a1a'; R(x0, y - 39, w, 16);
+    ctx.fillStyle = '#e0b25c'; R(x0 + 4, y - 36, w - 8, 12);
+    ctx.fillStyle = '#c9c2b4'; ell(ctx, x - 16, y - 30, 17, 7); ctx.fillStyle = '#a9792f'; ell(ctx, x - 16, y - 32, 14, 5);
+    for (let i = 0; i < 6; i++) { ctx.fillStyle = '#8a5a1c'; ell(ctx, x - 27 + i * 5, y - 35 - (i % 2) * 3, 3.2, 2.6); }
+    ctx.fillStyle = '#e9d3a2'; ell(ctx, x + 25, y - 31, 12, 5); ell(ctx, x + 25, y - 36, 12, 5);
+    ctx.fillStyle = '#d2b77f'; ell(ctx, x + 25, y - 34, 10, 2.5);
+    ctx.fillStyle = '#5a4026'; R(x0, y - 23, w, 23);
+    ctx.fillStyle = '#7a5a36'; R(x0, y - 23, w, 3);
+    ctx.fillStyle = '#4a3420'; for (let i = 0; i < 6; i++) R(x0 + 6 + i * 17, y - 19, 2, 19);
+  },
+  oldhouse(x, y) { // old Tell Irbid stone house with basalt bands and wooden balcony
+    const x0 = x - 120, w = 240, h = 170;
+    ctx.fillStyle = '#e5d7b7'; R(x0, y - h, w, h);
+    ctx.fillStyle = 'rgba(160,135,90,.22)';
+    for (let j = 0; j < 6; j++) { R(x0, y - h + j * 28 + 14, w, 1.5); for (let i = 0; i < 8; i++) R(x0 + 14 + i * 30 + (j % 2) * 15, y - h + j * 28 + 14, 1.5, 14); }
+    ctx.fillStyle = '#57524b'; R(x0, y - 22, w, 22);
+    ctx.fillStyle = '#6c665d'; for (let i = 0; i < 12; i++) R(x0 + 6 + i * 19, y - 18 - (i % 2) * 7, 12, 6);
+    ctx.fillStyle = '#4f4a44'; R(x0, y - h, w, 6);
+    ctx.fillStyle = '#f2ead6'; R(x0 - 6, y - h - 7, w + 12, 8);
+    // upper arched windows
+    for (let i = 0; i < 4; i++) {
+      const cx = x0 + 34 + i * 57;
+      ctx.fillStyle = '#f7f0df'; archFill(cx - 17, cx + 17, y - h + 20, y - h + 62, false);
+      ctx.fillStyle = '#40382f'; archFill(cx - 12, cx + 12, y - h + 26, y - h + 58, false);
+      ctx.fillStyle = '#6f5a3f'; R(cx - 12, y - h + 40, 24, 2); R(cx - 1, y - h + 26, 2, 32);
+    }
+    // projecting wooden balcony
+    ctx.fillStyle = '#7a5a36'; R(x - 50, y - h + 64, 100, 5);
+    ctx.fillStyle = '#5a3f24'; R(x - 50, y - h + 51, 100, 3);
+    for (let bx = x - 48; bx < x + 48; bx += 8) R(bx, y - h + 53, 2.5, 12);
+    ctx.fillStyle = '#5a3f24'; R(x - 44, y - h + 68, 4, 8); R(x + 40, y - h + 68, 4, 8);
+    ctx.fillStyle = '#c9b791'; R(x0, y - 96, w, 4);
+    // ground-floor windows
+    for (const cx of [x - 66, x + 66]) {
+      ctx.fillStyle = '#f5eedc'; archFill(cx - 19, cx + 19, y - 84, y - 34, false);
+      ctx.fillStyle = '#3c332a'; archFill(cx - 14, cx + 14, y - 78, y - 38, false);
+      ctx.fillStyle = '#8a7a5a'; R(cx - 1, y - 78, 2, 40); R(cx - 14, y - 60, 28, 2);
+    }
+    // central arched door with ablaq stones
+    const cyD = y - 62;
+    for (let i = 0; i < 8; i++) {
+      const a0 = Math.PI + i * Math.PI / 8, a1 = a0 + Math.PI / 8;
+      ctx.strokeStyle = i % 2 ? '#f2ecdd' : '#2c2825'; ctx.lineWidth = 9; ctx.lineCap = 'butt';
+      ctx.beginPath(); ctx.arc(x, cyD, 25, a0, a1); ctx.stroke();
+    }
+    for (let j = 0; j < 4; j++) { ctx.fillStyle = j % 2 ? '#f2ecdd' : '#2c2825'; R(x - 29.5, cyD + j * 9, 9, 9); R(x + 20.5, cyD + j * 9, 9, 9); }
+    ctx.fillStyle = '#4a3420'; archFill(x - 20, x + 20, y - 84, y, false);
+    ctx.fillStyle = '#6b4d2f'; R(x - 15, y - 56, 13, 56); R(x + 2, y - 56, 13, 56);
+    ctx.fillStyle = '#c9a24a'; ell(ctx, x - 5, y - 30, 2, 2); ell(ctx, x + 5, y - 30, 2, 2);
+    // small Tell Irbid plaque
+    ctx.fillStyle = '#1f5a3c'; R(x + 36, y - 80, 34, 14);
+    txt('تل إربد', x + 53, y - 73, 9, '#fff3d0', 'center');
+  },
+  liwan(x, y) { // old Tell Irbid liwan house — three-arch arcade, small dome, bougainvillea
+    const x0 = x - 110, w = 220, top = y - 132;
+    ctx.fillStyle = '#e2d4b4'; R(x0, top, w, 132);
+    ctx.fillStyle = 'rgba(160,135,90,.2)';
+    for (let j = 0; j < 5; j++) { R(x0, top + j * 26 + 10, w, 1.5); for (let i = 0; i < 7; i++) R(x0 + 16 + i * 32 + (j % 2) * 16, top + j * 26 + 10, 1.5, 14); }
+    // dome
+    ctx.fillStyle = '#f4eddb'; ell(ctx, x + 52, top - 6, 26, 21); R(x + 26, top - 6, 52, 14);
+    ctx.fillStyle = '#d9cdb2'; R(x + 26, top + 5, 52, 3);
+    ctx.fillStyle = '#c9a54a'; R(x + 51, top - 32, 2, 8); ell(ctx, x + 52, top - 32, 3, 3);
+    ctx.fillStyle = '#524d47'; R(x0, top, w, 5);
+    ctx.fillStyle = '#f2ead6'; R(x0 - 6, top - 6, w + 12, 7);
+    // three open arches of the liwan
+    for (let i = 0; i < 3; i++) {
+      const cx = x - 70 + i * 70;
+      ctx.fillStyle = '#f6efdd'; archFill(cx - 29, cx + 29, y - 92, y, false);
+      ctx.fillStyle = '#46321f'; archFill(cx - 23, cx + 23, y - 84, y, false);
+      ctx.fillStyle = '#6b4d2f'; archFill(cx - 23, cx + 23, y - 62, y, false);
+      ctx.fillStyle = '#4a3420'; R(cx - 1.5, y - 62, 3, 62);
+      ctx.fillStyle = '#e6b45a'; ell(ctx, cx, y - 68, 5, 7); ell(ctx, cx, y - 79, 2, 2);
+      ctx.fillStyle = '#8a7a5a'; ell(ctx, cx, y - 108, 7, 7);
+      ctx.fillStyle = '#e2d4b4'; ell(ctx, cx, y - 108, 3.5, 3.5);
+    }
+    // basalt cobble base
+    ctx.fillStyle = '#57524b'; R(x0, y - 8, 24, 8); R(x0 + w - 24, y - 8, 24, 8);
+    // bougainvillea on the left pier
+    ctx.fillStyle = '#4f7a3f'; ell(ctx, x0 + 4, y - 66, 15, 20); ell(ctx, x0 + 16, y - 96, 14, 18); ell(ctx, x0 - 4, y - 40, 10, 14);
+    ctx.fillStyle = '#d94f8a'; for (const d of [[2, -74], [12, -86], [18, -102], [-2, -52], [8, -108], [20, -92]]) ell(ctx, x0 + d[0], y + d[1], 3.5, 3.5);
+    ctx.fillStyle = '#f08ab4'; for (const d of [[4, -70], [14, -98], [0, -48]]) ell(ctx, x0 + d[0], y + d[1], 2, 2);
   }
 };
 const GOALS = {
@@ -836,6 +1458,59 @@ const GOALS = {
     ctx.fillStyle = '#ffd34d'; tri(ctx, fxp - 5, y - 5, fxp - fl * 0.4, y - 20 + fl, fxp + 5, y - 5);
     ctx.globalAlpha = 0.12; ctx.fillStyle = '#ffb347'; ell(ctx, fxp, y - 14, 60, 44); ctx.globalAlpha = 1;
     drawDallah(fxp + 22, y - 26, 0.85);
+  },
+  irbid(x, y) { // Hesbeh / Irbid vegetable market — arched hall, steel-truss roof, produce crates
+    const x0 = x - 26, w = 366, top = y - 158, cx = x + 90;
+    // hall body
+    ctx.fillStyle = '#e7d9ba'; R(x0, top, w, 158);
+    ctx.fillStyle = 'rgba(150,125,85,.2)'; for (let j = 1; j < 6; j++) R(x0, top + j * 26, w, 1.5);
+    ctx.fillStyle = '#56514b'; R(x0, y - 22, w, 22);
+    ctx.fillStyle = '#6c665d'; for (let i = 0; i < 19; i++) R(x0 + 8 + i * 19, y - 18 - (i % 2) * 7, 11, 5);
+    // steel-truss arched roof
+    const rl = x0 - 14, rr = x0 + w + 14, mid = (rl + rr) / 2, ctrlY = top - 86, arcY = xx => { const t = (xx - rl) / (rr - rl); return (1 - t) * (1 - t) * top + 2 * (1 - t) * t * ctrlY + t * t * top; };
+    ctx.fillStyle = '#d6e1dc';
+    ctx.beginPath(); ctx.moveTo(rl, top); ctx.quadraticCurveTo(mid, ctrlY, rr, top); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(120,145,138,.22)';
+    for (let i = 0; i < 15; i++) { const xx = rl + i * 28; ctx.beginPath(); ctx.moveTo(xx, top); ctx.lineTo(xx + 13, arcY(xx + 13)); ctx.lineTo(xx + 18, arcY(xx + 18)); ctx.lineTo(xx + 5, top); ctx.closePath(); ctx.fill(); }
+    ctx.strokeStyle = '#5e7a71'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(rl - 4, top); ctx.quadraticCurveTo(mid, ctrlY, rr + 4, top); ctx.stroke();
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(rl, top - 1); ctx.lineTo(rr, top - 1); ctx.stroke();
+    for (let i = 0; i < 14; i++) {
+      const xa = rl + i * 28, xb = xa + 28;
+      ctx.beginPath(); ctx.moveTo(xa, top - 1); ctx.lineTo(xb, arcY(xb)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(xb, top - 1); ctx.lineTo(xb, arcY(xb)); ctx.stroke();
+    }
+    ctx.fillStyle = '#8fa59d'; R(rl, top - 4, rr - rl, 5);
+    // little green flag on the ridge
+    ctx.fillStyle = '#4a6a60'; R(mid - 1.5, top - 62, 3, 22);
+    ctx.fillStyle = '#1c6b4a'; tri(ctx, mid + 1.5, top - 62, mid + 24, top - 55, mid + 1.5, top - 48);
+    // arched entrance with market glow inside
+    ctx.fillStyle = '#b7a27a'; archFill(cx - 56, cx + 56, y - 120, y, false);
+    ctx.fillStyle = '#8f7a54'; archFill(cx - 52, cx + 52, y - 116, y, false);
+    ctx.fillStyle = '#2a1d12'; archFill(cx - 46, cx + 46, y - 110, y, false);
+    // stalls glimpsed through the doorway
+    for (let i = 0; i < 8; i++) { ctx.fillStyle = i % 2 ? '#f0e2c4' : '#c94a32'; R(cx - 38 + i * 9.5, y - 102, 9.5, 12); }
+    ctx.fillStyle = '#47321e'; R(cx - 38, y - 90, 76, 5);
+    for (const lx of [cx - 24, cx, cx + 24]) { ctx.fillStyle = '#ffe9a0'; ell(ctx, lx, y - 80, 2.6, 3.4); ctx.fillStyle = '#3b2a18'; R(lx - 0.75, y - 90, 1.5, 8); }
+    ctx.fillStyle = '#7a5227'; R(cx - 40, y - 26, 80, 20);
+    ctx.fillStyle = '#6b451f'; for (let i = 0; i < 4; i++) R(cx - 38 + i * 20, y - 26, 2, 20);
+    for (let i = 0; i < 10; i++) { ctx.fillStyle = ['#d4352a', '#ef8f22', '#5fa046', '#f2d13a'][i % 4]; ell(ctx, cx - 34 + i * 7.5, y - 30, 4.5, 4.5); }
+    ctx.fillStyle = '#5a4630'; R(cx - 44, y - 6, 88, 6);
+    // sign board above the entrance
+    ctx.fillStyle = '#f8f3e3'; R(cx - 94, top + 8, 188, 32);
+    ctx.strokeStyle = '#13633f'; ctx.lineWidth = 3; ctx.strokeRect(cx - 91, top + 11, 182, 26);
+    txt('حسبة إربد — سوق الخضار', cx, top + 24, 16, '#13633f', 'center');
+    // awnings on the wings
+    for (const a of [[x0 + 4, 56, '#1c6b4a', '#f3ecd8'], [x0 + 196, 156, '#b8322a', '#f6eedb']]) {
+      const ax = a[0];
+      for (let i = 0; i < a[1] / 14; i++) { ctx.fillStyle = i % 2 ? a[3] : a[2]; R(ax + i * 14, y - 106, 14, 14); }
+      ctx.fillStyle = 'rgba(0,0,0,.25)'; R(ax, y - 92, a[1], 3);
+    }
+    // produce crates
+    prodCrate(x0 + 10, y, 'tomato'); prodCrate(x0 + 12, y - 16, 'greens');
+    prodCrate(x0 + 184, y, 'orange'); prodCrate(x0 + 226, y, 'banana'); prodCrate(x0 + 268, y, 'melon'); prodCrate(x0 + 310, y, 'eggplant');
+    prodCrate(x0 + 205, y - 16, 'tomato'); prodCrate(x0 + 288, y - 16, 'lemon');
   }
 };
 
@@ -1020,9 +1695,9 @@ function renderWorld() {
   drawLayer(bg.far, 0.1); drawLayer(bg.mid, 0.28);
   ctx.globalAlpha = 0.22; ctx.fillStyle = th.sky[th.sky.length - 1]; R(0, 0, W, H); ctx.globalAlpha = 1;
 
-  for (const d of L.decor) { const sx = d.x - camX; if (sx > -130 && sx < W + 130) DECOR[d.type](sx, GY); }
+  for (const d of L.decor) { const sx = d.x - camX; if (sx > -240 && sx < W + 240) DECOR[d.type](sx, GY); }
   const gx = def.goal * T - camX;
-  if (gx < W + 320 && gx > -320) GOALS[def.theme](gx, GY);
+  if (gx < W + 420 && gx > -420) GOALS[def.theme](gx, GY);
 
   // checkpoint sign
   const cx = def.checkpoint * T - camX;
@@ -1115,7 +1790,7 @@ function render() {
     txt('SUPER NASHMI', W / 2, 176, 84, '#000', 'center', '#000');
     txt('SUPER NASHMI', W / 2, 170, 84, '#ce1126', 'center', '#fff');
     txt('سوبر نشمي', W / 2, 246, 46, '#fff', 'center', '#000');
-    txt('A Jordanian adventure: Amman → Petra → Wadi Rum', W / 2, 296, 19, '#ffe9b0', 'center', '#000');
+    txt('A Jordanian adventure: Amman → Petra → Wadi Rum → Irbid', W / 2, 296, 19, '#ffe9b0', 'center', '#000');
     ctx.save(); ctx.translate(W / 2 - 370, 244); ctx.scale(2.4, 2.4); drawHero(0, 0, BIG_H, 1, 0, false, 1 + (Math.floor(frame / 14) % 2)); ctx.restore();
     drawMansaf(W / 2 + 320, 320, 2.6);
     if ((frame >> 5) % 2) txt('PRESS ENTER OR TAP TO START  —  !يلا', W / 2, 356, 24, '#fff', 'center', '#000');
@@ -1159,7 +1834,7 @@ function render() {
     wavingFlag(W / 2 - 50, 146, 100, 50);
     txt('MABROOK YA NASHMI!', W / 2, 236, 50, '#ffd34d', 'center', '#000');
     txt('!مبروك يا نشمي', W / 2, 288, 34, '#fff', 'center');
-    txt('You crossed Jordan from Amman to Wadi Rum. Mansaf is on us.', W / 2, 332, 19, '#ffe9b0', 'center');
+    txt('You crossed Jordan from Amman to Irbid via Petra and Wadi Rum. Mansaf is on us.', W / 2, 332, 19, '#ffe9b0', 'center');
     txt('FINAL SCORE  ' + String(score).padStart(6, '0'), W / 2, 366, 24, '#fff', 'center');
     drawMansaf(W / 2 - 390, 204, 2.2); drawDallah(W / 2 + 326, 200, 2);
     if (stateT > 150 && (frame >> 5) % 2) txt('press Enter', W / 2, 398, 16, '#fff', 'center');
