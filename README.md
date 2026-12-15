@@ -1,14 +1,31 @@
 # Super Nashmi — سوبر نشمي
 
-A Jordanian platformer that runs in the browser: Amman → Petra → Wadi Rum → Irbid.
+A Jordanian platformer that runs in the browser: Amman → Petra → Wadi Rum → Irbid → Jerash → Ajloun → Salt → Madaba → Karak → Tafilah → Ma'an → Aqaba → Mafraq → Zarqa.
 
-The Irbid world features مقهى الكمال, بيت عرار, بيت النابلسي, متحف دار السرايا, ياسين الفوال, قاسمية الفوال, أحمد الفلافل, حسبة إربد (سوق الخضار), and the old houses around Tell Irbid.
+Every world contains famous and ancient Jordanian landmarks, plus a mansaf (mansaf pickup) and a dallah (dalla pickup) to find.
+
+Worlds:
+
+- **Amman** — Citadel, Roman theater, old houses, falafel shop (mansaf, dallah).
+- **Petra** — Siq, Treasury facades, high places, falafel shop (mansaf, dallah).
+- **Wadi Rum** — desert landscape, rock formations, falafel shop (mansaf, dallah).
+- **Irbid** — مقهى الكمال, بيت عرار, بيت النابلسي, متحف دار السرايا, ياسين الفوال, قاسمية الفوال, أحمد الفلافل, حسبة إربد (سوق الخضار), and the old houses around Tell Irbid (mansaf, dallah).
+- **Jerash (جرش)** — Hadrian's Arch, Oval Plaza, Temple of Artemis, Hippodrome, South Theatre (mansaf, dallah).
+- **Ajloun (عجلون)** — Ajloun Castle, Tell Mar Elias, cable car (Tell Ajloun), forest (mansaf, dallah).
+- **Salt (السلم)** — Abu Jaber house, old Salt houses, Prophet Joshua shrine, old market, minaret (mansaf, dallah).
+- **Madaba (المدينة)** — St George church (the mosaic map is the goal), Mount Nebo, Church of the Apostles, mosaic school (mansaf, dallah).
+- **Karak (الكرك)** — Karak Castle, old town, Al-Mazar shrine, Wadi Mujib viewpoint (mansaf, dallah).
+- **Tafilah (الطفيلة)** — Sela Castle, Khirbet al-Tannur, Afra springs, Dana reserve (mansaf, dallah).
+- **Ma'an (معان)** — Ma'an / Ottoman Seraya castle, Shobak, Winged Lion temple, Hejaz railway station (mansaf, dallah).
+- **Aqaba (العقبة)** — Ayla Islamic city, Aqaba Castle, the Great Arab Revolt flagpole, Sharif Hussein museum (mansaf, dallah).
+- **Mafraq (المفرق)** — Umm al-Jimal, Qasr Burqu, Jawa dam, Deir al-Kahf (mansaf, dallah).
+- **Zarqa (الزرقاء)** — Qasr Amra, Qasr al-Hallabat, Azraq Castle (black basalt gate is the goal), Qasr Shabib (mansaf, dallah).
 
 **Play it:** https://generalsubs101-hub.github.io/super-nashmi/
 
 ## Modes
 
-- **Story Mode** — play all four worlds in order: Amman → Petra → Wadi Rum → Irbid.
+- **Story Mode** — play all fourteen worlds in order: Amman → Petra → Wadi Rum → Irbid → Jerash → Ajloun → Salt → Madaba → Karak → Tafilah → Ma'an → Aqaba → Mafraq → Zarqa.
 - **Select World** — pick any world and jump straight into it.
 
 ## Controls
