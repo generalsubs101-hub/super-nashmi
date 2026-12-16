@@ -260,7 +260,29 @@ const THEMES = {
   mafraq: { sky: ['#5aa0d6', '#a9cde8', '#e9e4d6'], ground: '#8e8578', groundDark: '#6f675c', groundTop: '#b9b0a0', brick: '#7d7468', mortar: '#4e463c', stone: '#8a8175', stoneDark: '#3f3a32', stoneLight: '#cfc7b8' },
   zarqa: { sky: ['#63a9dd', '#b3d6ee', '#f5edd6'], ground: '#c2ab84', groundDark: '#a58e68', groundTop: '#dfcba6', brick: '#c9b08a', mortar: '#826a46', stone: '#b59d76', stoneDark: '#66543a', stoneLight: '#eadfc0' }
 };
-const FOE = { scorpion: { w: 30, h: 20, speed: 1.0 }, goat: { w: 34, h: 28, speed: 1.6 }, bird: { w: 30, h: 20, speed: 1.7 } };
+const FOE = {
+  scorpion: { w: 30, h: 20, speed: 1.0 }, goat: { w: 34, h: 28, speed: 1.6 }, bird: { w: 30, h: 20, speed: 1.7 },
+  snake: { w: 32, h: 16, speed: 0.9 }, boar: { w: 40, h: 26, speed: 2.0 }, bat: { w: 26, h: 14, speed: 2.2 },
+  crab: { w: 30, h: 16, speed: 1.3 }, ibex: { w: 36, h: 26, speed: 1.8 }, hyena: { w: 34, h: 22, speed: 2.3 }
+};
+// Every world gets its own obstacle mix (maps the three shared templates to a unique trio)
+const FOE_MAP = {
+  petra: { scorpion: 'snake', goat: 'ibex', bird: 'bat' },
+  rum: { goat: 'hyena' },
+  irbid: { scorpion: 'snake', goat: 'boar' },
+  jerash: { scorpion: 'snake', goat: 'boar', bird: 'bat' },
+  ajloun: { scorpion: 'boar', goat: 'ibex', bird: 'bat' },
+  salt: { scorpion: 'snake' },
+  madaba: { scorpion: 'snake', bird: 'bat' },
+  karak: { goat: 'boar', bird: 'bat' },
+  tafilah: { scorpion: 'ibex', goat: 'hyena' },
+  maan: { scorpion: 'snake', goat: 'scorpion', bird: 'bat' },
+  aqaba: { scorpion: 'crab', goat: 'snake' },
+  mafraq: { scorpion: 'boar', goat: 'ibex' },
+  zarqa: { scorpion: 'hyena', goat: 'boar', bird: 'bat' }
+};
+// HAZARDS: '^' = spikes, 'F' = fire brazier (non-solid, hurts on contact)
+const HAZARDS = { jerash: '^', karak: '^', maan: '^', mafraq: '^', zarqa: 'F' };
 
 const LEVELS = [
   { name: 'AMMAN', ar: 'عمّان', theme: 'amman', width: 200, flag: 182, goal: 189, checkpoint: 102,
@@ -286,7 +308,6 @@ const LEVELS = [
       b.decor('olive', 5, 12, 33, 52, 87, 113, 127, 150, 178);
       b.decor('palm', 9, 59, 103, 164, 186, 196);
       b.decor('saber', 26, 72, 133);
-      b.item('mansaf', 52); b.item('dallah', 112); b.decor('stall', 6);
     } },
   { name: 'PETRA', ar: 'البترا', theme: 'petra', width: 212, flag: 192, goal: 198, checkpoint: 111,
     build(b) {
@@ -308,7 +329,6 @@ const LEVELS = [
       b.decor('rock', 8, 31, 59, 97, 122, 148, 174, 188);
       b.decor('shrub', 5, 18, 39, 70, 90, 113, 138, 163, 195, 206);
       b.decor('olive', 53, 144);
-      b.item('mansaf', 30); b.item('dallah', 120); b.decor('stall', 6);
     } },
   { name: 'WADI RUM', ar: 'وادي رم', theme: 'rum', width: 222, flag: 203, goal: 209, checkpoint: 103,
     build(b) {
@@ -332,7 +352,6 @@ const LEVELS = [
       b.decor('shrub', 4, 9, 28, 45, 64, 88, 105, 117, 135, 150, 160, 179, 199, 215);
       b.decor('rock', 16, 58, 93, 130, 170, 206);
       b.decor('palm', 2, 219);
-      b.item('mansaf', 40); b.item('dallah', 105); b.decor('stall', 6);
     } },
   { name: 'IRBID', ar: 'إربد', theme: 'irbid', width: 232, flag: 212, goal: 219, checkpoint: 148,
     build(b) {
@@ -381,7 +400,6 @@ const LEVELS = [
       b.decor('palm', 15, 52, 122, 158, 228);
       b.decor('shrub', 2, 24, 45, 66, 89, 128, 163, 178, 204);
       b.decor('saber', 20, 61, 72, 125, 171, 211);
-      b.item('mansaf', 33); b.item('dallah', 110); b.decor('stall', 6);
     } },
   { name: 'JERASH', ar: 'جرش', theme: 'jerash', width: 240, flag: 221, goal: 228, checkpoint: 120,
     build(b) {
@@ -393,7 +411,7 @@ const LEVELS = [
       b.stairs(53, 4, 1); b.gap(57, 3); b.coins(57, 6, 3); b.stairs(60, 4, -1);
       b.row(66, 9, 'B?BB'); b.foe('bird', 69, 6);
       b.gap(73, 2); b.gap(77, 2); b.coins(73, 10, 2); b.coins(77, 10, 2);
-      b.row(84, 9, 'BMB'); b.item('mansaf', 85); b.item('dallah', 90);
+      b.row(84, 9, 'BMB');
       b.foe('goat', 81); b.foe('scorpion', 88); b.foe('scorpion', 92);
       b.col(99, 4); b.gap(103, 3); b.coins(103, 7, 3); b.col(107, 2);
       b.row(111, 9, '?B?B?'); b.foe('bird', 114, 5);
@@ -406,7 +424,6 @@ const LEVELS = [
       b.row(185, 9, '?B?'); b.gap(190, 3); b.coins(190, 8, 3);
       b.foe('scorpion', 196); b.row(198, 9, 'BB'); b.foe('goat', 202);
       b.stairs(206, 7, 1); b.pillar(213, 7);
-      b.decor('stall', 6);
       b.decor('hadrian', 15);
       b.decor('ovalplaza', 33);
       b.decor('artemis', 66);
@@ -422,7 +439,7 @@ const LEVELS = [
       b.row(33, 9, 'B?B'); b.foe('goat', 36);
       b.gap(40, 2); b.coins(40, 10, 2); b.stairs(44, 4, 1); b.gap(48, 3); b.coins(48, 6, 3); b.stairs(51, 4, -1);
       b.row(57, 9, 'BB?BB'); b.foe('scorpion', 60); b.foe('scorpion', 63);
-      b.row(67, 9, 'BMB'); b.item('mansaf', 71); b.item('dallah', 75); b.foe('goat', 69);
+      b.row(67, 9, 'BMB'); b.foe('goat', 69);
       b.gap(79, 3); b.coins(79, 7, 3); b.foe('bird', 84, 7);
       b.col(88, 4); b.gap(92, 3); b.coins(92, 7, 3); b.col(96, 3);
       b.row(100, 9, '?B?B?'); b.foe('goat', 103);
@@ -436,7 +453,6 @@ const LEVELS = [
       b.row(182, 9, '?B?'); b.gap(187, 3); b.coins(187, 8, 3);
       b.foe('scorpion', 193); b.row(196, 9, 'BB'); b.foe('goat', 200);
       b.stairs(204, 6, 1); b.pillar(211, 6);
-      b.decor('stall', 6);
       b.decor('ajlouncast', 16);
       b.decor('marelias', 58);
       b.decor('telfric', 87);
@@ -452,7 +468,7 @@ const LEVELS = [
       b.row(34, 9, 'B?B?B'); b.foe('goat', 37);
       b.gap(42, 3); b.coins(42, 10, 3); b.stairs(46, 4, 1); b.gap(50, 3); b.coins(50, 6, 3); b.stairs(53, 4, -1);
       b.row(59, 9, 'BB?BB'); b.foe('scorpion', 62); b.foe('scorpion', 65);
-      b.row(72, 9, 'BMB'); b.item('mansaf', 77); b.item('dallah', 81); b.foe('goat', 69);
+      b.row(72, 9, 'BMB'); b.foe('goat', 69);
       b.gap(85, 3); b.coins(85, 7, 3); b.foe('bird', 89, 6);
       b.col(93, 4); b.gap(97, 2); b.coins(97, 10, 2); b.col(101, 2);
       b.row(105, 9, '?B?'); b.foe('scorpion', 108);
@@ -465,7 +481,6 @@ const LEVELS = [
       b.row(180, 9, '?B?'); b.gap(185, 3); b.coins(185, 8, 3);
       b.foe('scorpion', 191); b.row(194, 9, 'BB'); b.foe('goat', 198);
       b.stairs(203, 6, 1); b.pillar(210, 6);
-      b.decor('stall', 6);
       b.decor('saltold', 18);
       b.decor('joshua', 58);
       b.decor('oldmarket', 133);
@@ -482,7 +497,7 @@ const LEVELS = [
       b.row(26, 9, 'B?B?B'); b.foe('goat', 29); b.col(33, 3); b.foe('scorpion', 36);
       b.gap(39, 2); b.coins(39, 10, 2);
       b.stairs(43, 4, 1); b.gap(47, 3); b.coins(47, 6, 3); b.stairs(50, 4, -1);
-      b.row(55, 9, 'BMB'); b.item('mansaf', 60); b.item('dallah', 65); b.foe('goat', 58);
+      b.row(55, 9, 'BMB'); b.foe('goat', 58);
       b.foe('bird', 63, 6); b.gap(69, 3); b.coins(69, 7, 3);
       b.col(74, 3); b.col(78, 4); b.foe('scorpion', 82); b.foe('scorpion', 85);
       b.row(89, 9, '?B?B?'); b.foe('bird', 92, 5);
@@ -497,7 +512,6 @@ const LEVELS = [
       b.row(179, 9, '?B?'); b.gap(184, 3); b.coins(184, 8, 3);
       b.foe('scorpion', 190); b.row(193, 9, 'BB'); b.foe('goat', 197);
       b.stairs(202, 6, 1); b.pillar(209, 6);
-      b.decor('stall', 6);
       b.decor('nebo', 16);
       b.decor('apostles', 56);
       b.decor('mosaicSchool', 78);
@@ -515,7 +529,7 @@ const LEVELS = [
       b.col(35, 3); b.foe('bird', 38, 6); b.col(41, 3);
       b.gap(45, 3); b.coins(45, 10, 3);
       b.stairs(49, 4, 1); b.gap(53, 3); b.coins(53, 6, 3); b.stairs(56, 4, -1);
-      b.row(62, 9, 'BMB'); b.item('mansaf', 66); b.item('dallah', 70); b.foe('goat', 64);
+      b.row(62, 9, 'BMB'); b.foe('goat', 64);
       b.gap(74, 3); b.coins(74, 7, 3); b.foe('bird', 78, 7);
       b.col(82, 4); b.col(86, 2); b.foe('scorpion', 90); b.foe('scorpion', 93);
       b.row(96, 9, '?B?B?'); b.foe('goat', 99);
@@ -530,7 +544,6 @@ const LEVELS = [
       b.row(184, 9, '?B?'); b.gap(189, 3); b.coins(189, 8, 3);
       b.foe('scorpion', 195); b.row(198, 9, 'BB'); b.foe('goat', 202);
       b.stairs(207, 7, 1); b.pillar(214, 7);
-      b.decor('stall', 6);
       b.decor('karakold', 16);
       b.decor('mazar', 63);
       b.decor('karakview', 92);
@@ -546,7 +559,7 @@ const LEVELS = [
       b.row(33, 9, 'B?B?B'); b.foe('goat', 36);
       b.gap(41, 2); b.coins(41, 10, 2); b.stairs(45, 4, 1); b.gap(49, 3); b.coins(49, 6, 3); b.stairs(52, 4, -1);
       b.row(58, 9, 'BB?BB'); b.foe('scorpion', 61); b.foe('bird', 64, 6);
-      b.row(67, 9, 'BMB'); b.item('mansaf', 71); b.item('dallah', 75); b.foe('goat', 69);
+      b.row(67, 9, 'BMB'); b.foe('goat', 69);
       b.gap(79, 2); b.coins(79, 10, 2); b.gap(83, 2); b.coins(83, 10, 2);
       b.col(88, 4); b.foe('scorpion', 92); b.col(95, 3);
       b.row(99, 9, '?B?B?'); b.foe('bird', 102, 5);
@@ -560,7 +573,6 @@ const LEVELS = [
       b.row(180, 9, '?B?'); b.gap(185, 3); b.coins(185, 8, 3);
       b.foe('scorpion', 191); b.row(194, 9, 'BB'); b.foe('goat', 198);
       b.stairs(202, 6, 1); b.pillar(209, 6);
-      b.decor('stall', 6);
       b.decor('sela', 18);
       b.decor('tannur', 35);
       b.decor('afra', 66);
@@ -577,7 +589,7 @@ const LEVELS = [
       b.col(36, 3); b.foe('bird', 39, 6); b.col(42, 2);
       b.gap(45, 3); b.coins(45, 10, 3);
       b.stairs(49, 4, 1); b.gap(53, 3); b.coins(53, 6, 3); b.stairs(56, 4, -1);
-      b.row(63, 9, 'BMB'); b.item('mansaf', 67); b.item('dallah', 72); b.foe('goat', 65);
+      b.row(63, 9, 'BMB'); b.foe('goat', 65);
       b.gap(76, 3); b.coins(76, 7, 3); b.foe('bird', 80, 7);
       b.col(84, 4); b.col(88, 2); b.foe('scorpion', 92); b.foe('scorpion', 95);
       b.row(99, 9, '?B?B?'); b.foe('goat', 102);
@@ -592,7 +604,6 @@ const LEVELS = [
       b.row(180, 9, '?B?'); b.gap(185, 3); b.coins(185, 8, 3);
       b.foe('scorpion', 191); b.row(194, 9, 'BB'); b.foe('goat', 198);
       b.stairs(203, 7, 1); b.pillar(210, 7);
-      b.decor('stall', 6);
       b.decor('maancastle', 17);
       b.decor('wingedlion', 59);
       b.decor('shobak', 90);
@@ -609,7 +620,7 @@ const LEVELS = [
       b.row(27, 9, 'B?B?B'); b.foe('goat', 30); b.col(34, 3); b.foe('bird', 37, 6);
       b.gap(41, 2); b.coins(41, 10, 2);
       b.stairs(45, 4, 1); b.gap(49, 3); b.coins(49, 6, 3); b.stairs(52, 4, -1);
-      b.row(58, 9, 'BMB'); b.item('mansaf', 62); b.item('dallah', 67); b.foe('goat', 60);
+      b.row(58, 9, 'BMB'); b.foe('goat', 60);
       b.gap(71, 2); b.coins(71, 10, 2); b.gap(75, 2);
       b.col(79, 4); b.foe('scorpion', 83); b.foe('scorpion', 86);
       b.row(90, 9, '?B?B?'); b.foe('bird', 93, 5);
@@ -624,7 +635,6 @@ const LEVELS = [
       b.row(181, 9, '?B?'); b.gap(186, 3); b.coins(186, 8, 3);
       b.foe('scorpion', 192); b.row(195, 9, 'BB'); b.foe('goat', 199);
       b.stairs(203, 6, 1); b.pillar(210, 6);
-      b.decor('stall', 6);
       b.decor('ayla', 17);
       b.decor('aqabacastle', 56);
       b.decor('aqabamuseum', 90);
@@ -640,7 +650,7 @@ const LEVELS = [
       b.row(30, 9, 'B?B?B'); b.foe('goat', 33);
       b.gap(38, 3); b.coins(38, 10, 3);
       b.stairs(43, 4, 1); b.gap(47, 3); b.coins(47, 6, 3); b.stairs(50, 4, -1);
-      b.row(56, 9, 'BMB'); b.item('mansaf', 60); b.item('dallah', 65); b.foe('goat', 58);
+      b.row(56, 9, 'BMB'); b.foe('goat', 58);
       b.gap(69, 2); b.coins(69, 10, 2); b.gap(73, 2); b.coins(73, 10, 2);
       b.col(77, 4); b.foe('scorpion', 81); b.foe('bird', 84, 6);
       b.row(88, 9, '?B?B?'); b.foe('goat', 91);
@@ -655,7 +665,6 @@ const LEVELS = [
       b.row(175, 9, '?B?'); b.gap(180, 3); b.coins(180, 8, 3);
       b.foe('scorpion', 186); b.row(189, 9, 'BB'); b.foe('goat', 193);
       b.stairs(198, 6, 1); b.pillar(205, 6);
-      b.decor('stall', 6);
       b.decor('umjimal', 17);
       b.decor('burqu', 56);
       b.decor('jawa', 88);
@@ -672,7 +681,7 @@ const LEVELS = [
       b.col(36, 3); b.foe('bird', 39, 6); b.col(42, 2);
       b.gap(46, 3); b.coins(46, 10, 3);
       b.stairs(50, 4, 1); b.gap(54, 3); b.coins(54, 6, 3); b.stairs(57, 4, -1);
-      b.row(63, 9, 'BMB'); b.item('mansaf', 67); b.item('dallah', 72); b.foe('goat', 65);
+      b.row(63, 9, 'BMB'); b.foe('goat', 65);
       b.gap(76, 3); b.coins(76, 7, 3); b.foe('bird', 80, 7);
       b.col(84, 4); b.col(88, 2); b.foe('scorpion', 92); b.foe('scorpion', 95);
       b.row(99, 9, '?B?B?'); b.foe('goat', 102);
@@ -687,7 +696,6 @@ const LEVELS = [
       b.row(182, 9, '?B?'); b.gap(187, 3); b.coins(187, 8, 3);
       b.foe('scorpion', 193); b.row(196, 9, 'BB'); b.foe('goat', 200);
       b.stairs(205, 7, 1); b.pillar(212, 7);
-      b.decor('stall', 6);
       b.decor('hallabat', 17);
       b.decor('amra', 64);
       b.decor('shabib', 90);
@@ -711,17 +719,55 @@ function buildLevel(idx) {
     col(x, h) { for (let k = 0; k < 2; k++) { for (let j = 0; j < h - 1; j++) grid[12 - j][x + k] = 'I'; grid[12 - (h - 1)][x + k] = 'T'; } },
     coins(x, y, n) { for (let i = 0; i < n; i++) lv.coins.push({ x: (x + i) * T + T / 2, y: y * T + T / 2, taken: false }); },
     foe(type, x, row) {
+      const mapped = (FOE_MAP[def.theme] || {})[type];
+      if (mapped) type = mapped;
       const d = FOE[type];
       const e = { type, w: d.w, h: d.h, vx: -d.speed, vy: 0, active: false, dead: false, squash: 0, t: 0, onGround: false };
       e.x = x * T + (T - d.w) / 2;
-      if (type === 'bird') { e.baseY = (row == null ? 7 : row) * T; e.y = e.baseY; }
+      if (type === 'bird' || type === 'bat') { e.baseY = (row == null ? 7 : row) * T; e.y = e.baseY; }
       else e.y = ((row == null ? 12 : row) + 1) * T - d.h;
       lv.foes.push(e);
     },
-    decor(type) { for (let i = 1; i < arguments.length; i++) lv.decor.push({ type, x: arguments[i] * T + T / 2 }); },
-    item(type, x, row) { lv.items.push({ type, x: x * T + 3, y: (row == null ? 11 : row) * T, w: 30, h: 26, vx: 0, vy: 0, emerge: 0, onGround: false }); }
+    decor(type) { for (let i = 1; i < arguments.length; i++) lv.decor.push({ type, x: arguments[i] * T + T / 2 }); }
   };
   def.build(b);
+  // power-ups live inside blocks: guarantee at least three item blocks (M) in every world
+  (function ensureItemBlocks() {
+    let have = 0;
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < w; c++) if (grid[r][c] === 'M') have++;
+    const need = 3 - have;
+    if (need <= 0) return;
+    const spots = [];
+    for (let c = 12; c < w - 20; c++) {
+      if (grid[13][c] === '#' && grid[14][c] === '#' &&
+        grid[9][c] === ' ' && grid[10][c] === ' ' && grid[11][c] === ' ') spots.push(c);
+    }
+    if (!spots.length) return;
+    const step = Math.max(1, Math.floor(spots.length / need));
+    let placed = 0;
+    for (let i = Math.floor(step / 2); i < spots.length && placed < need; i += step) {
+      grid[9][spots[i]] = 'M'; placed++;
+    }
+    for (let i = 0; i < spots.length && placed < need; i++) if (grid[9][spots[i]] === ' ') { grid[9][spots[i]] = 'M'; placed++; }
+  })();
+  // world-specific hazards: spikes in the ruins worlds, fire braziers in Zarqa
+  const hz = HAZARDS[def.theme];
+  if (hz) {
+    let runs = 0;
+    for (let c = 16; c < w - 24 && runs < 3; c++) {
+      let clear = true;
+      for (let d = 0; d < 2; d++) {
+        const cc = c + d;
+        if (grid[13][cc] !== '#' || grid[14][cc] !== '#' || grid[12][cc] !== ' ' || grid[11][cc] !== ' ') clear = false;
+      }
+      // keep hazards off ledges and away from blocks/coins the player must jump for
+      if (grid[13][c - 1] !== '#' || grid[13][c + 2] !== '#') clear = false;
+      for (let d = -1; d <= 2; d++) for (let r = 8; r <= 11; r++) if (grid[r][c + d] !== ' ') clear = false;
+      if (Math.abs(c - def.checkpoint) < 5 || Math.abs(c - def.flag) < 7 || Math.abs(c - def.goal) < 7) clear = false;
+      for (const e of lv.foes) if (Math.abs(e.x / T - c) < 3) clear = false;
+      if (clear) { grid[12][c] = hz; grid[12][c + 1] = hz; runs++; c += 12; }
+    }
+  }
   return lv;
 }
 
@@ -769,7 +815,8 @@ function togglePause() { if (state === 'play') paused = !paused; }
 function solidAt(c, r) {
   if (c < 0 || c >= L.w) return true;
   if (r < 0 || r >= ROWS) return false;
-  return L.grid[r][c] !== ' ';
+  const ch = L.grid[r][c];
+  return ch !== ' ' && ch !== '^' && ch !== 'F';
 }
 function moveEntity(e) {
   let hitX = false, head = null;
@@ -838,7 +885,7 @@ function knockAbove(c, r) {
   }
 }
 function killFoe(e, how) {
-  if (how === 'squash' && e.type !== 'bird') e.squash = 26;
+  if (how === 'squash' && e.type !== 'bird' && e.type !== 'bat') e.squash = 26;
   else { e.dead = true; e.vy = -7; e.vx = player.x < e.x ? 1.5 : -1.5; }
 }
 function setPower(p, n) {
@@ -912,17 +959,20 @@ function updateFoes() {
     if (e.dead) { e.vy += 0.5; e.y += e.vy; e.x += e.vx; if (e.y > H + 100) L.foes.splice(i, 1); continue; }
     if (e.squash > 0) { if (--e.squash === 0) L.foes.splice(i, 1); continue; }
     e.t++;
-    if (e.type === 'bird') {
+    if (e.type === 'bird' || e.type === 'bat') {
       e.x += e.vx; e.y = e.baseY + Math.sin(e.t * 0.05) * 42;
       if (e.x < camX - 300) { L.foes.splice(i, 1); continue; }
     } else {
       e.vy = Math.min(e.vy + 0.6, 13);
       const res = moveEntity(e);
       if (res.hitX) e.vx = -e.vx;
-      else if (e.type === 'goat' && e.onGround) {
+      else if (e.type !== 'scorpion' && e.onGround) {
         const ax = e.vx > 0 ? e.x + e.w + 2 : e.x - 2;
         if (!solidAt(Math.floor(ax / T), Math.floor((e.y + e.h + 2) / T))) e.vx = -e.vx;
       }
+      const hzc = Math.floor((e.x + e.w / 2) / T), hzr = Math.floor((e.y + e.h - 2) / T);
+      const hch = L.grid[hzr] && L.grid[hzr][hzc];
+      if (hch === '^' || hch === 'F') { killFoe(e, 'flip'); burst(e.x + e.w / 2, e.y + e.h / 2, 8, ['#ffb020', '#e85d1a', '#fff'], 3, 3); continue; }
       if (e.y > H + 80) { L.foes.splice(i, 1); continue; }
     }
     if (!p.dead && overlap(p, e)) {
@@ -979,6 +1029,16 @@ function updatePlay() {
   if (!p.dead && ++L.tick % 60 === 0) { L.time--; if (L.time <= 0) { L.time = 0; killPlayer(false); } }
   updatePlayer();
   if (state !== 'play') return;
+  if (!p.dead) {
+    const hc0 = Math.floor(p.x / T), hc1 = Math.floor((p.x + p.w - 1) / T);
+    const hr0 = Math.floor(p.y / T), hr1 = Math.floor((p.y + p.h - 1) / T);
+    let hazard = false;
+    for (let r = hr0; r <= hr1 && !hazard; r++) for (let c = hc0; c <= hc1; c++) {
+      const ch = L.grid[r] && L.grid[r][c];
+      if (ch === '^' || ch === 'F') { hazard = true; break; }
+    }
+    if (hazard) hurtPlayer();
+  }
   if (!p.dead) {
     updateFoes(); updateItems(); updateShots();
     for (const k of L.coins) {
@@ -1879,26 +1939,6 @@ const DECOR = {
     ctx.fillStyle = '#4f7a3f'; ell(ctx, x0 + 4, y - 66, 15, 20); ell(ctx, x0 + 16, y - 96, 14, 18); ell(ctx, x0 - 4, y - 40, 10, 14);
     ctx.fillStyle = '#d94f8a'; for (const d of [[2, -74], [12, -86], [18, -102], [-2, -52], [8, -108], [20, -92]]) ell(ctx, x0 + d[0], y + d[1], 3.5, 3.5);
     ctx.fillStyle = '#f08ab4'; for (const d of [[4, -70], [14, -98], [0, -48]]) ell(ctx, x0 + d[0], y + d[1], 2, 2);
-  },
-  /* ---------- shared market stall: jameed + dallah everywhere ---------- */
-  stall(x, y) {
-    const w = 148, x0 = x - w / 2;
-    ctx.fillStyle = '#a83a2a';
-    for (let i = 0; i < 7; i++) { ctx.fillStyle = i % 2 ? '#f6efe0' : '#a83a2a'; R(x0 - 8 + i * 24, y - 106, 24, 20); }
-    ctx.fillStyle = '#7a5230'; R(x0, y - 96, 5, 96); R(x0 + w - 5, y - 96, 5, 96);
-    ctx.fillStyle = '#3b2414'; R(x - 36, y - 80, 72, 18);
-    txt('جميد ودلة', x, y - 71, 12, '#ffd34d', 'center');
-    ctx.fillStyle = '#9a6b3d'; R(x0 + 6, y - 44, w - 12, 10);
-    ctx.fillStyle = '#7d5228'; R(x0 + 10, y - 32, w - 24, 28);
-    for (let i = 0; i < 3; i++) {
-      const jx = x0 + 34 + i * 26;
-      ctx.strokeStyle = '#c9b58f'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(jx, y - 72); ctx.lineTo(jx, y - 60); ctx.stroke();
-      ctx.fillStyle = '#f7f2e2'; ell(ctx, jx, y - 50, 10, 12);
-      ctx.fillStyle = '#e0d6bd'; ell(ctx, jx - 3, y - 53, 4, 4.5);
-    }
-    drawDallah(x + 44, y - 56, 0.8);
-    drawMansaf(x - 44, y - 56, 0.55);
   },
   /* ---------- Jerash landmarks ---------- */
   hadrian(x, y) { // Hadrian's Arch
@@ -2878,6 +2918,93 @@ function drawBird(e, sx, sy) {
   if (!night) { ctx.fillStyle = '#3f8a6a'; R(5, -1, 4, 2); }
   ctx.restore();
 }
+function drawSnake(e, sx, sy) {
+  ctx.save(); ctx.translate(sx + e.w / 2, sy + e.h); ctx.scale(e.vx > 0 ? 1 : -1, e.dead ? -1 : e.squash ? 0.35 : 1);
+  if (e.dead) ctx.translate(0, e.h);
+  const wob = Math.sin(frame * 0.14) * 2.5;
+  ctx.strokeStyle = '#5d7a2e'; ctx.lineWidth = 6.5; ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-13, -5);
+  ctx.quadraticCurveTo(-7, -13 + wob, 0, -6);
+  ctx.quadraticCurveTo(7, 1 - wob, 13, -8);
+  ctx.stroke();
+  ctx.fillStyle = '#6f8f3a'; ell(ctx, 14, -10, 6, 4.8);
+  ctx.fillStyle = '#e8e26a'; R(16, -12, 2.4, 2.4);
+  ctx.fillStyle = '#111'; R(17, -12, 1.4, 1.4);
+  ctx.strokeStyle = '#c0392b'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(20, -8); ctx.lineTo(25, -8); ctx.stroke();
+  ctx.restore();
+}
+function drawBoar(e, sx, sy) {
+  ctx.save(); ctx.translate(sx + e.w / 2, sy + e.h); ctx.scale(e.vx > 0 ? 1 : -1, e.dead ? -1 : e.squash ? 0.35 : 1);
+  if (e.dead) ctx.translate(0, e.h);
+  const a = Math.floor(frame / 5) % 2;
+  ctx.fillStyle = '#2a1d14';
+  R(-14 + a * 2, -9, 4, 9); R(-6 - a * 2, -9, 4, 9); R(5 + a * 2, -9, 4, 9); R(13 - a * 2, -9, 4, 9);
+  ctx.fillStyle = '#3d2a1c'; ell(ctx, 0, -16, 18, 10);
+  ctx.fillStyle = '#2f2117'; ell(ctx, 16, -21, 7.5, 6);
+  tri(ctx, 10, -28, 14, -22, 7, -23);
+  ctx.fillStyle = '#e8e0cf'; tri(ctx, 20, -19, 24, -16, 20, -13);
+  ctx.fillStyle = '#111'; R(17, -23, 2, 2);
+  ctx.strokeStyle = '#2f2117'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(-17, -19); ctx.quadraticCurveTo(-22, -23, -19, -27); ctx.stroke();
+  ctx.restore();
+}
+function drawBat(e, sx, sy) {
+  ctx.save(); ctx.translate(sx + e.w / 2, sy + e.h / 2); ctx.scale(e.vx > 0 ? 1 : -1, e.dead ? -1 : 1);
+  const flap = Math.sin(frame * 0.5) * 8;
+  ctx.fillStyle = '#3a2d4a'; ell(ctx, 0, 0, 7, 6);
+  ctx.fillStyle = '#2a2038';
+  tri(ctx, -4, -2, -17, -6 - flap, -14, 5 - flap);
+  tri(ctx, 4, -2, 17, -6 - flap, 14, 5 - flap);
+  ctx.fillStyle = '#c9b3ff'; tri(ctx, -6, -5, -4, -10, -1, -5); tri(ctx, 6, -5, 4, -10, 1, -5);
+  ctx.fillStyle = '#ffd34d'; R(-4, -2, 2, 2); R(2, -2, 2, 2);
+  ctx.restore();
+}
+function drawCrab(e, sx, sy) {
+  ctx.save(); ctx.translate(sx + e.w / 2, sy + e.h); ctx.scale(e.vx > 0 ? 1 : -1, e.dead ? -1 : e.squash ? 0.35 : 1);
+  if (e.dead) ctx.translate(0, e.h);
+  const a = Math.floor(frame / 6) % 2;
+  ctx.strokeStyle = '#8e2b1f'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+  for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(-8 + i * 6, -4); ctx.lineTo(-11 + i * 7, -0.5); ctx.stroke(); }
+  ctx.fillStyle = '#c0392b'; ell(ctx, 0, -8, 12, 7);
+  ctx.fillStyle = '#e05a3f'; ell(ctx, -4, -10, 4, 2.5); ell(ctx, 4, -10, 4, 2.5);
+  ctx.fillStyle = '#c0392b'; ell(ctx, -14, -11, 4, 3); ell(ctx, 14, -11, 4, 3);
+  R(-16 + a, -14, 3, 6); R(13 - a, -14, 3, 6);
+  ctx.fillStyle = '#fff'; R(-16 + a, -15, 3, 3); R(13 - a, -15, 3, 3);
+  ctx.fillStyle = '#111'; R(-15 + a, -14.5, 1.5, 1.5); R(14 - a, -14.5, 1.5, 1.5);
+  ctx.restore();
+}
+function drawIbex(e, sx, sy) {
+  ctx.save(); ctx.translate(sx + e.w / 2, sy + e.h); ctx.scale(e.vx > 0 ? 1 : -1, e.dead ? -1 : e.squash ? 0.35 : 1);
+  if (e.dead) ctx.translate(0, e.h);
+  const a = Math.floor(frame / 6) % 2;
+  ctx.fillStyle = '#1c1712';
+  R(-12 + a * 2, -9, 3, 9); R(-5 - a * 2, -9, 3, 9); R(4 + a * 2, -9, 3, 9); R(11 - a * 2, -9, 3, 9);
+  ctx.fillStyle = '#a9825a'; ell(ctx, 0, -15, 14, 8);
+  ctx.fillStyle = '#b8916a'; ell(ctx, 13, -21, 6, 5);
+  tri(ctx, 9, -26, 12, -21, 15, -26);
+  ctx.strokeStyle = '#4a3a22'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(10, -25, 6, Math.PI * 1.05, Math.PI * 1.75); ctx.stroke();
+  ctx.beginPath(); ctx.arc(16, -25, 5, Math.PI * 1.1, Math.PI * 1.7); ctx.stroke();
+  ctx.fillStyle = '#111'; R(14, -23, 2, 2);
+  ctx.restore();
+}
+function drawHyena(e, sx, sy) {
+  ctx.save(); ctx.translate(sx + e.w / 2, sy + e.h); ctx.scale(e.vx > 0 ? 1 : -1, e.dead ? -1 : e.squash ? 0.35 : 1);
+  if (e.dead) ctx.translate(0, e.h);
+  const a = Math.floor(frame / 5) % 2;
+  ctx.fillStyle = '#3a2c1d';
+  R(-12 + a * 2, -8, 3, 8); R(-5 - a * 2, -8, 3, 8); R(4 + a * 2, -8, 3, 8); R(10 - a * 2, -8, 3, 8);
+  ctx.fillStyle = '#b99a63'; ell(ctx, 0, -14, 15, 8);
+  ctx.fillStyle = '#8a6f45';
+  for (let i = 0; i < 5; i++) R(-10 + i * 5, -17 + (i % 2) * 3, 3, 2);
+  ctx.fillStyle = '#b99a63'; ell(ctx, 13, -19, 6, 5);
+  tri(ctx, 9, -24, 11, -20, 14, -24); tri(ctx, 13, -24, 15, -20, 18, -24);
+  ctx.fillStyle = '#111'; R(14, -21, 2, 2);
+  ctx.strokeStyle = '#8a6f45'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-15, -15); ctx.quadraticCurveTo(-20, -12, -17, -8); ctx.stroke();
+  ctx.restore();
+}
 function drawMansaf(x, y, s) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   ctx.fillStyle = '#9aa1a6'; ell(ctx, 15, 21, 16, 5);
@@ -2923,7 +3050,7 @@ function drawTile(ch, x, y, c, r) {
       ctx.fillStyle = th.stoneLight; R(x, y, T, 2); R(x, y + 19, T, 2);
       ctx.fillStyle = th.mortar; R(x, y + 17, T, 2); R(x, y + T - 2, T, 2); R(x + 17, y, 2, 17); R(x + 8, y + 19, 2, 15); R(x + 26, y + 19, 2, 15); R(x + T - 1, y, 1, T);
       break;
-    case '?': case 'M': {
+    case '?': {
       ctx.fillStyle = '#f2b632'; R(x, y, T, T);
       ctx.fillStyle = '#ffe08a'; R(x, y, T, 3); R(x, y, 3, T);
       ctx.fillStyle = '#a8690f'; R(x, y + T - 3, T, 3); R(x + T - 3, y, 3, T);
@@ -2932,6 +3059,36 @@ function drawTile(ch, x, y, c, r) {
       ctx.font = 'bold 24px Tahoma,"Segoe UI",Arial,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = '#a8690f'; ctx.fillText('؟', x + T / 2 + 1.5, y + T / 2 + 2.5);
       ctx.fillStyle = pulse ? '#fff7d6' : '#7a1020'; ctx.fillText('؟', x + T / 2, y + T / 2 + 1);
+      break;
+    }
+    case 'M': {
+      ctx.fillStyle = '#f2b632'; R(x, y, T, T);
+      ctx.fillStyle = '#ffe08a'; R(x, y, T, 3); R(x, y, 3, T);
+      ctx.fillStyle = '#a8690f'; R(x, y + T - 3, T, 3); R(x + T - 3, y, 3, T);
+      R(x + 5, y + 5, 3, 3); R(x + T - 8, y + 5, 3, 3); R(x + 5, y + T - 8, 3, 3); R(x + T - 8, y + T - 8, 3, 3);
+      ctx.fillStyle = '#fffbe8'; ell(ctx, x + T / 2, y + T / 2 - 1, 10, 5);
+      ctx.fillStyle = '#7a4a26'; ell(ctx, x + T / 2, y + T / 2 - 4, 5.5, 3);
+      ctx.fillStyle = '#e8c58a'; R(x + T / 2 - 8, y + T / 2 + 4, 16, 2);
+      break;
+    }
+    case '^': {
+      ctx.fillStyle = '#5b4a38'; R(x, y + T - 5, T, 5);
+      for (let i = 0; i < 3; i++) {
+        const bx = x + 4 + i * 11;
+        ctx.fillStyle = i % 2 ? '#556069' : '#48525a';
+        tri(ctx, bx, y + T - 4, bx + 9, y + T - 4, bx + 4.5, y + 7);
+        ctx.fillStyle = '#d9e3ea'; tri(ctx, bx + 1.5, y + T - 5, bx + 4, y + T - 5, bx + 4.5, y + 10);
+      }
+      break;
+    }
+    case 'F': {
+      ctx.fillStyle = '#4a3526'; R(x + 7, y + T - 7, T - 14, 7);
+      ctx.fillStyle = '#6b4a2f'; R(x + 9, y + T - 20, T - 18, 13);
+      ctx.fillStyle = '#8a5a36'; R(x + 12, y + T - 23, T - 24, 4);
+      const fl = 3 + Math.sin(frame * 0.3 + c * 1.7) * 2.5;
+      ctx.fillStyle = '#e85d1a'; ell(ctx, x + T / 2, y + T - 27, 8 + fl, 10 + fl);
+      ctx.fillStyle = '#ffb020'; ell(ctx, x + T / 2, y + T - 29, 5 + fl * 0.6, 7 + fl * 0.6);
+      ctx.fillStyle = '#ffe37a'; ell(ctx, x + T / 2, y + T - 31, 2.5, 4);
       break;
     }
     case 'U':
@@ -3020,7 +3177,15 @@ function renderWorld() {
   for (const e of L.foes) {
     const sx = e.x - camX;
     if (sx < -60 || sx > W + 60) continue;
-    if (e.type === 'scorpion') drawScorpion(e, sx, e.y); else if (e.type === 'goat') drawGoat(e, sx, e.y); else drawBird(e, sx, e.y);
+    if (e.type === 'scorpion') drawScorpion(e, sx, e.y);
+    else if (e.type === 'goat') drawGoat(e, sx, e.y);
+    else if (e.type === 'bird') drawBird(e, sx, e.y);
+    else if (e.type === 'snake') drawSnake(e, sx, e.y);
+    else if (e.type === 'boar') drawBoar(e, sx, e.y);
+    else if (e.type === 'bat') drawBat(e, sx, e.y);
+    else if (e.type === 'crab') drawCrab(e, sx, e.y);
+    else if (e.type === 'ibex') drawIbex(e, sx, e.y);
+    else drawHyena(e, sx, e.y);
   }
   for (const s of L.shots) {
     const sx = s.x - camX + 6, sy = s.y + 6;
@@ -3243,12 +3408,12 @@ function render() {
     txt('SUPER NASHMI', W / 2, 134, 76, '#ce1126', 'center', '#fff');
     txt('سوبر نشمي', W / 2, 196, 40, '#fff', 'center', '#000');
     txt('A Jordanian adventure: Amman → Petra → Wadi Rum → Irbid → Jerash → Ajloun → Salt → Madaba → Karak → Tafilah → Ma\'an → Aqaba → Mafraq → Zarqa', W / 2, 234, 17, '#ffe9b0', 'center', '#000');
-    drawMenuButton(TITLE_BTNS[0], titleSel === 0, 'STORY MODE', 'القصة', 'Play all 14 worlds in order — Amman → Petra → Wadi Rum → Irbid → Jerash → Ajloun → Salt → Madaba → Karak → Tafilah → Ma\'an → Aqaba → Mafraq → Zarqa');
+    drawMenuButton(TITLE_BTNS[0], titleSel === 0, 'STORY MODE', 'القصة', 'All 14 worlds in order — Amman to Zarqa');
     drawMenuButton(TITLE_BTNS[1], titleSel === 1, 'SELECT WORLD', 'اختر عالم', 'Jump straight into any world you like');
     if ((frame >> 5) % 2) txt('↑ ↓  choose      ENTER  play      or tap a button', W / 2, 444, 14, '#fff', 'center', '#000');
     ctx.fillStyle = 'rgba(0,0,0,.5)'; R(0, 460, W, 80);
     txt('MOVE  ← → / A D      JUMP  SPACE / ↑ / W      RUN + FALAFEL  SHIFT / X      PAUSE  P      MUTE  M', W / 2, 478, 13, '#fff', 'center', '#000');
-    txt('MANSAF makes you big   •   DALLAH gives falafel power   •   ENTER skips world intros', W / 2, 502, 13, '#ffe9b0', 'center');
+    txt('HIT THE BLOCKS: MANSAF makes you big   •   DALLAH gives falafel power   •   ENTER skips world intros', W / 2, 502, 13, '#ffe9b0', 'center');
     if (hiScore) txt('HI-SCORE  ' + String(hiScore).padStart(6, '0'), W / 2, 524, 15, '#ffd34d', 'center', '#000');
     return;
   }
